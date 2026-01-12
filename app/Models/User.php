@@ -6,13 +6,23 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Laravel\Sanctum\HasApiTokens;
+
+use App\Models\UsersPrivilege;
+use App\Models\MstPrivilege;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasApiTokens,HasFactory, Notifiable, SoftDeletes;
+
+    /**
+     * eager load user's privilege, do note you still need to recheck user's privilege on incoming request
+     * @var list<string>
+     */
+    protected $with = ['privileges'];
 
     /**
      * The attributes that are mass assignable.
@@ -49,5 +59,15 @@ class User extends Authenticatable
             'updated_at'=> 'datetime',
             'deleted_at'=> 'datetime'
         ];
+    }
+
+    /**
+     * The privileges that belong to the User
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function privileges(): BelongsToMany
+    {
+        return $this->belongsToMany(MstPrivilege::class, UserPrivilege::class);
     }
 }

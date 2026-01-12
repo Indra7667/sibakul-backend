@@ -20,3 +20,5 @@ Route::prefix('auth')
             });
             Route::delete('logout', [AuthController::class, 'logout']);
     });
+
+    // Route::get('debug', function(Request $req){dd($req);});
