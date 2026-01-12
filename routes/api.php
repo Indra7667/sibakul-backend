@@ -18,4 +18,5 @@ Route::prefix('auth')
                 Route::post('pegawai',  'pegawai');
                 Route::post('ukm',  'ukm');
             });
+            Route::delete('logout', [AuthController::class, 'logout']);
     });
