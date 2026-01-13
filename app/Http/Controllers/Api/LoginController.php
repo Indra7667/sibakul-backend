@@ -5,6 +5,7 @@ namespace App\Http\Controllers\api;
 use App\Common\Sanitation;
 use App\Http\Controllers\Api\AuthController as Controller;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 
 class LoginController extends Controller
@@ -58,7 +59,7 @@ class LoginController extends Controller
         }
     }
 
-    public function pegawai(Request $raw): array
+    public function pegawai(Request $raw): Response
     {
         $raw->validate([
             'username'      => ['required'],
@@ -87,6 +88,8 @@ class LoginController extends Controller
                 substr($getMessage, 0, $maxlen - 3) . "...";
             $this->makeResponse(500, $message);
         }
-        return $this->api_response;
+
+        return response($this->api_response, $this->api_response['status']);
+        // return $this->api_response;
     }
 }

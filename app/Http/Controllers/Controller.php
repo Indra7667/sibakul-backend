@@ -13,6 +13,7 @@ abstract class Controller
 
     protected function makeResponse(int $status = 500, string $message)
     {
+        $this->api_response['status'] = $status;
         switch ($status) {
             case 200:
                 $this->api_response['toast'] = "success";
