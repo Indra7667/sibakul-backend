@@ -1,11 +1,14 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Privilege;
 
 use Illuminate\Database\Eloquent\Model;
 
 class UserPrivilege extends Model
 {
+    protected $guarded = []; // uncomment for seeding
+    // protected $fillable = []; // uncomment for production
+
     /**
      * Get the attributes that should be cast.
      *

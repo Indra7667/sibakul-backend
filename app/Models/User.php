@@ -10,8 +10,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Laravel\Sanctum\HasApiTokens;
 
-use App\Models\UsersPrivilege;
-use App\Models\MstPrivilege;
+use App\Models\Privilege\UserPrivilege;
+use App\Models\Privilege\MstPrivilege;
 
 class User extends Authenticatable
 {
