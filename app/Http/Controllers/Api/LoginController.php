@@ -34,7 +34,7 @@ class LoginController extends Controller
     //     return $this->api_response;
     // }
 
-    public function ukm(Request $req): void
+    public function ukm(Request $req): Response
     {
         $req->validate([
             'id_sibakul'    => ['required', 'min:8', 'max:10'],
@@ -47,7 +47,7 @@ class LoginController extends Controller
                 $req->session()->regenerate();
                 $this->makeResponse(200, 'login berhasil');
             } else {
-                $this->makeResponse(400, 'username atau password tidak ditemukan');
+                $this->makeConfigurableResponse(401, 'warning', 'username atau password tidak ditemukan');
             }
         } catch (\Throwable $th) {
             $maxlen = 32;
@@ -57,6 +57,7 @@ class LoginController extends Controller
                 substr($getMessage, 0, $maxlen - 3) . "...";
             $this->makeResponse(500, $message);
         }
+        return response($this->api_response, $this->api_response['status']);
     }
 
     public function pegawai(Request $raw): Response
@@ -77,7 +78,7 @@ class LoginController extends Controller
                 $raw->session()->regenerate();
                 $this->makeResponse(200, 'login berhasil');
             } else {
-                $this->makeResponse(400, 'username atau password tidak ditemukan');
+                $this->makeConfigurableResponse(401, 'warning', 'username atau password tidak ditemukan');
             }
         } catch (\Throwable $th) {
 

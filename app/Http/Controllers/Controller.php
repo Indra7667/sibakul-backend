@@ -17,18 +17,27 @@ abstract class Controller
         switch ($status) {
             case 200:
                 $this->api_response['toast'] = "success";
-                $this->api_response['toast'] = $message ?? "Success";
+                $this->api_response['message'] = $message ?? "Success";
                 break;
             case 400:
                 $this->api_response['toast'] = "warning";
-                $this->api_response['toast'] = $message ?? "unexpected error occured";
+                $this->api_response['message'] = $message ?? "unexpected error occured";
                 break;
             case 500:
-                #fallthrough
-            default:
                 $this->api_response['toast'] = "error";
-                $this->api_response['toast'] = $message ?? "unexpected error occured";
+                $this->api_response['message'] = $message ?? "unexpected error occured";
+                break;
+            default:
+                $this->api_response['toast'] = "question";
+                $this->api_response['message'] = $message ?? "unexpected error occured";
                 break;
         }
+    }
+
+    protected function makeConfigurableResponse(int $status, string $toast,string $message)
+    {
+        $this->api_response['status'] = $status ?? 500;
+        $this->api_response['toast'] = $toast ?? "error";
+        $this->api_response['message'] = $message ?? "unexpected error occured";
     }
 }
