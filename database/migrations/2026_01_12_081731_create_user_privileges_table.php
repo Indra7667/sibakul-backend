@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
             $table->foreignId('mst_privilege_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
-            $table->timestamp('from')->nullable();
+            $table->timestamp('since')->nullable()->useCurrent();
             $table->timestamp('until')->nullable();
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();

@@ -70,7 +70,7 @@ class User extends Authenticatable
      */
     public function privileges(): BelongsToMany
     {
-        return $this->belongsToMany(MstPrivilege::class, UserPrivilege::class)->withPivot('from', 'until', 'created_at', 'updated_at');
+        return $this->belongsToMany(MstPrivilege::class, UserPrivilege::class)->withPivot('since', 'until', 'created_at', 'updated_at');
     }
 
     /**
@@ -80,6 +80,6 @@ class User extends Authenticatable
      */
     public function roles(): BelongsToMany
     {
-        return $this->belongsToMany(MstRole::class, UserRole::class)->withPivot('from', 'until', 'created_at', 'updated_at');
+        return $this->belongsToMany(MstRole::class, UserRole::class)->withPivot('since', 'until', 'created_at', 'updated_at');
     }
 }
