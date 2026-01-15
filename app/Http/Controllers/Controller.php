@@ -13,6 +13,11 @@ abstract class Controller
 
     protected function makeResponse(int $status = 500, string $message)
     {
+        $maxlen = config('custom.error_max_length', 32);
+        $message = \strlen($message) < $maxlen ?
+            $message :
+            substr($message, 0, $maxlen - 3) . "...";
+
         $this->api_response['status'] = $status;
         switch ($status) {
             case 200:
@@ -34,8 +39,13 @@ abstract class Controller
         }
     }
 
-    protected function makeConfigurableResponse(int $status, string $toast,string $message)
+    protected function makeConfigurableResponse(int $status, string $toast, string $message)
     {
+        $maxlen = config('custom.error_max_length', 32);
+        $message = \strlen($message) < $maxlen ?
+            $message :
+            substr($message, 0, $maxlen - 3) . "...";
+
         $this->api_response['status'] = $status ?? 500;
         $this->api_response['toast'] = $toast ?? "error";
         $this->api_response['message'] = $message ?? "unexpected error occured";

@@ -50,12 +50,7 @@ class LoginController extends Controller
                 $this->makeConfigurableResponse(401, 'warning', 'username atau password tidak ditemukan');
             }
         } catch (\Throwable $th) {
-            $maxlen = 32;
-            $getMessage = $th->getMessage();
-            $message = \strlen($getMessage) < $maxlen ?
-                $getMessage :
-                substr($getMessage, 0, $maxlen - 3) . "...";
-            $this->makeResponse(500, $message);
+            $this->makeResponse(500, $th->getMessage());
         }
         return response($this->api_response, $this->api_response['status']);
     }
@@ -81,13 +76,7 @@ class LoginController extends Controller
                 $this->makeConfigurableResponse(401, 'warning', 'username atau password tidak ditemukan');
             }
         } catch (\Throwable $th) {
-
-            $maxlen = 32;
-            $getMessage = $th->getMessage();
-            $message = \strlen($getMessage) < $maxlen ?
-                $getMessage :
-                substr($getMessage, 0, $maxlen - 3) . "...";
-            $this->makeResponse(500, $message);
+            $this->makeResponse(500, $th->getMessage());
         }
 
         return response($this->api_response, $this->api_response['status']);
