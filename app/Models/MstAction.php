@@ -3,9 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class MstAction extends Model
 {
+    use SoftDeletes;
     /*
     store available user action
     was meant for audit features, both logging, methods, and functions

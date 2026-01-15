@@ -3,9 +3,11 @@
 namespace App\Models\Privilege;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class UserPrivilege extends Model
 {
+    use SoftDeletes;
     protected $guarded = []; // uncomment for seeding
     // protected $fillable = []; // uncomment for production
 

@@ -7,10 +7,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Models\User;
 use App\Models\Privilege\UserPrivilege;
-use App\Models\Privilege\MstSector;
+use App\Models\Privilege\MstRole;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class MstPrivilege extends Model
 {
+    use SoftDeletes;
     protected $guarded = []; // uncomment for seeding
     // protected $fillable = []; // uncomment for production
 
@@ -39,12 +41,12 @@ class MstPrivilege extends Model
     }
 
     /**
-     * Get the sector that owns the MstPrivilege
+     * Get the role that owns the MstPrivilege
      *
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function sector(): BelongsTo
+    public function role(): BelongsTo
     {
-        return $this->belongsTo(MstSector::class);
+        return $this->belongsTo(MstRole::class);
     }
 }

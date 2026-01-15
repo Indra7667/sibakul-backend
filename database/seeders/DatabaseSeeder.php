@@ -4,7 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use App\Models\Privilege\MstPrivilege;
-use App\Models\Privilege\MstSector;
+use App\Models\Privilege\MstRole;
 use App\Models\MstAction;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -53,7 +53,7 @@ class DatabaseSeeder extends Seeder
             ],
         ]);
 
-        MstSector::insert(
+        MstRole::insert(
             [
                 [
                     'name'  => 'Developer',
@@ -90,19 +90,19 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $DEV = MstSector::select('id')->where('name', '=', 'Developer')->pluck('id')->first();
+        $DEV = MstRole::select('id')->where('name', '=', 'Developer')->pluck('id')->first();
 
-        $SPA = MstSector::select('id')->where('name', '=', 'Superadmin')->pluck('id')->first();
+        $SPA = MstRole::select('id')->where('name', '=', 'Superadmin')->pluck('id')->first();
         MstPrivilege::insert(
             [ // dev & spa
                 [ // 1
-                    'mst_sector_id' => $SPA,
+                    'mst_role_id' => $SPA,
                     'mst_action_id' => 2,
                     'name'          => 'edit data pegawai',
                     'detail'        => 'mengedit data umum pegawai'
                 ],
                 [ // 2
-                    'mst_sector_id' => $SPA,
+                    'mst_role_id' => $SPA,
                     'mst_action_id' => 2,
                     'name'          => 'lihat data pegawai',
                     'detail'        => 'melihat data umum pegawai'
@@ -110,23 +110,23 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $EXT = MstSector::select('id')->where('name', '=', 'Superadmin')->pluck('id')->first();
+        $EXT = MstRole::select('id')->where('name', '=', 'Superadmin')->pluck('id')->first();
         MstPrivilege::insert(
             [ // eksekutif
                 [
-                    'mst_sector_id' => $EXT,
+                    'mst_role_id' => $EXT,
                     'mst_action_id' => 2,
                     'name'          => 'lihat kinerja kurasi MKH',
                     'detail'        => 'melihat statistik kinerja kurasi MKH'
                 ],
                 [
-                    'mst_sector_id' => $EXT,
+                    'mst_role_id' => $EXT,
                     'mst_action_id' => 2,
                     'name'          => 'lihat kinerja kurasi PKG',
                     'detail'        => 'melihat statistik kinerja kurasi PKGYIA'
                 ],
                 [
-                    'mst_sector_id' => $EXT,
+                    'mst_role_id' => $EXT,
                     'mst_action_id' => 2,
                     'name'          => 'lihat kinerja kurasi Ekspor',
                     'detail'        => 'melihat statistik kinerja kurasi ekspor'
@@ -134,32 +134,32 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $MKH = MstSector::select('id')->where('name', '=', 'Kurator Markethub')->pluck('id')->first();
+        $MKH = MstRole::select('id')->where('name', '=', 'Kurator Markethub')->pluck('id')->first();
         MstPrivilege::insert(
             [ // MKH
                 [
-                    'mst_sector_id' => $MKH,
+                    'mst_role_id' => $MKH,
                     'mst_action_id' => 1, // create
                     'name'          => 'Ajukan Produk Kurasi MKH',
                     'detail'        => 'Mengajukan produk untuk kurasi MKH',
                     'deleted_at'    => Carbon::now()
                 ],
                 [
-                    'mst_sector_id' => $MKH,
+                    'mst_role_id' => $MKH,
                     'mst_action_id' => 2, // read
                     'name'          => 'Lihat Produk Kurasi MKH',
                     'detail'        => 'Melihat daftar produk diajukan kurasi MKH',
                     'deleted_at'    => null
                 ],
                 [
-                    'mst_sector_id' => $MKH,
+                    'mst_role_id' => $MKH,
                     'mst_action_id' => 3, // update
                     'name'          => 'Update Produk Kurasi MKH',
                     'detail'        => 'Mengupdate produk diajukan kurasi MKH',
                     'deleted_at'    => null
                 ],
                 [
-                    'mst_sector_id' => $MKH,
+                    'mst_role_id' => $MKH,
                     'mst_action_id' => 4, // delete
                     'name'          => 'Hapus Produk Kurasi MKH',
                     'detail'        => 'Menghapus produk diajukan kurasi MKH',
@@ -168,74 +168,74 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $PKG = MstSector::select('id')->where('name', '=', 'Kurator PKGYIA')->pluck('id')->first();
+        $PKG = MstRole::select('id')->where('name', '=', 'Kurator PKGYIA')->pluck('id')->first();
         MstPrivilege::insert(
             [ // PKGYIA
                 [
-                    'mst_sector_id' => $PKG,
+                    'mst_role_id' => $PKG,
                     'mst_action_id' => 1, // create
                     'name'          => 'Ajukan Produk Kurasi PKG',
                     'detail'        => 'Mengajukan produk untuk kurasi PKG',
                     'deleted_at'    => Carbon::now()
                 ],
                 [
-                    'mst_sector_id' => $PKG,
+                    'mst_role_id' => $PKG,
                     'mst_action_id' => 2, // read
                     'name'          => 'Lihat Produk Verifikasi PKG',
                     'detail'        => 'Melihat daftar produk diajukan verifikasi PKG',
                     'deleted_at'    => null
                 ],
                 [
-                    'mst_sector_id' => $PKG,
+                    'mst_role_id' => $PKG,
                     'mst_action_id' => 2, // read
                     'name'          => 'Lihat Produk Kurasi PKG',
                     'detail'        => 'Melihat daftar produk diajukan kurasi PKG',
                     'deleted_at'    => null
                 ],
                 [
-                    'mst_sector_id' => $PKG,
+                    'mst_role_id' => $PKG,
                     'mst_action_id' => 2, // read
                     'name'          => 'Lihat Produk QC PKG',
                     'detail'        => 'Melihat daftar produk diajukan QC PKG',
                     'deleted_at'    => null
                 ],
                 [
-                    'mst_sector_id' => $PKG,
+                    'mst_role_id' => $PKG,
                     'mst_action_id' => 3, // update
                     'name'          => 'Update Produk Verifikasi PKG',
                     'detail'        => 'Mengupdate produk diajukan verifikasi PKG',
                     'deleted_at'    => null
                 ],
                 [
-                    'mst_sector_id' => $PKG,
+                    'mst_role_id' => $PKG,
                     'mst_action_id' => 3, // update
                     'name'          => 'Update Produk Kurasi PKG',
                     'detail'        => 'Mengupdate produk diajukan kurasi PKG',
                     'deleted_at'    => null
                 ],
                 [
-                    'mst_sector_id' => $PKG,
+                    'mst_role_id' => $PKG,
                     'mst_action_id' => 3, // update
                     'name'          => 'Update Produk QC PKG',
                     'detail'        => 'Mengupdate produk diajukan QC PKG',
                     'deleted_at'    => null
                 ],
                 [
-                    'mst_sector_id' => $PKG,
+                    'mst_role_id' => $PKG,
                     'mst_action_id' => 4, // delete
                     'name'          => 'Hapus Produk Verifikasi PKG',
                     'detail'        => 'Menghapus produk diajukan verifikasi PKG',
                     'deleted_at'    => Carbon::now()
                 ],
                 [
-                    'mst_sector_id' => $PKG,
+                    'mst_role_id' => $PKG,
                     'mst_action_id' => 4, // delete
                     'name'          => 'Hapus Produk Kurasi PKG',
                     'detail'        => 'Menghapus produk diajukan kurasi PKG',
                     'deleted_at'    => Carbon::now()
                 ],
                 [
-                    'mst_sector_id' => $PKG,
+                    'mst_role_id' => $PKG,
                     'mst_action_id' => 4, // delete
                     'name'          => 'Hapus Produk QC PKG',
                     'detail'        => 'Menghapus produk diajukan QC PKG',
@@ -244,32 +244,32 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $KEX = MstSector::select('id')->where('name', '=', 'Kurator Ekspor')->pluck('id')->first();
+        $KEX = MstRole::select('id')->where('name', '=', 'Kurator Ekspor')->pluck('id')->first();
         MstPrivilege::insert(
             [ // Ekspor
                 [
-                    'mst_sector_id' => $KEX,
+                    'mst_role_id' => $KEX,
                     'mst_action_id' => 1, // create
                     'name'          => 'Ajukan Produk Kurasi ekspor',
                     'detail'        => 'Mengajukan produk untuk kurasi ekspor',
                     'deleted_at'    => Carbon::now()
                 ],
                 [
-                    'mst_sector_id' => $KEX,
+                    'mst_role_id' => $KEX,
                     'mst_action_id' => 2, // read
                     'name'          => 'Lihat Produk Kurasi ekspor',
                     'detail'        => 'Melihat daftar produk diajukan kurasi ekspor',
                     'deleted_at'    => null
                 ],
                 [
-                    'mst_sector_id' => $KEX,
+                    'mst_role_id' => $KEX,
                     'mst_action_id' => 3, // update
                     'name'          => 'Update Produk Kurasi ekspor',
                     'detail'        => 'Mengupdate produk diajukan kurasi ekspor',
                     'deleted_at'    => null
                 ],
                 [
-                    'mst_sector_id' => $KEX,
+                    'mst_role_id' => $KEX,
                     'mst_action_id' => 4, // delete
                     'name'          => 'Hapus Produk Kurasi ekspor',
                     'detail'        => 'Menghapus produk diajukan kurasi ekspor',
@@ -278,32 +278,32 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $AFO = MstSector::select('id')->where('name', '=', 'Admin Free Ongkir')->pluck('id')->first();
+        $AFO = MstRole::select('id')->where('name', '=', 'Admin Free Ongkir')->pluck('id')->first();
         MstPrivilege::insert(
             [ // AFO
                 [
-                    'mst_sector_id' => $AFO,
+                    'mst_role_id' => $AFO,
                     'mst_action_id' => 1, // create
                     'name'          => 'Ajukan Order Free Ongkir',
                     'detail'        => 'Mengajukan order Free Ongkir',
                     'deleted_at'    => Carbon::now()
                 ],
                 [
-                    'mst_sector_id' => $AFO,
+                    'mst_role_id' => $AFO,
                     'mst_action_id' => 2, // read
                     'name'          => 'Lihat Order Free Ongkir',
                     'detail'        => 'Melihat daftar order Free Ongkir',
                     'deleted_at'    => null
                 ],
                 [
-                    'mst_sector_id' => $AFO,
+                    'mst_role_id' => $AFO,
                     'mst_action_id' => 3, // update
                     'name'          => 'Update Order Free Ongkir',
                     'detail'        => 'Mengupdate order Free Ongkir',
                     'deleted_at'    => null
                 ],
                 [
-                    'mst_sector_id' => $AFO,
+                    'mst_role_id' => $AFO,
                     'mst_action_id' => 4, // delete
                     'name'          => 'Hapus Order Free Ongkir',
                     'detail'        => 'Menghapus order Free Ongkir',
@@ -312,18 +312,18 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $CSV = MstSector::select('id')->where('name', '=', 'Customer Service')->pluck('id')->first();
+        $CSV = MstRole::select('id')->where('name', '=', 'Customer Service')->pluck('id')->first();
         MstPrivilege::insert(
             [ // CSV
                 [
-                    'mst_sector_id' => $CSV,
+                    'mst_role_id' => $CSV,
                     'mst_action_id' => 2, // read
                     'name'          => 'Lihat Lupa Password',
                     'detail'        => 'Melihat daftar pengajuan lupa password',
                     'deleted_at'    => null
                 ],
                 [
-                    'mst_sector_id' => $CSV,
+                    'mst_role_id' => $CSV,
                     'mst_action_id' => 3, // update
                     'name'          => 'Update Data UKM',
                     'detail'        => 'Mengupdate Data Tertentu dari UKM',

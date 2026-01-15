@@ -12,17 +12,19 @@ use Laravel\Sanctum\HasApiTokens;
 
 use App\Models\Privilege\UserPrivilege;
 use App\Models\Privilege\MstPrivilege;
+use App\Models\Privilege\UserRole;
+use App\Models\Privilege\MstRole;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasApiTokens,HasFactory, Notifiable, SoftDeletes;
+    use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
 
     /**
      * eager load user's privilege, do note you still need to recheck user's privilege on incoming request
      * @var list<string>
      */
-    protected $with = ['privileges'];
+    protected $with = ['privileges','roles'];
 
     /**
      * The attributes that are mass assignable.
@@ -55,9 +57,9 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
-            'created_at'=> 'datetime',
-            'updated_at'=> 'datetime',
-            'deleted_at'=> 'datetime'
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+            'deleted_at' => 'datetime'
         ];
     }
 
@@ -68,6 +70,16 @@ class User extends Authenticatable
      */
     public function privileges(): BelongsToMany
     {
-        return $this->belongsToMany(MstPrivilege::class, UserPrivilege::class);
+        return $this->belongsToMany(MstPrivilege::class, UserPrivilege::class)->withPivot('from', 'until', 'created_at', 'updated_at');
+    }
+
+    /**
+     * The roles that belong to the User
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function roles(): BelongsToMany
+    {
+        return $this->belongsToMany(MstRole::class, UserRole::class)->withPivot('from', 'until', 'created_at', 'updated_at');
     }
 }

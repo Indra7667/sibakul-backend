@@ -17,7 +17,7 @@ return new class extends Migration
             $table->text('detail');
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
-            $table->softDeletes('deleted_at', precision: 0);
+            $table->softDeletes('deleted_at', precision: 0)->comment("is this row deleted? if yes, since when?");;
         });
     }
 

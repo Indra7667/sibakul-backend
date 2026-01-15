@@ -11,14 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('mst_sectors', function (Blueprint $table) {
+        Schema::create('mst_roles', function (Blueprint $table) {
             $table->id();
             $table->string('name',32);
             $table->text('detail');
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
-            $table->softDeletes('deleted_at', precision: 0);
+            $table->softDeletes('deleted_at', precision: 0)->comment("is this row deleted? if yes, since when?");;
         });
+
+        // Schema::table('users', function(Blueprint $table){
+        //     $table->foreignId('mst_roles_id')->nullable()->constrained()->nullOnDelete()->cascadeOnUpdate();
+        // });
     }
 
     /**
@@ -26,6 +30,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('mst_sectors');
+        Schema::dropIfExists('mst_roles');
+        Schema::table('users', function (Blueprint $table) {
+           $table->dropForeign(['mst_roles']);
+        });
     }
 };

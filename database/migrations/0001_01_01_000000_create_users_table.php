@@ -22,7 +22,7 @@ return new class extends Migration
             $table->rememberToken();
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
-            $table->softDeletes('deleted_at', precision: 0);
+            $table->softDeletes('deleted_at', precision: 0)->comment("is this row deleted? if yes, since when?");;
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
