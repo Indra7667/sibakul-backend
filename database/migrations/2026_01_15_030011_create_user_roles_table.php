@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
             $table->foreignId('mst_role_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
-            $table->dateTime('main_role_since')->nullable()->comment("is this the user's main role? if yes, since when?");
+            $table->timestamp('main_role_since')->nullable()->comment("is this the user's main role? if yes, since when?");
             $table->timestamp('from')->nullable();
             $table->timestamp('until')->nullable();
             $table->text('detail');
