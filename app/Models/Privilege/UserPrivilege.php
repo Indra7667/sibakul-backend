@@ -6,11 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Models\MstAction;
+use App\Models\Privilege\MstPrivilege;
 
 class UserPrivilege extends Model
 {
     use SoftDeletes;
-    protected $with = ["action"];
+    protected $with = ["action", "privilege"];
 
     protected $guarded = []; // uncomment for seeding
     // protected $fillable = []; // uncomment for production
@@ -38,6 +39,16 @@ class UserPrivilege extends Model
      */
     public function action(): BelongsTo
     {
-        return $this->belongsTo(MstAction::class);
+        return $this->belongsTo(MstAction::class, 'mst_action_id');
+    }
+
+    /**
+     * Get the privilege that owns the UserPrivilege
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function privilege(): BelongsTo
+    {
+        return $this->belongsTo(MstPrivilege::class, 'mst_privilege_id');
     }
 }

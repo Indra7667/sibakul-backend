@@ -8,6 +8,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Laravel\Sanctum\HasApiTokens;
 
 use App\Models\Privilege\UserPrivilege;
@@ -24,7 +25,9 @@ class User extends Authenticatable
      * eager load user's privilege, do note you still need to recheck user's privilege on incoming request
      * @var list<string>
      */
-    protected $with = ['privileges','roles'];
+    // protected $with = ['privileges','roles']; // two-way pivot
+    protected $with = ['roles', 'userPrivileges']; // three-way pivot
+    // protected $with = ['roles', 'userPrivileges', 'userPrivileges.action', 'userPrivileges.privilege']; // three-way pivot
 
     /**
      * The attributes that are mass assignable.
@@ -71,7 +74,7 @@ class User extends Authenticatable
     public function privileges(): BelongsToMany
     {
         return $this->belongsToMany(MstPrivilege::class, UserPrivilege::class)
-        ->withPivot('mst_action_id', 'since', 'until', 'created_at', 'updated_at');
+            ->withPivot('mst_action_id', 'since', 'until', 'created_at', 'updated_at');
     }
 
     /**
@@ -81,6 +84,17 @@ class User extends Authenticatable
      */
     public function roles(): BelongsToMany
     {
-        return $this->belongsToMany(MstRole::class, UserRole::class)->withPivot('since', 'until', 'created_at', 'updated_at');
+        return $this->belongsToMany(MstRole::class, UserRole::class)
+            ->withPivot('since', 'until', 'created_at', 'updated_at');
+    }
+
+    /**
+     * Get all of the userPrivileges for the User
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function userPrivileges(): HasMany
+    {
+        return $this->hasMany(UserPrivilege::class);
     }
 }
