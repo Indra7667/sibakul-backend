@@ -14,7 +14,6 @@ return new class extends Migration
         Schema::create('mst_privileges', function (Blueprint $table) {
             $table->id();
             $table->foreignId('mst_role_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
-            $table->foreignId('mst_action_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
             $table->string('name', 64);
             $table->text('detail');
             $table->timestamp('created_at')->useCurrent();

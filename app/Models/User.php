@@ -70,7 +70,8 @@ class User extends Authenticatable
      */
     public function privileges(): BelongsToMany
     {
-        return $this->belongsToMany(MstPrivilege::class, UserPrivilege::class)->withPivot('since', 'until', 'created_at', 'updated_at');
+        return $this->belongsToMany(MstPrivilege::class, UserPrivilege::class)
+        ->withPivot('mst_action_id', 'since', 'until', 'created_at', 'updated_at');
     }
 
     /**

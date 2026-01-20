@@ -4,10 +4,14 @@ namespace App\Models\Privilege;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Models\MstAction;
 
 class UserPrivilege extends Model
 {
     use SoftDeletes;
+    protected $with = ["action"];
+
     protected $guarded = []; // uncomment for seeding
     // protected $fillable = []; // uncomment for production
 
@@ -25,5 +29,15 @@ class UserPrivilege extends Model
             'updated_at' => 'datetime',
             'deleted_at' => 'datetime'
         ];
+    }
+
+    /**
+     * Get the action type of the UserPrivilege
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function action(): BelongsTo
+    {
+        return $this->belongsTo(MstAction::class);
     }
 }
