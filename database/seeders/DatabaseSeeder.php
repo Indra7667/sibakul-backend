@@ -87,6 +87,10 @@ class DatabaseSeeder extends Seeder
                     'name'  => 'customer service',
                     'detail' => 'mengakses data ukm dan data-data yang akan dibutuhkan untuk melayani UKM'
                 ],
+                [
+                    'name'  => 'BLUT',
+                    'detail' => 'layanan usaha terpadu UKM'
+                ],
             ]
         );
 

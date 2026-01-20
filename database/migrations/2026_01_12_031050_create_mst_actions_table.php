@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('mst_actions', function (Blueprint $table) {
-            $table->id();
+            $table->tinyIncrements('id');
             $table->string('name',32);
             $table->text('detail');
             $table->timestamp('created_at')->useCurrent();

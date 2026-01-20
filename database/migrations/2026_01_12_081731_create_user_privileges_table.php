@@ -14,8 +14,23 @@ return new class extends Migration
         Schema::create('user_privileges', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
-            $table->foreignId('mst_action_id')->comment('what action to do in this privilege')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
-            $table->foreignId('mst_privilege_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
+
+            $table->unsignedTinyInteger('mst_action_id')->comment('what action to do in this privilege');
+            $table->foreign('mst_action_id')
+                    ->references('id')
+                    ->on('mst_actions')
+                    ->constrained()
+                    ->cascadeOnDelete()
+                    ->cascadeOnUpdate();
+
+            $table->unsignedSmallInteger('mst_privilege_id');
+            $table->foreign('mst_privilege_id')
+                    ->references('id')
+                    ->on('mst_privileges')
+                    ->constrained()
+                    ->cascadeOnDelete()
+                    ->cascadeOnUpdate();
+
             $table->timestamp('since')->nullable()->useCurrent();
             $table->timestamp('until')->nullable();
             $table->timestamp('created_at')->useCurrent();
