@@ -15,14 +15,6 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
 
-            $table->unsignedTinyInteger('mst_action_id')->comment('what action to do in this privilege');
-            $table->foreign('mst_action_id')
-                    ->references('id')
-                    ->on('mst_actions')
-                    ->constrained()
-                    ->cascadeOnDelete()
-                    ->cascadeOnUpdate();
-
             $table->unsignedSmallInteger('mst_privilege_id');
             $table->foreign('mst_privilege_id')
                     ->references('id')
@@ -36,7 +28,7 @@ return new class extends Migration
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
             $table->softDeletes('deleted_at', precision: 0)->comment("is this row deleted? if yes, since when?");;
-            $table->unique(['user_id', 'mst_action_id', 'mst_privilege_id']);
+            $table->unique(['user_id', 'mst_privilege_id']);
         });
     }
 

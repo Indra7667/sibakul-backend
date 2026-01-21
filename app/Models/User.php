@@ -27,7 +27,6 @@ class User extends Authenticatable
      */
     // protected $with = ['privileges','roles']; // two-way pivot
     protected $with = ['roles', 'userPrivileges']; // three-way pivot
-    // protected $with = ['roles', 'userPrivileges', 'userPrivileges.action', 'userPrivileges.privilege']; // three-way pivot
 
     /**
      * The attributes that are mass assignable.
@@ -68,7 +67,7 @@ class User extends Authenticatable
 
     /**
      * The privileges that belong to the User
-     *
+     * use this if you don't need actions related to the privileges
      * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
      */
     public function privileges(): BelongsToMany
@@ -90,7 +89,7 @@ class User extends Authenticatable
 
     /**
      * Get all of the userPrivileges for the User
-     *
+     * use this if you need the list of posible action of each privileges
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
     public function userPrivileges(): HasMany

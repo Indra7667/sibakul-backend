@@ -5,9 +5,20 @@ namespace App\Models\Privilege;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use App\Models\MstAction;
 use App\Models\Privilege\MstPrivilege;
+use App\Models\Privilege\UserPrivilegeAction;
 
+
+// pivot table to connect users and their privilege
+/*
+"
+[a user could have one or more privilege].
+on each of those privilege,
+user could either create, view, update, and/or delete data related to said privilege
+"
+*/
 class UserPrivilege extends Model
 {
     use SoftDeletes;
@@ -35,11 +46,11 @@ class UserPrivilege extends Model
     /**
      * Get the action type of the UserPrivilege
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
      */
-    public function action(): BelongsTo
+    public function action(): BelongsToMany
     {
-        return $this->belongsTo(MstAction::class, 'mst_action_id');
+        return $this->belongsToMany( MstAction::class, UserPrivilegeAction::class);
     }
 
     /**
