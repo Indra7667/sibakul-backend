@@ -23,7 +23,7 @@ user could either create, view, update, and/or delete data related to said privi
 class UserPrivilege extends Model
 {
     use SoftDeletes;
-    // protected $with = ["actions", "privilege"];
+    protected $with = ["privilege"];
 
     protected $guarded = []; // uncomment for seeding
     // protected $fillable = []; // uncomment for production
