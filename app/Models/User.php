@@ -9,6 +9,7 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Laravel\Sanctum\HasApiTokens;
 
 use App\Models\Privilege\UserPrivilege;
@@ -26,7 +27,7 @@ class User extends Authenticatable
      * @var list<string>
      */
     // protected $with = ['privileges','roles']; // two-way pivot
-    protected $with = ['roles', 'userPrivileges']; // three-way pivot
+    // protected $with = ['roles', 'userPrivileges']; // three-way pivot
 
     /**
      * The attributes that are mass assignable.
@@ -95,5 +96,15 @@ class User extends Authenticatable
     public function userPrivileges(): HasMany
     {
         return $this->hasMany(UserPrivilege::class);
+    }
+
+    /**
+     * Get all of the userPrivileges for the User
+     * use this if you need the list of posible action of each privileges
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function userRoles(): HasMany
+    {
+        return $this->hasMany(UserRole::class);
     }
 }

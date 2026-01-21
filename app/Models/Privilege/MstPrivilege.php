@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class MstPrivilege extends Model
 {
     use SoftDeletes;
+    // protected $with = ['role'];
     protected $guarded = []; // uncomment for seeding
     // protected $fillable = []; // uncomment for production
 
@@ -47,6 +48,6 @@ class MstPrivilege extends Model
      */
     public function role(): BelongsTo
     {
-        return $this->belongsTo(MstRole::class);
+        return $this->belongsTo(MstRole::class, 'mst_role_id');
     }
 }

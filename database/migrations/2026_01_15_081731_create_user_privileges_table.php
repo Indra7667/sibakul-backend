@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('user_privileges', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
+            $table->foreignId('user_role_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
 
             $table->unsignedSmallInteger('mst_privilege_id');
             $table->foreign('mst_privilege_id')
@@ -28,7 +28,7 @@ return new class extends Migration
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
             $table->softDeletes('deleted_at', precision: 0)->comment("is this row deleted? if yes, since when?");;
-            $table->unique(['user_id', 'mst_privilege_id']);
+            $table->unique(['user_role_id', 'mst_privilege_id']);
         });
     }
 
