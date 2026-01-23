@@ -74,18 +74,7 @@ class User extends Authenticatable
     public function privileges(): BelongsToMany
     {
         return $this->belongsToMany(MstPrivilege::class, UserPrivilege::class)
-            ->withPivot('mst_action_id', 'since', 'until', 'created_at', 'updated_at');
-    }
-
-    /**
-     * The roles that belong to the User
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
-     */
-    public function roles(): BelongsToMany
-    {
-        return $this->belongsToMany(MstRole::class, UserRole::class)
-            ->withPivot('since', 'until', 'created_at', 'updated_at');
+            ->withPivot( 'since', 'until', 'created_at', 'updated_at');
     }
 
     /**
@@ -96,15 +85,5 @@ class User extends Authenticatable
     public function userPrivileges(): HasMany
     {
         return $this->hasMany(UserPrivilege::class);
-    }
-
-    /**
-     * Get all of the userPrivileges for the User
-     * use this if you need the list of posible action of each privileges
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany
-     */
-    public function userRoles(): HasMany
-    {
-        return $this->hasMany(UserRole::class);
     }
 }

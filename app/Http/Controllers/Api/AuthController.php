@@ -10,10 +10,10 @@ class AuthController extends Controller
 {
     public function getUser(Request $req){
         $user = $req->user()
-        ->load('userRoles')
-        ->load('userRoles.userPrivilege')
-        ->load('userRoles.userPrivilege.actions')
+        ->load('privileges')
+        ->load('privileges.role')
         ;
+
         // $privileges = $user->userPrivileges
         //                 ->load('actions')
         //                 ->load('privilege')
