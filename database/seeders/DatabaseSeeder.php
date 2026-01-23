@@ -84,12 +84,16 @@ class DatabaseSeeder extends Seeder
                     'detail' => 'mengurus permintaan free ongkir'
                 ],
                 [
-                    'name'  => 'customer service',
+                    'name'  => 'olah data umkm',
                     'detail' => 'mengakses data ukm dan data-data yang akan dibutuhkan untuk melayani UKM'
                 ],
                 [
                     'name'  => 'BLUT',
                     'detail' => 'layanan usaha terpadu UKM'
+                ],
+                [
+                    'name'  => 'Administratif',
+                    'detail' => 'administratif dinas'
                 ],
             ]
         );
@@ -215,7 +219,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $CSV = MstRole::select('id')->where('name', '=', 'Customer Service')->pluck('id')->first();
+        $CSV = MstRole::select('id')->where('name', '=', 'olah data umkm')->pluck('id')->first();
         MstPrivilege::insert(
             [ // CSV
                 [
@@ -230,6 +234,54 @@ class DatabaseSeeder extends Seeder
                     'detail'        => 'akses data tertentu dari UMKM',
                     'deleted_at'    => null
                 ]
+            ]
+        );
+
+        $BLT = MstRole::select('id')->where('name', '=', 'BLUT')->pluck('id')->first();
+        MstPrivilege::insert(
+            [ // BLT
+                [
+                    'mst_role_id' => $BLT,
+                    'name'          => 'statistik BLUT',
+                    'detail'        => 'data statistik BLUT',
+                    'deleted_at'    => null
+                ],
+                [
+                    'mst_role_id' => $BLT,
+                    'name'          => 'Pendampingan BLUT',
+                    'detail'        => 'data Pendampingan BLUT', // untuk kegiatan kumkm tunggal
+                    'deleted_at'    => null
+                ],
+                // [
+                //     'mst_role_id' => $BLT,
+                //     'name'          => 'kegiatan BLUT',
+                //     'detail'        => 'data kegiatan BLUT', // untuk kegiatan banyak kumkm
+                //     'deleted_at'    => null
+                // ],
+                // [
+                //     'mst_role_id' => $BLT,
+                //     'name'          => 'jadwal kegiatan BLUT',
+                //     'detail'        => 'data jadwal kegiatan BLUT', // untuk kegiatan banyak kumkm
+                //     'deleted_at'    => null
+                // ],
+            ]
+        );
+
+        $ADM = MstRole::select('id')->where('name', '=', 'Administratif')->pluck('id')->first();
+        MstPrivilege::insert(
+            [ // BLT
+                [
+                    'mst_role_id' => $ADM,
+                    'name'          => 'data kegiatan',
+                    'detail'        => 'data daftar kegiatan',
+                    'deleted_at'    => null
+                ],
+                [
+                    'mst_role_id' => $ADM,
+                    'name'          => 'data jadwal kegiatan',
+                    'detail'        => 'penjadwalan kegiatan',
+                    'deleted_at'    => null
+                ],
             ]
         );
     }
