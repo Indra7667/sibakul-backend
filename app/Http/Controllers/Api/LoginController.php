@@ -7,6 +7,8 @@ use App\Http\Controllers\Api\AuthController as Controller;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Database\Eloquent\Builder;
+use Carbon\Carbon;
 
 class LoginController extends Controller
 {
@@ -69,7 +71,14 @@ class LoginController extends Controller
 
         try {
 
-            if (Auth::attempt(['username' => $req->username, 'password' => $raw->password])) {
+            if (Auth::attempt([
+                'username' => $req->username,
+                'password' => $raw->password,
+                fn (Builder $query) => $query
+                    ->whereNotNull(['pegawai_since','pegawai_until'])
+                    ->where('pegawai_since', '<=',Carbon::now()->format('Y-m-d H:i:s'))
+                    ->where('pegawai_until', '>', Carbon::now()->format('Y-m-d H:i:s')),
+                ])) {
                 $raw->session()->regenerate();
                 $this->makeResponse(200, 'login berhasil');
             } else {
