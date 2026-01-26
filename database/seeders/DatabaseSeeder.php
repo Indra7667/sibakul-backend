@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use App\Models\MstAction;
+use App\Models\MstTag;
 use App\Models\Privilege\MstPrivilege;
 use App\Models\Privilege\MstRole;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -58,6 +59,7 @@ class DatabaseSeeder extends Seeder
         $this->ukmData();
         $this->blut();
         $this->administrative();
+        $this->tags();
     }
 
     private function addActions():void{
@@ -343,6 +345,94 @@ class DatabaseSeeder extends Seeder
                     'name'          => 'data jadwal kegiatan',
                     'detail'        => 'penjadwalan kegiatan',
                     'deleted_at'    => null
+                ],
+            ]
+        );
+    }
+
+    private function tags(): void
+    {
+        MstTag::insert(
+            [
+                [
+                    'name' => 'test',
+                    'default_color' => null,
+                    'system_tag_since' => Carbon::now()
+                ],
+                [
+                    'name' => 'proses kurasi markethub',
+                    'default_color' => "#0000ff",
+                    'system_tag_since' => Carbon::now()
+                ],
+                [
+                    'name' => 'lolos kurasi markethub',
+                    'default_color' => "#00ff00",
+                    'system_tag_since' => Carbon::now()
+                ],
+                [
+                    'name' => 'belum lolos kurasi markethub',
+                    'default_color' => "#ff0000",
+                    'system_tag_since' => Carbon::now()
+                ],
+                [
+                    'name' => 'proses verifikasi pkgyia',
+                    'default_color' => "#0000ff",
+                    'system_tag_since' => Carbon::now()
+                ],
+                [
+                    'name' => 'lolos verifikasi pkgyia',
+                    'default_color' => "#00ff00",
+                    'system_tag_since' => Carbon::now()
+                ],
+                [
+                    'name' => 'belum lolos verifikasi pkgyia',
+                    'default_color' => "#ff0000",
+                    'system_tag_since' => Carbon::now()
+                ],
+                [
+                    'name' => 'proses kurasi pkgyia',
+                    'default_color' => "#0000ff",
+                    'system_tag_since' => Carbon::now()
+                ],
+                [
+                    'name' => 'lolos kurasi pkgyia',
+                    'default_color' => "#00ff00",
+                    'system_tag_since' => Carbon::now()
+                ],
+                [
+                    'name' => 'belum lolos kurasi pkgyia',
+                    'default_color' => "#ff0000",
+                    'system_tag_since' => Carbon::now()
+                ],
+                [
+                    'name' => 'proses QC pkgyia',
+                    'default_color' => "#0000ff",
+                    'system_tag_since' => Carbon::now()
+                ],
+                [
+                    'name' => 'lolos QC pkgyia',
+                    'default_color' => "#00ff00",
+                    'system_tag_since' => Carbon::now()
+                ],
+                [
+                    'name' => 'belum lolos QC pkgyia',
+                    'default_color' => "#ff0000",
+                    'system_tag_since' => Carbon::now()
+                ],
+                [
+                    'name' => 'proses kurasi ekspor',
+                    'default_color' => "#0000ff",
+                    'system_tag_since' => Carbon::now()
+                ],
+                [
+                    'name' => 'lolos kurasi ekspor',
+                    'default_color' => "#00ff00",
+                    'system_tag_since' => Carbon::now()
+                ],
+                [
+                    'name' => 'belum lolos kurasi ekspor',
+                    'default_color' => "#ff0000",
+                    'system_tag_since' => Carbon::now()
                 ],
             ]
         );
