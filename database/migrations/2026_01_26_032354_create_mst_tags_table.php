@@ -20,7 +20,7 @@ return new class extends Migration
         Schema::create('mst_tags', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->foreignId('user_id')->nullable()->comment('original creator, write only, null if system');
+            $table->foreignId('user_id')->nullable()->constrained()->cascadeOnDelete()->cascadeOnUpdate()->comment('original creator, write only, null if system');
             $table->timestamp('system_tag_since')->nullable()->comment('disallow manual usage if not null');
             $table->string('default_color', 7)->nullable()->comment("use hex");
             $table->timestamp('created_at')->useCurrent();
