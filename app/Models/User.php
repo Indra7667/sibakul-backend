@@ -9,6 +9,7 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Laravel\Sanctum\HasApiTokens;
 
 use App\Models\Privilege\UserPrivilege;
@@ -26,7 +27,7 @@ class User extends Authenticatable
      * @var list<string>
      */
     // protected $with = ['privileges','roles']; // two-way pivot
-    protected $with = ['roles', 'userPrivileges']; // three-way pivot
+    // protected $with = ['roles', 'userPrivileges']; // three-way pivot
 
     /**
      * The attributes that are mass assignable.
@@ -73,18 +74,7 @@ class User extends Authenticatable
     public function privileges(): BelongsToMany
     {
         return $this->belongsToMany(MstPrivilege::class, UserPrivilege::class)
-            ->withPivot('mst_action_id', 'since', 'until', 'created_at', 'updated_at');
-    }
-
-    /**
-     * The roles that belong to the User
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
-     */
-    public function roles(): BelongsToMany
-    {
-        return $this->belongsToMany(MstRole::class, UserRole::class)
-            ->withPivot('since', 'until', 'created_at', 'updated_at');
+            ->withPivot( 'since', 'until', 'created_at', 'updated_at');
     }
 
     /**

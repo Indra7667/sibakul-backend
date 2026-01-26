@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use App\Models\MstAction;
 use App\Models\Privilege\MstPrivilege;
 use App\Models\Privilege\UserPrivilegeAction;
@@ -22,7 +23,7 @@ user could either create, view, update, and/or delete data related to said privi
 class UserPrivilege extends Model
 {
     use SoftDeletes;
-    protected $with = ["action", "privilege"];
+    // protected $with = ["privilege"];
 
     protected $guarded = []; // uncomment for seeding
     // protected $fillable = []; // uncomment for production
@@ -48,7 +49,7 @@ class UserPrivilege extends Model
      *
      * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
      */
-    public function action(): BelongsToMany
+    public function actions(): BelongsToMany
     {
         return $this->belongsToMany( MstAction::class, UserPrivilegeAction::class);
     }
