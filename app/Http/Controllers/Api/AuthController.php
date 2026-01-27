@@ -5,24 +5,15 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Privilege\UserPrivilege;
 
 class AuthController extends Controller
 {
     public function getUser(Request $req){
         $user = $req->user()
-        ->load('privileges')
-        ->load('privileges.role')
-        ;
-
-        // $privileges = $user->userPrivileges
-        //                 ->load('actions')
-        //                 ->load('privilege')
-        //                 ->load('privilege.role')
-        //                 ->groupBy('privilege.role.name');
-
-        // $compact = compact('user', 'privileges');
+            ->load('privileges')
+            ->load('privileges.role');
         return $user;
-        // return $compact;
     }
 
     public function logout(Request $req)
