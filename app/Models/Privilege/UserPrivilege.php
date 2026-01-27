@@ -3,10 +3,10 @@
 namespace App\Models\Privilege;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 use App\Models\MstAction;
 use App\Models\Privilege\MstPrivilege;
 use App\Models\Privilege\UserPrivilegeAction;
@@ -20,11 +20,8 @@ on each of those privilege,
 user could either create, view, update, and/or delete data related to said privilege
 "
 */
-class UserPrivilege extends Model
+class UserPrivilege extends Pivot
 {
-    use SoftDeletes;
-    // protected $with = ["privilege"];
-
     protected $guarded = []; // uncomment for seeding
     // protected $fillable = []; // uncomment for production
 
@@ -39,8 +36,7 @@ class UserPrivilege extends Model
             'from' => 'datetime',
             'until' => 'datetime',
             'created_at' => 'datetime',
-            'updated_at' => 'datetime',
-            'deleted_at' => 'datetime'
+            'updated_at' => 'datetime'
         ];
     }
 

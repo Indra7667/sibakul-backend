@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\api;
+namespace App\Http\Controllers\Api;
 
 use App\Common\Sanitation;
 use App\Http\Controllers\Api\AuthController as Controller;
@@ -75,9 +75,9 @@ class LoginController extends Controller
                 'username' => $req->username,
                 'password' => $raw->password,
                 fn (Builder $query) => $query
-                    ->whereNotNull(['pegawai_since','pegawai_until'])
-                    ->where('pegawai_since', '<=',Carbon::now()->format('Y-m-d H:i:s'))
-                    ->where('pegawai_until', '>', Carbon::now()->format('Y-m-d H:i:s')),
+                    ->whereNotNull(['employee_since','employee_until'])
+                    ->where('employee_since', '<=',Carbon::now()->format('Y-m-d H:i:s'))
+                    ->where('employee_until', '>', Carbon::now()->format('Y-m-d H:i:s')),
                 ])) {
                 $raw->session()->regenerate();
                 $this->makeResponse(200, 'login berhasil');

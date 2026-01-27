@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('user_privilege_actions', function (Blueprint $table) {
+        Schema::create('user_privilege_action', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_privilege_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
+            $table->foreignId('user_privilege_id')->constrained('user_privilege')->cascadeOnDelete()->cascadeOnUpdate();
 
             $table->unsignedTinyInteger('mst_action_id')->comment('what action to do in this privilege');
             $table->foreign('mst_action_id')
@@ -27,7 +27,6 @@ return new class extends Migration
             $table->timestamp('until')->nullable();
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
-            $table->softDeletes('deleted_at', precision: 0)->comment("is this row deleted? if yes, since when?");
             $table->unique(['user_privilege_id', 'mst_action_id']);
         });
     }

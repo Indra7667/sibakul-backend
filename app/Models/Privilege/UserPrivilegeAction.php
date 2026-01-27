@@ -3,8 +3,7 @@
 namespace App\Models\Privilege;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
-
+use Illuminate\Database\Eloquent\Relations\Pivot;
 // second pivot table to connect user's privilege and action type
 /*
 "
@@ -14,9 +13,8 @@ on each of those privilege,
 "
 */
 
-class UserPrivilegeAction extends Model
+class UserPrivilegeAction extends Pivot
 {
-    use SoftDeletes;
 
     protected $guarded = [];
 
