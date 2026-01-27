@@ -23,6 +23,11 @@ return new class extends Migration
                     ->cascadeOnDelete()
                     ->cascadeOnUpdate();
 
+            $table->timestamp('can_create')->nullable();
+            $table->timestamp('can_read')->nullable()->useCurrent();
+            $table->timestamp('can_update')->nullable();
+            $table->timestamp('can_delete')->nullable();
+
             $table->timestamp('since')->nullable()->useCurrent();
             $table->timestamp('until')->nullable();
             $table->timestamp('created_at')->useCurrent();

@@ -71,7 +71,7 @@ class User extends Authenticatable
     public function privileges(): BelongsToMany
     {
         return $this->belongsToMany(MstPrivilege::class, UserPrivilege::class)
-            ->withPivot( 'since', 'until', 'created_at', 'updated_at');
+            ->withPivot( 'can_create', 'can_read', 'can_update', 'can_delete', 'since', 'until', 'created_at', 'updated_at');
     }
 
     /**
