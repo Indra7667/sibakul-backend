@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class MstPrivilege extends Model
 {
     use SoftDeletes;
-    // protected $with = ['role'];
+
     protected $guarded = []; // uncomment for seeding
     // protected $fillable = []; // uncomment for production
 

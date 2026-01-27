@@ -5,12 +5,10 @@ namespace App\Models\Privilege;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use App\Models\MstAction;
 use App\Models\Privilege\MstPrivilege;
 use App\Models\Privilege\UserPrivilegeAction;
-
 
 // pivot table to connect users and their privilege
 /*
@@ -47,7 +45,8 @@ class UserPrivilege extends Pivot
      */
     public function actions(): BelongsToMany
     {
-        return $this->belongsToMany( MstAction::class, UserPrivilegeAction::class);
+        return $this->belongsToMany( MstAction::class, UserPrivilegeAction::class, 'user_privilege_id')
+        ->withPivot( 'since', 'until', 'created_at', 'updated_at');
     }
 
     /**

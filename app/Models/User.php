@@ -9,13 +9,10 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Laravel\Sanctum\HasApiTokens;
 
 use App\Models\Privilege\UserPrivilege;
 use App\Models\Privilege\MstPrivilege;
-use App\Models\Privilege\UserRole;
-use App\Models\Privilege\MstRole;
 
 class User extends Authenticatable
 {
@@ -26,8 +23,6 @@ class User extends Authenticatable
      * eager load user's privilege, do note you still need to recheck user's privilege on incoming request
      * @var list<string>
      */
-    // protected $with = ['privileges','roles']; // two-way pivot
-    // protected $with = ['roles', 'userPrivileges']; // three-way pivot
 
     /**
      * The attributes that are mass assignable.
