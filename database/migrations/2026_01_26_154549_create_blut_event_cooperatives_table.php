@@ -12,13 +12,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('event_cooperatives', function (Blueprint $table) {
+        Schema::create('blut_event_cooperatives', function (Blueprint $table) {
             $table->id();
             $table->unsignedInteger('NIK')->comment('nomor induk koperasi');
-            $table->foreignId('event_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
+            $table->foreignId('schedule_id')->constrained('blut_event_schedules')->cascadeOnDelete()->cascadeOnUpdate();
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
-            $table->softDeletes('deleted_at', precision: 0)->comment("is this row deleted? if yes, since when?");
         });
     }
 

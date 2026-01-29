@@ -11,12 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('events', function (Blueprint $table) {
+        Schema::create('blut_event_schedules', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('blut_event_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
             $table->string('name');
-            $table->timestamp('since')->nullable();
-            $table->timestamp('until')->nullable();
-            $table->foreignId('created_by')->constrained('users')->cascadeOnDelete()->cascadeOnUpdate();
+            $table->string('description');
+            $table->timestamp('start')->nullable();
+            $table->timestamp('end')->nullable();
+            $table->timestamp('capacity')->nullable();
+            $table->timestamp('location')->nullable();
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
             $table->softDeletes('deleted_at', precision: 0)->comment("is this row deleted? if yes, since when?");
@@ -28,6 +31,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('events');
+        Schema::dropIfExists('blut_event_schedules');
     }
 };
