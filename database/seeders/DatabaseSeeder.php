@@ -25,7 +25,8 @@ class DatabaseSeeder extends Seeder
         $AFO,
         $CSV,
         $BLT,
-        $ADM;
+        $ADM,
+        $FTP;
 
     /**
      * Seed the application's database.
@@ -43,7 +44,7 @@ class DatabaseSeeder extends Seeder
             'username' => Fake('id_ID')->name($gender ? 'male' : 'female'),
             'name' => Fake('id_ID')->name($gender ? 'male' : 'female'),
             'email' => Fake()->email(),
-            'password' => Hash::make('@password123'),
+            'password' => Hash::make('@Password123'),
         ]);
 
         $this->addActions();
@@ -59,10 +60,12 @@ class DatabaseSeeder extends Seeder
         $this->ukmData();
         $this->blut();
         $this->administrative();
+        $this->fotoProduk();
         $this->tags();
     }
 
-    private function addActions():void{
+    private function addActions(): void
+    {
         MstAction::insert(
             [
                 [
@@ -129,21 +132,28 @@ class DatabaseSeeder extends Seeder
                     'name'  => 'Administratif',
                     'detail' => 'administratif dinas'
                 ],
+                [
+                    'name'  => 'Foto Produk',
+                    'detail' => 'data terkait layanan foto produk'
+                ],
             ]
         );
     }
 
-    private function mapRoles() : void {
-        $this->DEV = MstRole::select('id')->where('name', '=', 'developer')->pluck('id')->first();
-        $this->SPA = MstRole::select('id')->where('name', '=', 'superadmin')->pluck('id')->first();
-        $this->EXT = MstRole::select('id')->where('name', '=', 'eksekutif')->pluck('id')->first();
-        $this->MKH = MstRole::select('id')->where('name', '=', 'kurator markethub')->pluck('id')->first();
-        $this->PKG = MstRole::select('id')->where('name', '=', 'kurator PKGYIA')->pluck('id')->first();
-        $this->KEX = MstRole::select('id')->where('name', '=', 'Kurator Ekspor')->pluck('id')->first();
-        $this->AFO = MstRole::select('id')->where('name', '=', 'Admin Free Ongkir')->pluck('id')->first();
-        $this->CSV = MstRole::select('id')->where('name', '=', 'olah data umkm')->pluck('id')->first();
-        $this->BLT = MstRole::select('id')->where('name', '=', 'BLUT')->pluck('id')->first();
-        $this->ADM = MstRole::select('id')->where('name', '=', 'Administratif')->pluck('id')->first();
+    private function mapRoles(): void
+    {
+        $a = MstRole::select(['id', 'name'])->get();
+        $this->DEV = $a->where('name', '=', 'developer')->pluck('id')->first();
+        $this->SPA = $a->where('name', '=', 'superadmin')->pluck('id')->first();
+        $this->EXT = $a->where('name', '=', 'eksekutif')->pluck('id')->first();
+        $this->MKH = $a->where('name', '=', 'kurator markethub')->pluck('id')->first();
+        $this->PKG = $a->where('name', '=', 'kurator PKGYIA')->pluck('id')->first();
+        $this->KEX = $a->where('name', '=', 'kurator ekspor')->pluck('id')->first();
+        $this->AFO = $a->where('name', '=', 'admin free ongkir')->pluck('id')->first();
+        $this->CSV = $a->where('name', '=', 'olah data umkm')->pluck('id')->first();
+        $this->BLT = $a->where('name', '=', 'BLUT')->pluck('id')->first();
+        $this->ADM = $a->where('name', '=', 'Administratif')->pluck('id')->first();
+        $this->FTP = $a->where('name', '=', 'Foto Produk')->pluck('id')->first();
     }
 
     private function executive(): void
@@ -192,14 +202,12 @@ class DatabaseSeeder extends Seeder
                 [
                     'mst_role_id'   => $this->MKH,
                     'name'          => 'produk kurasi markethub',
-                    'detail'        => 'mengajukan produk untuk kurasi markethub',
-                    'deleted_at'    => null
+                    'detail'        => 'mengajukan produk untuk kurasi markethub'
                 ],
                 [
                     'mst_role_id'   => $this->EXT,
                     'name'          => 'statistik markethub',
-                    'detail'        => 'data statistik markethub',
-                    'deleted_at'    => null
+                    'detail'        => 'data statistik markethub'
                 ]
             ]
         );
@@ -212,26 +220,22 @@ class DatabaseSeeder extends Seeder
                 [
                     'mst_role_id'   => $this->PKG,
                     'name'          => 'produk verifikasi PKGYIA',
-                    'detail'        => 'data produk verifikasi PKGYIA',
-                    'deleted_at'    => null
+                    'detail'        => 'data produk verifikasi PKGYIA'
                 ],
                 [
                     'mst_role_id'   => $this->PKG,
                     'name'          => 'Produk Kurasi PKGYIA',
-                    'detail'        => 'data produk kurasi PKGYIA',
-                    'deleted_at'    => null
+                    'detail'        => 'data produk kurasi PKGYIA'
                 ],
                 [
                     'mst_role_id'   => $this->PKG,
                     'name'          => 'Produk qc PKGYIA',
-                    'detail'        => 'data produk qc PKGYIA',
-                    'deleted_at'    => null
+                    'detail'        => 'data produk qc PKGYIA'
                 ],
                 [
                     'mst_role_id'   => $this->EXT,
                     'name'          => 'Statistik PKGYIA',
-                    'detail'        => 'data statistik PKGYIA',
-                    'deleted_at'    => null
+                    'detail'        => 'data statistik PKGYIA'
                 ]
             ]
         );
@@ -245,14 +249,12 @@ class DatabaseSeeder extends Seeder
                 [
                     'mst_role_id'   => $this->KEX,
                     'name'          => 'produk kurasi ekspor',
-                    'detail'        => 'data produk kurasi ekspor',
-                    'deleted_at'    => null
+                    'detail'        => 'data produk kurasi ekspor'
                 ],
                 [
                     'mst_role_id'   => $this->EXT,
                     'name'          => 'statistik ekspor',
-                    'detail'        => 'data statistik ekspor',
-                    'deleted_at'    => null
+                    'detail'        => 'data statistik ekspor'
                 ]
             ]
         );
@@ -265,14 +267,12 @@ class DatabaseSeeder extends Seeder
                 [
                     'mst_role_id'   => $this->AFO,
                     'name'          => 'order free ongkir',
-                    'detail'        => 'Data order Free Ongkir',
-                    'deleted_at'    => null
+                    'detail'        => 'Data order Free Ongkir'
                 ],
                 [
                     'mst_role_id'   => $this->EXT,
                     'name'          => 'statistik order free ongkir',
-                    'detail'        => 'data statistik free ongkir',
-                    'deleted_at'    => null
+                    'detail'        => 'data statistik free ongkir'
                 ],
             ]
         );
@@ -285,14 +285,12 @@ class DatabaseSeeder extends Seeder
                 [
                     'mst_role_id'   => $this->CSV,
                     'name'          => 'pengajuan lupa password',
-                    'detail'        => 'daftar pengajuan lupa password',
-                    'deleted_at'    => null
+                    'detail'        => 'daftar pengajuan lupa password'
                 ],
                 [
                     'mst_role_id'   => $this->CSV,
                     'name'          => 'data umkm',
-                    'detail'        => 'akses data tertentu dari UMKM',
-                    'deleted_at'    => null
+                    'detail'        => 'akses data tertentu dari UMKM'
                 ]
             ]
         );
@@ -305,14 +303,12 @@ class DatabaseSeeder extends Seeder
                 [
                     'mst_role_id'   => $this->BLT,
                     'name'          => 'statistik BLUT',
-                    'detail'        => 'data statistik BLUT',
-                    'deleted_at'    => null
+                    'detail'        => 'data statistik BLUT'
                 ],
                 [
                     'mst_role_id'   => $this->BLT,
                     'name'          => 'Pendampingan BLUT',
-                    'detail'        => 'data Pendampingan BLUT', // untuk kegiatan kumkm tunggal
-                    'deleted_at'    => null
+                    'detail'        => 'data Pendampingan BLUT' // untuk kegiatan kumkm tunggal
                 ],
                 // [
                 //     'mst_role_id'   => $this->BLT,
@@ -337,14 +333,40 @@ class DatabaseSeeder extends Seeder
                 [
                     'mst_role_id'   => $this->ADM,
                     'name'          => 'data kegiatan',
-                    'detail'        => 'data daftar kegiatan',
-                    'deleted_at'    => null
+                    'detail'        => 'data daftar kegiatan'
                 ],
                 [
                     'mst_role_id'   => $this->ADM,
                     'name'          => 'data jadwal kegiatan',
-                    'detail'        => 'penjadwalan kegiatan',
-                    'deleted_at'    => null
+                    'detail'        => 'penjadwalan kegiatan'
+                ],
+            ]
+        );
+    }
+
+    private function fotoProduk(): void
+    {
+        MstPrivilege::insert(
+            [ // BLT
+                [
+                    'mst_role_id'   => $this->FTP,
+                    'name'          => 'pengunjung foto produk',
+                    'detail'        => 'daftar pengunjung foto produk',
+                ],
+                [
+                    'mst_role_id'   => $this->FTP,
+                    'name'          => 'skema kegiatan foto produk',
+                    'detail'        => 'skematisasi pembatasan kegiatan foto produk',
+                ],
+                [
+                    'mst_role_id'   => $this->FTP,
+                    'name'          => 'jadwal skema kegiatan foto produk',
+                    'detail'        => 'penjadwalan skema kegiatan foto produk',
+                ],
+                [
+                    'mst_role_id'   => $this->EXT,
+                    'name'          => 'statistik foto produk',
+                    'detail'        => 'statistik kegiatan foto produk'
                 ],
             ]
         );
