@@ -7,6 +7,7 @@ use App\Models\MstAction;
 use App\Models\MstTag;
 use App\Models\Privilege\MstPrivilege;
 use App\Models\Privilege\MstRole;
+use App\Models\Blut\BlutService;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -324,6 +325,49 @@ class DatabaseSeeder extends Seeder
                 // ],
             ]
         );
+
+        BlutService::insert([
+            [
+                'name' => 'Layanan konsultasi dan pendampingan usaha',
+                'description' => ''
+            ],
+            [
+                'name' => 'Layanan pendaftaran usaha pada sistem perizinan berusaha terintegrasi secara elektronik',
+                'description' => ''
+            ],
+            [
+                'name' => 'Layanan pelatihan teknis dan managerial',
+                'description' => ''
+            ],
+            [
+                'name' => 'Layanan pemenuhan sertifikasi dan standarisasi produk',
+                'description' => ''
+            ],
+            [
+                'name' => 'pengembangan produk unggulan daerah',
+                'description' => ''
+            ],
+            [
+                'name' => 'pengembangan kemasan produk',
+                'description' => ''
+            ],
+            [
+                'name' => 'layanan promosi dan pemasaran produk serta informasi pasar',
+                'description' => ''
+            ],
+            [
+                'name' => 'Layanan Inkubasi Bisnis',
+                'description' => ''
+            ],
+            [
+                'name' => 'Layanan pendataan KUMKM dan Wirausaha',
+                'description' => ''
+            ],
+            [
+                'name' => 'seleksi pelaku usaha dan kurasi produk umk',
+                'description' => ''
+            ]
+        ]);
     }
 
     private function administrative(): void
