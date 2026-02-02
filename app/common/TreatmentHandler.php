@@ -9,9 +9,11 @@ class TreatmentHandler
     private static array $treatments = [
         "integer"   => ["numeric"],
         "string"    => ["strTag", "strQuote"],
+        "wysiwyg"   => ["wysiwyg", "strQuote"],
         "boolean"   => ["boolean"],
         "null"      => ["nullify"] # I doubt this will ever be used, but at least I could use it for fallbacks
     ];
+
     /**
      * get treatment related to data type
      * @param string $type
@@ -20,7 +22,7 @@ class TreatmentHandler
     final public static function getTreatment(string $type): array
     {
         $normal = TypeHandler::normalizeType($type);
-        return self::$treatments[$normal];
+        return \array_key_exists($normal, self::$treatments) ? self::$treatments[$normal] : [];
     }
 }
 
