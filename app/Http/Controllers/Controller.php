@@ -6,7 +6,7 @@ abstract class Controller
 {
     //
     protected $api_response = [
-        'status'    => 500,
+        'status'    => 100, // 100 = continue
         'toast'     => "error",
         'data'      => null,
         'message'   => "unexpected error occured"

@@ -3,9 +3,9 @@
 namespace App\Models\Blut;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use App\Models\Blut\MstBlutService;
+use App\Models\Blut\BlutService;
 use App\Models\Blut\BlutEventSchedule;
 
 class BlutEvent extends Model
@@ -27,11 +27,11 @@ class BlutEvent extends Model
     /**
      * Get the service associated with the Event
      *
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function service(): HasOne
+    public function service(): BelongsTo
     {
-        return $this->hasOne(MstBlutService::class);
+        return $this->belongsTo(BlutService::class);
     }
 
     /**
