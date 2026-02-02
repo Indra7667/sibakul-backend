@@ -9,6 +9,8 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Builder;
 use Carbon\Carbon;
+use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\Log;
 
 class LoginController extends Controller
 {
@@ -59,33 +61,46 @@ class LoginController extends Controller
 
     public function pegawai(Request $raw): Response
     {
-        $raw->validate([
-            'username'      => ['required'],
-            'password'      => ['required']
-        ]);
-
-        $sanitation = new Sanitation();
-        $sanitation->sanitate('username', 'string', $raw->username, 64, false);
-        // $sanitation->sanitate('password', 'string', $raw->password, 64, false);
-        $req = $sanitation->toObject();
-
         try {
+            $raw->validate([
+                'username'      => ['required'],
+                'password'      => ['required']
+            ]);
+        } catch (ValidationException $th) {
+            $this->makeResponse(400, $th->getMessage());
+            Log::error($th->getMessage());
+        }
 
-            if (Auth::attempt([
-                'username' => $req->username,
-                'password' => $raw->password,
-                fn (Builder $query) => $query
-                    ->whereNotNull(['employee_since','employee_until'])
-                    ->where('employee_since', '<=',Carbon::now()->format('Y-m-d H:i:s'))
-                    ->where('employee_until', '>', Carbon::now()->format('Y-m-d H:i:s')),
-                ])) {
-                $raw->session()->regenerate();
-                $this->makeResponse(200, 'login berhasil');
-            } else {
-                $this->makeConfigurableResponse(401, 'warning', 'username atau password tidak ditemukan');
+        if ($this->api_response['status'] === 100) {
+            try {
+                $sanitation = new Sanitation();
+                $sanitation->sanitate('username', 'string', $raw->username, 64, false);
+                // $sanitation->sanitate('password', 'string', $raw->password, 64, false);
+                $req = $sanitation->toObject();
+            } catch (\Throwable $th) {
+                $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
+                Log::error($th->getMessage());
             }
-        } catch (\Throwable $th) {
-            $this->makeResponse(500, $th->getMessage());
+        }
+
+        if ($this->api_response['status'] === 100) {
+            try {
+                if (Auth::attempt([
+                    'username' => $req->username,
+                    'password' => $raw->password,
+                    fn(Builder $query) => $query
+                        ->whereNotNull(['employee_since', 'employee_until'])
+                        ->where('employee_since', '<=', Carbon::now()->format('Y-m-d H:i:s'))
+                        ->where('employee_until', '>', Carbon::now()->format('Y-m-d H:i:s')),
+                ])) {
+                    $raw->session()->regenerate();
+                    $this->makeResponse(200, 'login berhasil');
+                } else {
+                    $this->makeConfigurableResponse(401, 'warning', 'username atau password tidak ditemukan');
+                }
+            } catch (\Throwable $th) {
+                $this->makeResponse(500, $th->getMessage());
+            }
         }
 
         return response($this->api_response, $this->api_response['status']);
