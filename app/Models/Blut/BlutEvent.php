@@ -31,7 +31,7 @@ class BlutEvent extends Model
      */
     public function service(): BelongsTo
     {
-        return $this->belongsTo(BlutService::class);
+        return $this->belongsTo(BlutService::class,'blut_service_id');
     }
 
     /**

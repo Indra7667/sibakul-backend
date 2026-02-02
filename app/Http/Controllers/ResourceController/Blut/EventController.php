@@ -45,6 +45,7 @@ class EventController extends Controller
             try {
                 $events_raw = BlutEvent::select([
                     'id',
+                    'blut_service_id',
                     'name',
                     'description',
                     'created_at',
