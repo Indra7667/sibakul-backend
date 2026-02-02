@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('blut_event_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
             $table->string('name');
-            $table->string('description');
+            $table->string('description')->nullable();
             $table->timestamp('start')->nullable();
             $table->timestamp('end')->nullable();
             $table->timestamp('capacity')->nullable();

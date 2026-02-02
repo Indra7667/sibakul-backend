@@ -328,44 +328,34 @@ class DatabaseSeeder extends Seeder
 
         BlutService::insert([
             [
-                'name' => 'Layanan konsultasi dan pendampingan usaha',
-                'description' => ''
+                'name' => 'Layanan konsultasi dan pendampingan usaha'
             ],
             [
-                'name' => 'Layanan pendaftaran usaha pada sistem perizinan berusaha terintegrasi secara elektronik',
-                'description' => ''
+                'name' => 'Layanan pendaftaran usaha pada sistem perizinan berusaha terintegrasi secara elektronik'
             ],
             [
-                'name' => 'Layanan pelatihan teknis dan managerial',
-                'description' => ''
+                'name' => 'Layanan pelatihan teknis dan managerial'
             ],
             [
-                'name' => 'Layanan pemenuhan sertifikasi dan standarisasi produk',
-                'description' => ''
+                'name' => 'Layanan pemenuhan sertifikasi dan standarisasi produk'
             ],
             [
-                'name' => 'pengembangan produk unggulan daerah',
-                'description' => ''
+                'name' => 'pengembangan produk unggulan daerah'
             ],
             [
-                'name' => 'pengembangan kemasan produk',
-                'description' => ''
+                'name' => 'pengembangan kemasan produk'
             ],
             [
-                'name' => 'layanan promosi dan pemasaran produk serta informasi pasar',
-                'description' => ''
+                'name' => 'layanan promosi dan pemasaran produk serta informasi pasar'
             ],
             [
-                'name' => 'Layanan Inkubasi Bisnis',
-                'description' => ''
+                'name' => 'Layanan Inkubasi Bisnis'
             ],
             [
-                'name' => 'Layanan pendataan KUMKM dan Wirausaha',
-                'description' => ''
+                'name' => 'Layanan pendataan KUMKM dan Wirausaha'
             ],
             [
-                'name' => 'seleksi pelaku usaha dan kurasi produk umk',
-                'description' => ''
+                'name' => 'seleksi pelaku usaha dan kurasi produk umk'
             ]
         ]);
     }
