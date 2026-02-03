@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+
 abstract class Controller
 {
     //
@@ -50,5 +53,30 @@ abstract class Controller
         $this->api_response['status'] = $status ?? 500;
         $this->api_response['toast'] = $toast ?? "error";
         $this->api_response['message'] = $message ?? "unexpected error occured";
+    }
+
+    protected function log(Request $raw, string $type = 'error', string $message = "unexpected error occured", string $position = "unknown")
+    {
+        $write = "[{$position}] [user:" . $raw->user()->id ?? 0 . "." . $raw->user()->username ?? 'nousername' . "] {$message}";
+        switch ($type) {
+            case "info":
+                log::info($write);
+                break;
+            case 'alert':
+                Log::alert($write);
+                break;
+            case 'emergency':
+                Log::emergency($write);
+                break;
+            case 'critical':
+                Log::critical($write);
+                break;
+            case 'error':
+                # fallthrough...
+            default:
+                # code...
+                    Log::error($write);
+                break;
+        }
     }
 }

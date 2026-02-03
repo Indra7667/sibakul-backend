@@ -12,12 +12,13 @@ use App\Models\Blut\BlutService;
 
 class EventController extends Controller
 {
+    private string $thisFile = "ResourceController.Blut.EventController";
     /**
      * Display a listing of the resource.
      */
     public function index(Request $raw)
     {
-
+        $feature = "{$this->thisFile}.index";
         try {
             $raw->validate([
                 'search'    => ['nullable', 'string'],
@@ -27,7 +28,7 @@ class EventController extends Controller
         } catch (ValidationException $th) {
             $this->api_response['data'] = $raw->query();
             $this->makeResponse(400, $th->getMessage());
-            Log::error($th->getMessage());
+            $this->log($raw, 'error', $th->getMessage(), "{$feature}.validation");
         }
 
         if ($this->api_response['status'] === 100) {
@@ -38,7 +39,7 @@ class EventController extends Controller
                 $req->sanitate(name: 'paginate', type: 'boolean', value: $raw->paginate, allowNull: false, defaultValue: true);
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
-                Log::error($th->getMessage());
+                $this->log($raw, 'error', $th->getMessage(), "{$feature}.sanitation");
             }
         }
 
@@ -69,7 +70,7 @@ class EventController extends Controller
                 $this->makeResponse(200, 'data fetched successfully');
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, query failed: {$th->getMessage()}");
-                Log::error($th->getMessage());
+                $this->log($raw, 'error', $th->getMessage(), "{$feature}.query");
             }
         }
         $res = $this->api_response;
@@ -81,6 +82,7 @@ class EventController extends Controller
      */
     public function create(Request $raw)
     {
+        $feature = "{$this->thisFile}.create";
 
         try {
             $raw->validate([
@@ -91,6 +93,7 @@ class EventController extends Controller
         } catch (ValidationException $th) {
             $this->api_response['data'] = $raw->query();
             $this->makeResponse(400, $th->getMessage());
+            $this->log($raw, 'error', $th->getMessage(), "{$feature}.validation");
         }
 
         if ($this->api_response['status'] === 100) {
@@ -102,6 +105,7 @@ class EventController extends Controller
                 $blut_service = BlutService::where('id', '=', $req->get('service_id'))->firstOrFail();
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
+                $this->log($raw, 'error', $th->getMessage(), "{$feature}.sanitation");
             }
         }
 
@@ -116,6 +120,7 @@ class EventController extends Controller
                 $this->makeResponse(200, 'data saved successfully');
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, query failed: {$th->getMessage()}");
+                $this->log($raw, 'error', $th->getMessage(), "{$feature}.query");
             }
         }
         $res = $this->api_response;
