@@ -8,6 +8,7 @@ use App\Models\Blut\BlutEvent;
 use App\Common\Sanitation;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Log;
+use App\Models\Blut\BlutService;
 
 class EventController extends Controller
 {
@@ -64,8 +65,8 @@ class EventController extends Controller
                                 });
                         });
                 }
-                $this->makeResponse(200, 'data fetched successfully');
                 $this->api_response['data'] = $req->get('paginate') ? $events_raw->paginate($req->get('show')) : $events_raw->get();
+                $this->makeResponse(200, 'data fetched successfully');
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, query failed: {$th->getMessage()}");
                 Log::error($th->getMessage());
@@ -80,7 +81,45 @@ class EventController extends Controller
      */
     public function create(Request $raw)
     {
-        //
+
+        try {
+            $raw->validate([
+                'name'          => ['required', 'string', 'max:64'],
+                'description'   => ['nullable', 'string'],
+                'service_id'    => ['required', 'numeric']
+            ]);
+        } catch (ValidationException $th) {
+            $this->api_response['data'] = $raw->query();
+            $this->makeResponse(400, $th->getMessage());
+        }
+
+        if ($this->api_response['status'] === 100) {
+            try {
+                $req = new Sanitation();
+                $req->sanitate(name: 'name',        type: 'str', value: $raw->name,         allowNull: false);
+                $req->sanitate(name: 'description', type: 'str', value: $raw->description,  allowNull: true);
+                $req->sanitate(name: 'service_id',  type: 'int', value: $raw->service_id,   allowNull: false);
+                $blut_service = BlutService::where('id', '=', $req->get('service_id'))->firstOrFail();
+            } catch (\Throwable $th) {
+                $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
+            }
+        }
+
+        if ($this->api_response['status'] === 100 && !empty($raw->user->id)) {
+            try {
+                BlutEvent::insert([
+                    "id" => $req->get('id'),
+                    "description" => $req->get('description'),
+                    "service_id" => $req->get('service_id'),
+                    "created_by"    => $raw->user->id
+                ]);
+                $this->makeResponse(200, 'data saved successfully');
+            } catch (\Throwable $th) {
+                $this->makeResponse(500, "server error, query failed: {$th->getMessage()}");
+            }
+        }
+        $res = $this->api_response;
+        return response($res);
     }
 
     /**
