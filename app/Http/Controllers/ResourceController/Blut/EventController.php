@@ -10,6 +10,7 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Log;
 use App\Models\Blut\BlutService;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Auth;
 
 class EventController extends Controller
 {
@@ -21,15 +22,16 @@ class EventController extends Controller
     {
         $feature = "{$this->thisFile}.index";
         try {
-            if ($raw->user()->cannot('viewAny', BlutEvent::class)) {
+            // if(Gate::forUser(request()->user())->denies('blutEvent-viewAny')){
+            if (request()->user()->cannot('viewAny', BlutEvent::class)) {
                 // abort(403);
-                $this->makeConfigurableResponse(403, 'error','access denied');
-                $this->log($raw, 'alert', 'access denied', "{$feature}.gate");
+                $this->makeConfigurableResponse(403, 'error', 'access denied');
+                $this->log('alert', 'access denied', "{$feature}.gate");
             }
         } catch (ValidationException $th) {
-            $this->api_response['data'] = $raw->query();
+            $this->api_response['query'] = $raw->query();
             $this->makeResponse(500, $th->getMessage());
-            $this->log($raw, 'error', $th->getMessage(), "{$feature}.gate");
+            $this->log('error', $th->getMessage(), "{$feature}.gate");
         }
 
         try {
@@ -41,7 +43,7 @@ class EventController extends Controller
         } catch (ValidationException $th) {
             $this->api_response['data'] = $raw->query();
             $this->makeResponse(400, $th->getMessage());
-            $this->log($raw, 'error', $th->getMessage(), "{$feature}.validation");
+            $this->log('error', $th->getMessage(), "{$feature}.validation");
         }
 
         if ($this->api_response['status'] === 100) {
@@ -52,7 +54,7 @@ class EventController extends Controller
                 $req->sanitate(name: 'paginate', type: 'boolean', value: $raw->paginate, allowNull: false, defaultValue: true);
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
-                $this->log($raw, 'error', $th->getMessage(), "{$feature}.sanitation");
+                $this->log('error', $th->getMessage(), "{$feature}.sanitation");
             }
         }
 
@@ -80,10 +82,10 @@ class EventController extends Controller
                         });
                 }
                 $this->api_response['data'] = $req->get('paginate') ? $events_raw->paginate($req->get('show')) : $events_raw->get();
-                $this->makeResponse(200, 'data fetched successfully');
+                $this->makeResponse(200, 'data fetch success');
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, query failed: {$th->getMessage()}");
-                $this->log($raw, 'error', $th->getMessage(), "{$feature}.query");
+                $this->log('error', $th->getMessage(), "{$feature}.query");
             }
         }
         $res = $this->api_response;
@@ -92,10 +94,22 @@ class EventController extends Controller
 
     /**
      * Show the form for creating a new resource.
+     * the results ARE included in the response
      */
     public function create(Request $raw)
     {
         $feature = "{$this->thisFile}.create";
+
+        try {
+            if (request()->user()->cannot('create', BlutEvent::class)) {
+                $this->makeConfigurableResponse(403, 'error', 'access denied');
+                $this->log('alert', 'access denied', "{$feature}.gate");
+            }
+        } catch (ValidationException $th) {
+            $this->api_response['query'] = $raw->query();
+            $this->makeResponse(500, $th->getMessage());
+            $this->log('error', $th->getMessage(), "{$feature}.gate");
+        }
 
         try {
             $raw->validate([
@@ -104,9 +118,9 @@ class EventController extends Controller
                 'service_id'    => ['required', 'numeric']
             ]);
         } catch (ValidationException $th) {
-            $this->api_response['data'] = $raw->query();
+            $this->api_response['query'] = $raw->query();
             $this->makeResponse(400, $th->getMessage());
-            $this->log($raw, 'error', $th->getMessage(), "{$feature}.validation");
+            $this->log('error', $th->getMessage(), "{$feature}.validation");
         }
 
         if ($this->api_response['status'] === 100) {
@@ -115,10 +129,73 @@ class EventController extends Controller
                 $req->sanitate(name: 'name',        type: 'str', value: $raw->name,         allowNull: false);
                 $req->sanitate(name: 'description', type: 'str', value: $raw->description,  allowNull: true);
                 $req->sanitate(name: 'service_id',  type: 'int', value: $raw->service_id,   allowNull: false);
-                $blut_service = BlutService::where('id', '=', $req->get('service_id'))->firstOrFail();
+                BlutService::findOrFail($req->get('service_id'));
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
-                $this->log($raw, 'error', $th->getMessage(), "{$feature}.sanitation");
+                $this->log('error', $th->getMessage(), "{$feature}.sanitation");
+            }
+        }
+
+        if ($this->api_response['status'] === 100 && !empty($raw->user->id)) {
+            try {
+                $newEvent = BlutEvent::create([
+                    "id" => $req->get('id'),
+                    "description" => $req->get('description'),
+                    "service_id" => $req->get('service_id'),
+                    "created_by"    => $raw->user->id
+                ]);
+                $this->api_response['data'] = $newEvent;
+                $this->makeResponse(200, 'data create success');
+            } catch (\Throwable $th) {
+                $this->makeResponse(500, "server error, query failed: {$th->getMessage()}");
+                $this->log('error', $th->getMessage(), "{$feature}.query");
+            }
+        }
+        $res = $this->api_response;
+        return response($res);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     * the result ARE NOT included in the response
+     */
+    public function store(Request $raw)
+    {
+        $feature = "{$this->thisFile}.store";
+
+        try {
+            if (request()->user()->cannot('create', BlutEvent::class)) {
+                $this->makeConfigurableResponse(403, 'error', 'access denied');
+                $this->log('alert', 'access denied', "{$feature}.gate");
+            }
+        } catch (ValidationException $th) {
+            $this->api_response['query'] = $raw->query();
+            $this->makeResponse(500, $th->getMessage());
+            $this->log('error', $th->getMessage(), "{$feature}.gate");
+        }
+
+        try {
+            $raw->validate([
+                'name'          => ['required', 'string', 'max:64'],
+                'description'   => ['nullable', 'string'],
+                'service_id'    => ['required', 'numeric']
+            ]);
+        } catch (ValidationException $th) {
+            $this->api_response['query'] = $raw->query();
+            $this->makeResponse(400, $th->getMessage());
+            $this->log('error', $th->getMessage(), "{$feature}.validation");
+        }
+
+        if ($this->api_response['status'] === 100) {
+            try {
+                $req = new Sanitation();
+                $req->sanitate(name: 'name',        type: 'str', value: $raw->name,         allowNull: false);
+                $req->sanitate(name: 'description', type: 'str', value: $raw->description,  allowNull: true);
+                $req->sanitate(name: 'service_id',  type: 'int', value: $raw->service_id,   allowNull: false);
+                BlutService::findOrFail($req->get('service_id'));
+            } catch (\Throwable $th) {
+                $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
+                $this->log('error', $th->getMessage(), "{$feature}.sanitation");
             }
         }
 
@@ -130,10 +207,10 @@ class EventController extends Controller
                     "service_id" => $req->get('service_id'),
                     "created_by"    => $raw->user->id
                 ]);
-                $this->makeResponse(200, 'data saved successfully');
+                $this->makeResponse(200, 'data store success');
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, query failed: {$th->getMessage()}");
-                $this->log($raw, 'error', $th->getMessage(), "{$feature}.query");
+                $this->log('error', $th->getMessage(), "{$feature}.query");
             }
         }
         $res = $this->api_response;
@@ -141,35 +218,151 @@ class EventController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
      * Display the specified resource.
+     * includes related service data
+     * uses view policy
      */
     public function show(string $id)
     {
-        //
+        $feature = "{$this->thisFile}.show";
+
+        try {
+            $req = new Sanitation();
+            $req->sanitate(name: 'id', type: 'int', value: $id, allowNull: false);
+        } catch (\Throwable $th) {
+            $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
+            $this->log('error', $th->getMessage(), "{$feature}.sanitation");
+        }
+
+        try {
+            if (request()->user()->can('view', [BlutEvent::class, BlutEvent::findOrFail($req->get('id'))])) {
+                $this->makeConfigurableResponse(403, 'error', 'access denied');
+                $this->log('alert', 'access denied', "{$feature}.gate");
+            }
+        } catch (ValidationException $th) {
+            $this->makeResponse(500, $th->getMessage());
+            $this->log('error', $th->getMessage(), "{$feature}.gate");
+        }
+
+        if ($this->api_response['status'] === 100 && !empty(Auth::user()->id)) {
+            try {
+                $result = BlutEvent::select('*')->firstOrFail($req->get('id'))->with('service');
+                $this->api_response['data'] = $result;
+                $this->makeResponse(200, 'data fetch success');
+            } catch (\Throwable $th) {
+                $this->makeResponse(500, "server error, query failed: {$th->getMessage()}");
+                $this->log('error', $th->getMessage(), "{$feature}.query");
+            }
+        }
+        $res = $this->api_response;
+        return response($res);
     }
 
     /**
      * Show the form for editing the specified resource.
+     * does not include related service data
+     * uses view and update policy
      */
     public function edit(string $id)
     {
-        //
+        $feature = "{$this->thisFile}.edit";
+
+        try {
+            $req = new Sanitation();
+            $req->sanitate(name: 'id', type: 'int', value: $id, allowNull: false);
+        } catch (\Throwable $th) {
+            $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
+            $this->log('error', $th->getMessage(), "{$feature}.sanitation");
+        }
+
+        try {
+            if (
+                request()->user()->can('view', [BlutEvent::class, BlutEvent::findOrFail($req->get('id'))])
+                &&
+                request()->user()->can('update', [BlutEvent::class, BlutEvent::findOrFail($req->get('id'))])
+            ) {
+                $this->makeConfigurableResponse(403, 'error', 'access denied');
+                $this->log('alert', 'access denied', "{$feature}.gate");
+            }
+        } catch (ValidationException $th) {
+            $this->makeResponse(500, $th->getMessage());
+            $this->log('error', $th->getMessage(), "{$feature}.gate");
+        }
+
+        if ($this->api_response['status'] === 100 && !empty(Auth::user()->id)) {
+            try {
+                $result = BlutEvent::select('*')->firstOrFail($req->get('id'));
+                $this->api_response['data'] = $result;
+                $this->makeResponse(200, 'data fetch:edit success');
+            } catch (\Throwable $th) {
+                $this->makeResponse(500, "server error, query failed: {$th->getMessage()}");
+                $this->log('error', $th->getMessage(), "{$feature}.query");
+            }
+        }
+        $res = $this->api_response;
+        return response($res);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $raw, string $id)
     {
-        //
+        $feature = "{$this->thisFile}.update";
+
+        try {
+            $raw->validate([
+                'name'          => ['required', 'string', 'max:64'],
+                'description'   => ['nullable', 'string'],
+                'service_id'    => ['required', 'numeric']
+            ]);
+        } catch (ValidationException $th) {
+            $this->api_response['query'] = $raw->query();
+            $this->makeResponse(400, $th->getMessage());
+            $this->log('error', $th->getMessage(), "{$feature}.validation");
+        }
+
+        if ($this->api_response['status'] === 100) {
+            try {
+                $req = new Sanitation();
+                $req->sanitate(name: 'id',          type: 'int', value: $id,                allowNull: false);
+                $req->sanitate(name: 'name',        type: 'str', value: $raw->name,         allowNull: false);
+                $req->sanitate(name: 'description', type: 'str', value: $raw->description,  allowNull: true);
+                $req->sanitate(name: 'service_id',  type: 'int', value: $raw->service_id,   allowNull: false);
+                BlutService::findOrFail($req->get('service_id'));
+            } catch (\Throwable $th) {
+                $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
+                $this->log('error', $th->getMessage(), "{$feature}.sanitation");
+            }
+        }
+
+        try {
+            if (request()->user()->cannot('update', [BlutEvent::class, BlutEvent::findOrFail($req->get('id'))])) {
+                $this->makeConfigurableResponse(403, 'error', 'access denied');
+                $this->log('alert', 'access denied', "{$feature}.gate");
+            }
+        } catch (ValidationException $th) {
+            $this->api_response['query'] = $raw->query();
+            $this->makeResponse(500, $th->getMessage());
+            $this->log('error', $th->getMessage(), "{$feature}.gate");
+        }
+
+        if ($this->api_response['status'] === 100 && !empty($raw->user->id)) {
+            try {
+                $newEvent = BlutEvent::findOrFail($req->get('id'))
+                    ->update([
+                        "description" => $req->get('description'),
+                        "service_id" => $req->get('service_id'),
+                    ]);
+                $this->api_response['data'] = $newEvent;
+                $this->makeResponse(200, 'data update success');
+            } catch (\Throwable $th) {
+                $this->makeResponse(500, "server error, query failed: {$th->getMessage()}");
+                $this->log('error', $th->getMessage(), "{$feature}.query");
+            }
+        }
+        $res = $this->api_response;
+        return response($res);
     }
 
     /**
@@ -177,6 +370,36 @@ class EventController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $feature = "{$this->thisFile}.show";
+
+        try {
+            $req = new Sanitation();
+            $req->sanitate(name: 'id', type: 'int', value: $id, allowNull: false);
+        } catch (\Throwable $th) {
+            $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
+            $this->log('error', $th->getMessage(), "{$feature}.sanitation");
+        }
+
+        try {
+            if (request()->user()->can('view', [BlutEvent::class, BlutEvent::findOrFail($req->get('id'))])) {
+                $this->makeConfigurableResponse(403, 'error', 'access denied');
+                $this->log('alert', 'access denied', "{$feature}.gate");
+            }
+        } catch (ValidationException $th) {
+            $this->makeResponse(500, $th->getMessage());
+            $this->log('error', $th->getMessage(), "{$feature}.gate");
+        }
+
+        if ($this->api_response['status'] === 100 && !empty(Auth::user()->id)) {
+            try {
+                BlutEvent::findOrFail($req->get('id'))->delete();
+                $this->makeResponse(200, 'data delete success');
+            } catch (\Throwable $th) {
+                $this->makeResponse(500, "server error, query failed: {$th->getMessage()}");
+                $this->log('error', $th->getMessage(), "{$feature}.query");
+            }
+        }
+        $res = $this->api_response;
+        return response($res);
     }
 }

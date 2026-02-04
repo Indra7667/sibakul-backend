@@ -13,7 +13,10 @@ class BlutEventPolicy
      */
     public function viewAny(User $user): bool
     {
-        $check = $user->privileges->where('id', '=', 16)->whereNotNull('pivot.can_read');
+        $check = $user
+            ->privileges
+            ->where('id', '=', 16)
+            ->whereNotNull('pivot.can_read');
 
         return !empty($check->first());
         // return Response::deny('test');
@@ -21,13 +24,20 @@ class BlutEventPolicy
 
     /**
      * Determine whether the user can view the model.
+     * currently 4 feb 2026 doesn't need to read event id
+     * add check to event id if needed
      * @param User $user the user model
      * @param BlutEvent $blutEvent id of the event
      * @return Response allow or deny
      */
     public function view(User $user, BlutEvent $blutEvent): bool
     {
-        return false;
+        $check = $user
+            ->privileges
+            ->where('id', '=', 16)
+            ->whereNotNull('pivot.can_read');
+
+        return !empty($check->first());
         // return Response::deny('test');
     }
 
@@ -36,7 +46,14 @@ class BlutEventPolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        $check = $user
+            ->privileges
+            ->where('id', '=', 16)
+            ->whereNotNull('pivot.can_read')
+            ->whereNotNull('pivot.can_create');
+
+        return !empty($check->first());
+        // return false;
     }
 
     /**
@@ -44,7 +61,14 @@ class BlutEventPolicy
      */
     public function update(User $user, BlutEvent $blutEvent): bool
     {
-        return false;
+        $check = $user
+            ->privileges
+            ->where('id', '=', 16)
+            ->whereNotNull('pivot.can_read')
+            ->whereNotNull('pivot.can_update');
+
+        return !empty($check->first());
+        // return false;
     }
 
     /**
@@ -52,7 +76,13 @@ class BlutEventPolicy
      */
     public function delete(User $user, BlutEvent $blutEvent): bool
     {
-        return false;
+        $check = $user
+            ->privileges
+            ->where('id', '=', 16)
+            ->whereNotNull('pivot.can_delete');
+
+        return !empty($check->first());
+        // return false;
     }
 
     /**
@@ -60,7 +90,13 @@ class BlutEventPolicy
      */
     public function restore(User $user, BlutEvent $blutEvent): bool
     {
-        return false;
+        $check = $user
+            ->privileges
+            ->where('id', '=', 16)
+            ->whereNotNull('pivot.can_update');
+
+        return !empty($check->first());
+        // return false;
     }
 
     /**
@@ -68,6 +104,11 @@ class BlutEventPolicy
      */
     public function forceDelete(User $user, BlutEvent $blutEvent): bool
     {
-        return false;
+        $check = $user
+            ->privileges
+            ->where('id', '=', 16)
+            ->whereNotNull('pivot.can_delete');
+
+        return !empty($check->first());
     }
 }
