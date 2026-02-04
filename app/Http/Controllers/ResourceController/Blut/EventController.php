@@ -9,6 +9,7 @@ use App\Common\Sanitation;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Log;
 use App\Models\Blut\BlutService;
+use Illuminate\Support\Facades\Gate;
 
 class EventController extends Controller
 {
@@ -19,6 +20,18 @@ class EventController extends Controller
     public function index(Request $raw)
     {
         $feature = "{$this->thisFile}.index";
+        try {
+            if ($raw->user()->cannot('viewAny', BlutEvent::class)) {
+                // abort(403);
+                $this->makeConfigurableResponse(403, 'error','access denied');
+                $this->log($raw, 'alert', 'access denied', "{$feature}.gate");
+            }
+        } catch (ValidationException $th) {
+            $this->api_response['data'] = $raw->query();
+            $this->makeResponse(500, $th->getMessage());
+            $this->log($raw, 'error', $th->getMessage(), "{$feature}.gate");
+        }
+
         try {
             $raw->validate([
                 'search'    => ['nullable', 'string'],

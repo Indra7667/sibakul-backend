@@ -74,13 +74,13 @@ class User extends Authenticatable
             ->withPivot( 'can_create', 'can_read', 'can_update', 'can_delete', 'since', 'until', 'created_at', 'updated_at');
     }
 
-    /**
-     * Get all of the userPrivileges for the User
-     * use this if you need the list of posible action of each privileges
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany
-     */
-    public function userPrivileges(): HasMany
-    {
-        return $this->hasMany(UserPrivilege::class);
-    }
+    // /**
+    //  * Get all of the userPrivileges for the User
+    //  * use this if you need the list of posible action of each privileges
+    //  * @return \Illuminate\Database\Eloquent\Relations\HasMany
+    //  */
+    // public function userPrivileges(): HasMany
+    // {
+    //     return $this->hasMany(UserPrivilege::class);
+    // }
 }

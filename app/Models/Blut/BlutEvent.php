@@ -7,10 +7,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Models\Blut\BlutService;
 use App\Models\Blut\BlutEventSchedule;
+use App\Policies\Blut\BlutEventPolicy;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 
+#[UsePolicy(BlutEventPolicy::class)]
 class BlutEvent extends Model
 {
-    //
+
     protected function casts(): array
     {
         return [
