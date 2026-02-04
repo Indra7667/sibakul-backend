@@ -311,6 +311,16 @@ class DatabaseSeeder extends Seeder
                     'name'          => 'Pendampingan BLUT',
                     'detail'        => 'data Pendampingan BLUT' // untuk kegiatan kumkm tunggal
                 ],
+                [
+                    'mst_role_id'   => $this->BLT,
+                    'name'          => 'Kegiatan BLUT',
+                    'detail'        => 'data Kegiatan BLUT' // untuk kegiatan kumkm tunggal
+                ],
+                [
+                    'mst_role_id'   => $this->BLT,
+                    'name'          => 'Jadwal Kegiatan BLUT',
+                    'detail'        => 'data Jadwal Kegiatan BLUT' // untuk kegiatan kumkm tunggal
+                ],
                 // [
                 //     'mst_role_id'   => $this->BLT,
                 //     'name'          => 'kegiatan BLUT',
