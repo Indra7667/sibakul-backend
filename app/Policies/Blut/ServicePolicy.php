@@ -8,7 +8,7 @@ use Illuminate\Auth\Access\Response;
 
 class ServicePolicy
 {
-    private $privilege = "Jenis Layanan BLUT";
+    private $privilege = "Jenis layanan BLUT";
 
     /**
      * Determine whether the user can view any models.

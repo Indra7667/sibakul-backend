@@ -93,16 +93,16 @@ class User extends Authenticatable
             $priv->where('id', $privilege);
 
         if ($canCreate) {
-            $priv = $priv->whereNotNull('can_create');
+            $priv = $priv->whereNotNull('pivot.can_create');
         }
         if ($canRead) {
-            $priv = $priv->whereNotNull('can_read');
+            $priv = $priv->whereNotNull('pivot.can_read');
         }
         if ($canUpdate) {
-            $priv = $priv->whereNotNull('can_update');
+            $priv = $priv->whereNotNull('pivot.can_update');
         }
         if ($canDelete) {
-            $priv = $priv->whereNotNull('can_delete');
+            $priv = $priv->whereNotNull('pivot.can_delete');
         }
 
         $allow = !empty($priv->first());
