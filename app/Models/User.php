@@ -8,11 +8,13 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Laravel\Sanctum\HasApiTokens;
+
+use Carbon\Carbon;
 
 use App\Models\Privilege\UserPrivilege;
 use App\Models\Privilege\MstPrivilege;
+use Illuminate\Support\Facades\Auth;
 
 class User extends Authenticatable
 {
@@ -71,7 +73,40 @@ class User extends Authenticatable
     public function privileges(): BelongsToMany
     {
         return $this->belongsToMany(MstPrivilege::class, UserPrivilege::class)
-            ->withPivot( 'can_create', 'can_read', 'can_update', 'can_delete', 'since', 'until', 'created_at', 'updated_at');
+            ->withPivot('can_create', 'can_read', 'can_update', 'can_delete', 'since', 'until', 'created_at', 'updated_at')
+            ->wherePivot('until', '>=', Carbon::now()->format('Y-m-d H:i:s'))
+            ->orWherePivotNull('until');
+    }
+
+    public static function hasPrivilege(
+        int|string $privilege,
+        ?bool $canCreate = false,
+        ?bool $canRead = false,
+        ?bool $canUpdate = false,
+        ?bool $canDelete = false,
+    ): bool {
+        $allow = false;
+        $priv = Auth::user()->privileges;
+
+        $priv = \gettype($privilege) == 'string' ?
+            $priv->where('name', $privilege) :
+            $priv->where('id', $privilege);
+
+        if ($canCreate) {
+            $priv = $priv->whereNotNull('can_create');
+        }
+        if ($canRead) {
+            $priv = $priv->whereNotNull('can_read');
+        }
+        if ($canUpdate) {
+            $priv = $priv->whereNotNull('can_update');
+        }
+        if ($canDelete) {
+            $priv = $priv->whereNotNull('can_delete');
+        }
+
+        $allow = !empty($priv->first());
+        return $allow;
     }
 
     // /**
