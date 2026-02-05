@@ -20,8 +20,10 @@ Route::prefix('auth')->group(function () {
     Route::delete('logout', [AuthController::class, 'logout']);
 });
 
-Route::prefix('blut')->group(function () {
-    Route::resource('events', EventController::class)->middleware('auth:sanctum');
-    Route::resource('services', ServiceController::class)->middleware('auth:sanctum');
+Route::prefix('blut')->middleware('auth:sanctum')->group(function () {
+    Route::softDeletableResources([
+        'events' => EventController::class,
+        'services' => ServiceController::class,
+    ]);
 });
     // Route::get('debug', function(Request $req){dd($req);});
