@@ -7,9 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Blut\BlutEvent;
 use App\Common\Sanitation;
 use Illuminate\Validation\ValidationException;
-use Illuminate\Support\Facades\Log;
 use App\Models\Blut\BlutService;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Auth;
 
 class EventController extends Controller
@@ -60,7 +58,7 @@ class EventController extends Controller
 
         if ($this->api_response['status'] === 100) {
             try {
-                $events_raw = BlutEvent::select([
+                $items_raw = BlutEvent::select([
                     'id',
                     'blut_service_id',
                     'name',
@@ -71,7 +69,7 @@ class EventController extends Controller
                 ])
                     ->with('service');
                 if (!empty($req->get('search'))) {
-                    $events_raw = $events_raw
+                    $items_raw = $items_raw
                         ->where(function ($q) use ($req) {
                             $q->where('name', 'like', $req->get('search'))
                                 ->orWhere('description', 'like', $req->get('search'))
@@ -81,7 +79,7 @@ class EventController extends Controller
                                 });
                         });
                 }
-                $this->api_response['data'] = $req->get('paginate') ? $events_raw->paginate($req->get('show')) : $events_raw->get();
+                $this->api_response['data'] = $req->get('paginate') ? $items_raw->paginate($req->get('show')) : $items_raw->get();
                 $this->makeResponse(200, 'data fetch success');
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, query failed: {$th->getMessage()}");
@@ -138,13 +136,13 @@ class EventController extends Controller
 
         if ($this->api_response['status'] === 100 && !empty($raw->user->id)) {
             try {
-                $newEvent = BlutEvent::create([
-                    "id" => $req->get('id'),
+                $newItem = BlutEvent::create([
+                    "name" => $req->get('name'),
                     "description" => $req->get('description'),
                     "service_id" => $req->get('service_id'),
                     "created_by"    => $raw->user->id
                 ]);
-                $this->api_response['data'] = $newEvent;
+                $this->api_response['data'] = $newItem;
                 $this->makeResponse(200, 'data create success');
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, query failed: {$th->getMessage()}");
@@ -349,12 +347,12 @@ class EventController extends Controller
 
         if ($this->api_response['status'] === 100 && !empty($raw->user->id)) {
             try {
-                $newEvent = BlutEvent::findOrFail($req->get('id'))
+                $newItem = BlutEvent::findOrFail($req->get('id'))
                     ->update([
                         "description" => $req->get('description'),
                         "service_id" => $req->get('service_id'),
                     ]);
-                $this->api_response['data'] = $newEvent;
+                $this->api_response['data'] = $newItem;
                 $this->makeResponse(200, 'data update success');
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, query failed: {$th->getMessage()}");

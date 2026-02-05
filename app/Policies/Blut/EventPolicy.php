@@ -5,9 +5,8 @@ namespace App\Policies\Blut;
 use App\Models\Blut\BlutEvent;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
-use App\Models\Privilege\MstPrivilege;
 
-class BlutEventPolicy
+class EventPolicy
 {
     private $privilege = "Kegiatan BLUT";
 
