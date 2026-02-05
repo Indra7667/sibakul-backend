@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Auth;
 class EventController extends Controller
 {
     private string $thisFile = "ResourceController.Blut.EventController";
+
     /**
      * Display a listing of the resource.
      */
@@ -113,7 +114,7 @@ class EventController extends Controller
             $raw->validate([
                 'name'          => ['required', 'string', 'max:64'],
                 'description'   => ['nullable', 'string'],
-                'service_id'    => ['required', 'numeric']
+                'id_layanan'    => ['required', 'numeric']
             ]);
         } catch (ValidationException $th) {
             $this->api_response['query'] = $raw->query();
@@ -126,21 +127,21 @@ class EventController extends Controller
                 $req = new Sanitation();
                 $req->sanitate(name: 'name',        type: 'str', value: $raw->name,         allowNull: false);
                 $req->sanitate(name: 'description', type: 'str', value: $raw->description,  allowNull: true);
-                $req->sanitate(name: 'service_id',  type: 'int', value: $raw->service_id,   allowNull: false);
-                BlutService::findOrFail($req->get('service_id'));
+                $req->sanitate(name: 'id_layanan',  type: 'int', value: $raw->id_layanan,   allowNull: false);
+                BlutService::findOrFail($req->get('id_layanan'));
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
                 $this->log('error', $th->getMessage(), "{$feature}.sanitation");
             }
         }
 
-        if ($this->api_response['status'] === 100 && !empty($raw->user->id)) {
+        if ($this->api_response['status'] === 100) {
             try {
                 $newItem = BlutEvent::create([
                     "name" => $req->get('name'),
                     "description" => $req->get('description'),
-                    "service_id" => $req->get('service_id'),
-                    "created_by"    => $raw->user->id
+                    "blut_service_id" => $req->get('id_layanan'),
+                    "created_by"    => Auth::user()->id
                 ]);
                 $this->api_response['data'] = $newItem;
                 $this->makeResponse(200, 'data create success');
@@ -176,7 +177,7 @@ class EventController extends Controller
             $raw->validate([
                 'name'          => ['required', 'string', 'max:64'],
                 'description'   => ['nullable', 'string'],
-                'service_id'    => ['required', 'numeric']
+                'id_layanan'    => ['required', 'numeric']
             ]);
         } catch (ValidationException $th) {
             $this->api_response['query'] = $raw->query();
@@ -189,21 +190,21 @@ class EventController extends Controller
                 $req = new Sanitation();
                 $req->sanitate(name: 'name',        type: 'str', value: $raw->name,         allowNull: false);
                 $req->sanitate(name: 'description', type: 'str', value: $raw->description,  allowNull: true);
-                $req->sanitate(name: 'service_id',  type: 'int', value: $raw->service_id,   allowNull: false);
-                BlutService::findOrFail($req->get('service_id'));
+                $req->sanitate(name: 'id_layanan',  type: 'int', value: $raw->id_layanan,   allowNull: false);
+                BlutService::findOrFail($req->get('id_layanan'));
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
                 $this->log('error', $th->getMessage(), "{$feature}.sanitation");
             }
         }
 
-        if ($this->api_response['status'] === 100 && !empty($raw->user->id)) {
+        if ($this->api_response['status'] === 100) {
             try {
                 BlutEvent::insert([
-                    "id" => $req->get('id'),
+                    "name" => $req->get('name'),
                     "description" => $req->get('description'),
-                    "service_id" => $req->get('service_id'),
-                    "created_by"    => $raw->user->id
+                    "blut_service_id" => $req->get('id_layanan'),
+                    "created_by"    => Auth::user()->id
                 ]);
                 $this->makeResponse(200, 'data store success');
             } catch (\Throwable $th) {
@@ -242,7 +243,7 @@ class EventController extends Controller
             $this->log('error', $th->getMessage(), "{$feature}.gate");
         }
 
-        if ($this->api_response['status'] === 100 && !empty(Auth::user()->id)) {
+        if ($this->api_response['status'] === 100) {
             try {
                 $result = BlutEvent::select('*')->firstOrFail($req->get('id'))->with('service');
                 $this->api_response['data'] = $result;
@@ -274,11 +275,7 @@ class EventController extends Controller
         }
 
         try {
-            if (
-                request()->user()->can('view', [BlutEvent::class, BlutEvent::findOrFail($req->get('id'))])
-                &&
-                request()->user()->can('update', [BlutEvent::class, BlutEvent::findOrFail($req->get('id'))])
-            ) {
+            if (request()->user()->can('update', [BlutEvent::class, BlutEvent::findOrFail($req->get('id'))])) {
                 $this->makeConfigurableResponse(403, 'error', 'access denied');
                 $this->log('alert', 'access denied', "{$feature}.gate");
             }
@@ -287,7 +284,7 @@ class EventController extends Controller
             $this->log('error', $th->getMessage(), "{$feature}.gate");
         }
 
-        if ($this->api_response['status'] === 100 && !empty(Auth::user()->id)) {
+        if ($this->api_response['status'] === 100) {
             try {
                 $result = BlutEvent::select('*')->firstOrFail($req->get('id'));
                 $this->api_response['data'] = $result;
@@ -312,7 +309,7 @@ class EventController extends Controller
             $raw->validate([
                 'name'          => ['required', 'string', 'max:64'],
                 'description'   => ['nullable', 'string'],
-                'service_id'    => ['required', 'numeric']
+                'id_layanan'    => ['required', 'numeric']
             ]);
         } catch (ValidationException $th) {
             $this->api_response['query'] = $raw->query();
@@ -326,8 +323,8 @@ class EventController extends Controller
                 $req->sanitate(name: 'id',          type: 'int', value: $id,                allowNull: false);
                 $req->sanitate(name: 'name',        type: 'str', value: $raw->name,         allowNull: false);
                 $req->sanitate(name: 'description', type: 'str', value: $raw->description,  allowNull: true);
-                $req->sanitate(name: 'service_id',  type: 'int', value: $raw->service_id,   allowNull: false);
-                BlutService::findOrFail($req->get('service_id'));
+                $req->sanitate(name: 'id_layanan',  type: 'int', value: $raw->id_layanan,   allowNull: false);
+                BlutService::findOrFail($req->get('id_layanan'));
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
                 $this->log('error', $th->getMessage(), "{$feature}.sanitation");
@@ -345,12 +342,13 @@ class EventController extends Controller
             $this->log('error', $th->getMessage(), "{$feature}.gate");
         }
 
-        if ($this->api_response['status'] === 100 && !empty($raw->user->id)) {
+        if ($this->api_response['status'] === 100 && !empty(Auth::user()->id)) {
             try {
                 $newItem = BlutEvent::findOrFail($req->get('id'))
                     ->update([
+                        "name" => $req->get('name'),
                         "description" => $req->get('description'),
-                        "service_id" => $req->get('service_id'),
+                        "blut_service_id" => $req->get('id_layanan'),
                     ]);
                 $this->api_response['data'] = $newItem;
                 $this->makeResponse(200, 'data update success');
@@ -388,7 +386,7 @@ class EventController extends Controller
             $this->log('error', $th->getMessage(), "{$feature}.gate");
         }
 
-        if ($this->api_response['status'] === 100 && !empty(Auth::user()->id)) {
+        if ($this->api_response['status'] === 100) {
             try {
                 BlutEvent::findOrFail($req->get('id'))->delete();
                 $this->makeResponse(200, 'data delete success');

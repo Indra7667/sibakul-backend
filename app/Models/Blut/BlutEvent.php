@@ -17,10 +17,6 @@ class BlutEvent extends Model
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-            'pegawai_since' => 'datetime',
-            'pegawai_until' => 'datetime',
             'created_at' => 'datetime',
             'updated_at' => 'datetime',
             'deleted_at' => 'datetime'
