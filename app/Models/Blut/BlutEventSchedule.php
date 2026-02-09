@@ -2,9 +2,31 @@
 
 namespace App\Models\Blut;
 
+use App\Policies\Blut\EventSchedulePolicy;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Models\Blut\BlutEvent;
 
+#[UsePolicy(EventSchedulePolicy::class)]
 class BlutEventSchedule extends Model
 {
-    //
+    protected function casts(): array
+    {
+        return [
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+            'deleted_at' => 'datetime'
+        ];
+    }
+
+    /**
+     * Get the event that owns the BlutEventSchedule
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function event(): BelongsTo
+    {
+        return $this->belongsTo(BlutEvent::class);
+    }
 }
