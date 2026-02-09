@@ -17,7 +17,7 @@ class EventPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->hasPrivilege($this->privilege);
+        return $user->hasPrivilege($this->privilege, canRead: true);
     }
 
     /**
