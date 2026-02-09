@@ -20,18 +20,6 @@ class EventController extends Controller
     public function index(Request $raw)
     {
         $feature = "{$this->thisFile}.index";
-        try {
-            // if(Gate::forUser(request()->user())->denies('blutEvent-viewAny')){
-            if (request()->user()->cannot('viewAny', BlutEvent::class)) {
-                // abort(403);
-                $this->makeConfigurableResponse(403, 'error', 'access denied');
-                $this->log('alert', 'access denied', "{$feature}.gate");
-            }
-        } catch (ValidationException $th) {
-            $this->api_response['query'] = $raw->query();
-            $this->makeResponse(500, $th->getMessage());
-            $this->log('error', $th->getMessage(), "{$feature}.gate");
-        }
 
         try {
             $raw->validate([
@@ -43,6 +31,10 @@ class EventController extends Controller
             $this->api_response['data'] = $raw->query();
             $this->makeResponse(400, $th->getMessage());
             $this->log('error', $th->getMessage(), "{$feature}.validation");
+        }
+
+        if ($this->api_response['status'] === 100) {
+            $this->checkUser($feature, "viewAny");
         }
 
         if ($this->api_response['status'] === 100) {
@@ -99,16 +91,6 @@ class EventController extends Controller
     {
         $feature = "{$this->thisFile}.create";
 
-        try {
-            if (request()->user()->cannot('create', BlutEvent::class)) {
-                $this->makeConfigurableResponse(403, 'error', 'access denied');
-                $this->log('alert', 'access denied', "{$feature}.gate");
-            }
-        } catch (ValidationException $th) {
-            $this->api_response['query'] = $raw->query();
-            $this->makeResponse(500, $th->getMessage());
-            $this->log('error', $th->getMessage(), "{$feature}.gate");
-        }
 
         try {
             $raw->validate([
@@ -120,6 +102,10 @@ class EventController extends Controller
             $this->api_response['query'] = $raw->query();
             $this->makeResponse(400, $th->getMessage());
             $this->log('error', $th->getMessage(), "{$feature}.validation");
+        }
+
+        if ($this->api_response['status'] === 100) {
+            $this->checkUser($feature, "create");
         }
 
         if ($this->api_response['status'] === 100) {
@@ -162,16 +148,6 @@ class EventController extends Controller
     {
         $feature = "{$this->thisFile}.store";
 
-        try {
-            if (request()->user()->cannot('create', BlutEvent::class)) {
-                $this->makeConfigurableResponse(403, 'error', 'access denied');
-                $this->log('alert', 'access denied', "{$feature}.gate");
-            }
-        } catch (ValidationException $th) {
-            $this->api_response['query'] = $raw->query();
-            $this->makeResponse(500, $th->getMessage());
-            $this->log('error', $th->getMessage(), "{$feature}.gate");
-        }
 
         try {
             $raw->validate([
@@ -183,6 +159,10 @@ class EventController extends Controller
             $this->api_response['query'] = $raw->query();
             $this->makeResponse(400, $th->getMessage());
             $this->log('error', $th->getMessage(), "{$feature}.validation");
+        }
+
+        if ($this->api_response['status'] === 100) {
+            $this->checkUser($feature, "create");
         }
 
         if ($this->api_response['status'] === 100) {
@@ -233,14 +213,8 @@ class EventController extends Controller
             $this->log('error', $th->getMessage(), "{$feature}.sanitation");
         }
 
-        try {
-            if (request()->user()->can('view', [BlutEvent::class, BlutEvent::findOrFail($req->get('id'))])) {
-                $this->makeConfigurableResponse(403, 'error', 'access denied');
-                $this->log('alert', 'access denied', "{$feature}.gate");
-            }
-        } catch (ValidationException $th) {
-            $this->makeResponse(500, $th->getMessage());
-            $this->log('error', $th->getMessage(), "{$feature}.gate");
+        if ($this->api_response['status'] === 100) {
+            $this->checkUser($feature, "view", BlutEvent::findOrFail($req->get('id')));
         }
 
         if ($this->api_response['status'] === 100) {
@@ -274,14 +248,8 @@ class EventController extends Controller
             $this->log('error', $th->getMessage(), "{$feature}.sanitation");
         }
 
-        try {
-            if (request()->user()->can('update', [BlutEvent::class, BlutEvent::findOrFail($req->get('id'))])) {
-                $this->makeConfigurableResponse(403, 'error', 'access denied');
-                $this->log('alert', 'access denied', "{$feature}.gate");
-            }
-        } catch (ValidationException $th) {
-            $this->makeResponse(500, $th->getMessage());
-            $this->log('error', $th->getMessage(), "{$feature}.gate");
+        if ($this->api_response['status'] === 100) {
+            $this->checkUser($feature, "update", BlutEvent::findOrFail($req->get('id')));
         }
 
         if ($this->api_response['status'] === 100) {
@@ -331,15 +299,8 @@ class EventController extends Controller
             }
         }
 
-        try {
-            if (request()->user()->cannot('update', [BlutEvent::class, BlutEvent::findOrFail($req->get('id'))])) {
-                $this->makeConfigurableResponse(403, 'error', 'access denied');
-                $this->log('alert', 'access denied', "{$feature}.gate");
-            }
-        } catch (ValidationException $th) {
-            $this->api_response['query'] = $raw->query();
-            $this->makeResponse(500, $th->getMessage());
-            $this->log('error', $th->getMessage(), "{$feature}.gate");
+        if ($this->api_response['status'] === 100) {
+            $this->checkUser($feature, "update", BlutEvent::findOrFail($req->get('id')));
         }
 
         if ($this->api_response['status'] === 100 && !empty(Auth::user()->id)) {
@@ -376,14 +337,8 @@ class EventController extends Controller
             $this->log('error', $th->getMessage(), "{$feature}.sanitation");
         }
 
-        try {
-            if (request()->user()->can('view', [BlutEvent::class, BlutEvent::findOrFail($req->get('id'))])) {
-                $this->makeConfigurableResponse(403, 'error', 'access denied');
-                $this->log('alert', 'access denied', "{$feature}.gate");
-            }
-        } catch (ValidationException $th) {
-            $this->makeResponse(500, $th->getMessage());
-            $this->log('error', $th->getMessage(), "{$feature}.gate");
+        if ($this->api_response['status'] === 100) {
+            $this->checkUser($feature, "delete", BlutEvent::findOrFail($req->get('id')));
         }
 
         if ($this->api_response['status'] === 100) {
@@ -397,5 +352,26 @@ class EventController extends Controller
         }
         $res = $this->api_response;
         return response($res);
+    }
+
+    private function checkUser(string $feature, string $policy, ?BlutEvent $item = null)
+    {
+        try {
+            $policyCheck = empty($item) ?
+                BlutEvent::class :
+                [BlutEvent::class, $item];
+
+            if (empty(request()->user())) {
+                $this->makeConfigurableResponse(401, 'error', "user not found, please make sure you're logged in");
+                $this->log('alert', "guest access to $feature", "{$feature}.gate");
+            } elseif (request()->user()->cannot($policy, $policyCheck)) {
+                // abort(403);
+                $this->makeConfigurableResponse(403, 'error', "access to $feature denied");
+                $this->log('alert', "access to $feature denied", "{$feature}.gate");
+            }
+        } catch (\Throwable $th) {
+            $this->makeResponse(500, "Server Error: {$th->getMessage()}");
+            $this->log('error', $th->getMessage(), "{$feature}.gate");
+        }
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\ResourceController\blut;
+namespace App\Http\Controllers\ResourceController\Blut;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -19,18 +19,6 @@ class ServiceController extends Controller
     public function index(Request $raw)
     {
         $feature = "{$this->thisFile}.index";
-        try {
-            // if(Gate::forUser(request()->user())->denies('BlutService-viewAny')){
-            if (request()->user()->cannot('viewAny', BlutService::class)) {
-                // abort(403);
-                $this->makeConfigurableResponse(403, 'error', "access to $feature denied");
-                $this->log('alert', "access to $feature denied", "{$feature}.gate");
-            }
-        } catch (ValidationException $th) {
-            $this->api_response['query'] = $raw->query();
-            $this->makeResponse(500, $th->getMessage());
-            $this->log('error', $th->getMessage(), "{$feature}.gate");
-        }
 
         try {
             $raw->validate([
@@ -42,6 +30,10 @@ class ServiceController extends Controller
             $this->api_response['data'] = $raw->query();
             $this->makeResponse(400, $th->getMessage());
             $this->log('error', $th->getMessage(), "{$feature}.validation");
+        }
+
+        if ($this->api_response['status'] === 100) {
+            $this->checkUser($feature, "viewAny");
         }
 
         if ($this->api_response['status'] === 100) {
@@ -93,17 +85,6 @@ class ServiceController extends Controller
         $feature = "{$this->thisFile}.create";
 
         try {
-            if (request()->user()->cannot('create', BlutService::class)) {
-                $this->makeConfigurableResponse(403, 'error', "access to $feature denied");
-                $this->log('alert', "access to $feature denied", "{$feature}.gate");
-            }
-        } catch (ValidationException $th) {
-            $this->api_response['query'] = $raw->query();
-            $this->makeResponse(500, $th->getMessage());
-            $this->log('error', $th->getMessage(), "{$feature}.gate");
-        }
-
-        try {
             $raw->validate([
                 'name'          => ['required', 'string', 'max:64'],
                 'description'   => ['nullable', 'string']
@@ -112,6 +93,10 @@ class ServiceController extends Controller
             $this->api_response['query'] = $raw->query();
             $this->makeResponse(400, $th->getMessage());
             $this->log('error', $th->getMessage(), "{$feature}.validation");
+        }
+
+        if ($this->api_response['status'] === 100) {
+            $this->checkUser($feature, "create");
         }
 
         if ($this->api_response['status'] === 100) {
@@ -152,17 +137,6 @@ class ServiceController extends Controller
         $feature = "{$this->thisFile}.store";
 
         try {
-            if (request()->user()->cannot('create', BlutService::class)) {
-                $this->makeConfigurableResponse(403, 'error', "access to $feature denied");
-                $this->log('alert', "access to $feature denied", "{$feature}.gate");
-            }
-        } catch (ValidationException $th) {
-            $this->api_response['query'] = $raw->query();
-            $this->makeResponse(500, $th->getMessage());
-            $this->log('error', $th->getMessage(), "{$feature}.gate");
-        }
-
-        try {
             $raw->validate([
                 'name'          => ['required', 'string', 'max:64'],
                 'description'   => ['nullable', 'string'],
@@ -172,6 +146,10 @@ class ServiceController extends Controller
             $this->api_response['query'] = $raw->query();
             $this->makeResponse(400, $th->getMessage());
             $this->log('error', $th->getMessage(), "{$feature}.validation");
+        }
+
+        if ($this->api_response['status'] === 100) {
+            $this->checkUser($feature, "create");
         }
 
         if ($this->api_response['status'] === 100) {
@@ -222,17 +200,11 @@ class ServiceController extends Controller
             $this->log('error', $th->getMessage(), "{$feature}.sanitation");
         }
 
-        try {
-            if (request()->user()->can('view', [BlutService::class, BlutService::findOrFail($req->get('id'))])) {
-                $this->makeConfigurableResponse(403, 'error', "access to $feature denied");
-                $this->log('alert', "access to $feature denied", "{$feature}.gate");
-            }
-        } catch (ValidationException $th) {
-            $this->makeResponse(500, $th->getMessage());
-            $this->log('error', $th->getMessage(), "{$feature}.gate");
+        if ($this->api_response['status'] === 100) {
+            $this->checkUser($feature, "view", BlutService::findOrFail($req->get('id')));
         }
 
-        if ($this->api_response['status'] === 100 && !empty(Auth::user()->id)) {
+        if ($this->api_response['status'] === 100) {
             try {
                 $result = BlutService::select('*')->firstOrFail($req->get('id'))->with('service');
                 $this->api_response['data'] = $result;
@@ -263,21 +235,11 @@ class ServiceController extends Controller
             $this->log('error', $th->getMessage(), "{$feature}.sanitation");
         }
 
-        try {
-            if (
-                request()->user()->can('view', [BlutService::class, BlutService::findOrFail($req->get('id'))])
-                &&
-                request()->user()->can('update', [BlutService::class, BlutService::findOrFail($req->get('id'))])
-            ) {
-                $this->makeConfigurableResponse(403, 'error', "access to $feature denied");
-                $this->log('alert', "access to $feature denied", "{$feature}.gate");
-            }
-        } catch (ValidationException $th) {
-            $this->makeResponse(500, $th->getMessage());
-            $this->log('error', $th->getMessage(), "{$feature}.gate");
+        if ($this->api_response['status'] === 100) {
+            $this->checkUser($feature, "update", BlutService::findOrFail($req->get('id')));
         }
 
-        if ($this->api_response['status'] === 100 && !empty(Auth::user()->id)) {
+        if ($this->api_response['status'] === 100) {
             try {
                 $result = BlutService::select('*')->firstOrFail($req->get('id'));
                 $this->api_response['data'] = $result;
@@ -324,15 +286,8 @@ class ServiceController extends Controller
             }
         }
 
-        try {
-            if (request()->user()->cannot('update', [BlutService::class, BlutService::findOrFail($req->get('id'))])) {
-                $this->makeConfigurableResponse(403, 'error', "access to $feature denied");
-                $this->log('alert', "access to $feature denied", "{$feature}.gate");
-            }
-        } catch (ValidationException $th) {
-            $this->api_response['query'] = $raw->query();
-            $this->makeResponse(500, $th->getMessage());
-            $this->log('error', $th->getMessage(), "{$feature}.gate");
+        if ($this->api_response['status'] === 100) {
+            $this->checkUser($feature, "update", BlutService::findOrFail($req->get('id')));
         }
 
         if ($this->api_response['status'] === 100 && !empty($raw->user->id)) {
@@ -368,17 +323,11 @@ class ServiceController extends Controller
             $this->log('error', $th->getMessage(), "{$feature}.sanitation");
         }
 
-        try {
-            if (request()->user()->can('view', [BlutService::class, BlutService::findOrFail($req->get('id'))])) {
-                $this->makeConfigurableResponse(403, 'error', "access to $feature denied");
-                $this->log('alert', "access to $feature denied", "{$feature}.gate");
-            }
-        } catch (ValidationException $th) {
-            $this->makeResponse(500, $th->getMessage());
-            $this->log('error', $th->getMessage(), "{$feature}.gate");
+        if ($this->api_response['status'] === 100) {
+            $this->checkUser($feature, "delete", BlutService::findOrFail($req->get('id')));
         }
 
-        if ($this->api_response['status'] === 100 && !empty(Auth::user()->id)) {
+        if ($this->api_response['status'] === 100) {
             try {
                 BlutService::findOrFail($req->get('id'))->delete();
                 $this->makeResponse(200, 'data delete success');
@@ -389,5 +338,26 @@ class ServiceController extends Controller
         }
         $res = $this->api_response;
         return response($res);
+    }
+
+    private function checkUser(string $feature, string $policy, ?BlutService $item = null)
+    {
+        try {
+            $policyCheck = empty($item) ?
+                BlutService::class :
+                [BlutService::class, $item];
+
+            if (empty(request()->user())) {
+                $this->makeConfigurableResponse(401, 'error', "user not found, please make sure you're logged in");
+                $this->log('alert', "guest access to $feature", "{$feature}.gate");
+            } elseif (request()->user()->cannot($policy, $policyCheck)) {
+                // abort(403);
+                $this->makeConfigurableResponse(403, 'error', "access to $feature denied");
+                $this->log('alert', "access to $feature denied", "{$feature}.gate");
+            }
+        } catch (\Throwable $th) {
+            $this->makeResponse(500, "Server Error: {$th->getMessage()}");
+            $this->log('error', $th->getMessage(), "{$feature}.gate");
+        }
     }
 }
