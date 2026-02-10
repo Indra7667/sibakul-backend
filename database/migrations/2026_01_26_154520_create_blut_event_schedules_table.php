@@ -18,8 +18,8 @@ return new class extends Migration
             $table->string('description')->nullable();
             $table->timestamp('start')->nullable();
             $table->timestamp('end')->nullable();
-            $table->timestamp('capacity')->nullable();
-            $table->timestamp('location')->nullable();
+            $table->smallInteger('capacity')->nullable();
+            $table->string('location')->nullable();
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
             $table->softDeletes('deleted_at', precision: 0)->comment("is this row deleted? if yes, since when?");
