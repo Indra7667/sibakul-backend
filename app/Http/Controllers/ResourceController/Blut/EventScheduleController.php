@@ -84,9 +84,11 @@ class EventScheduleController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     * the results ARE included in the response
+     * Show *the form* for creating a new resource.
+     * not needed for api
+     * should return view
      */
+    /*
     public function create(Request $raw)
     {
         $feature = "{$this->thisFile}.create";
@@ -139,15 +141,14 @@ class EventScheduleController extends Controller
         $res = $this->api_response;
         return response($res);
     }
+    */
 
     /**
-     * Store a newly created resource in storage.
-     * the result ARE NOT included in the response
+     * Store a newly created resource in database
      */
     public function store(Request $raw)
     {
         $feature = "{$this->thisFile}.store";
-
 
         try {
             $raw->validate([
@@ -232,10 +233,13 @@ class EventScheduleController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Show *the form* for editing the specified resource.
      * does not include related service data
-     * uses view and update policy
+     * uses update policy
+     * not needed for api
+     * should return view
      */
+    /*
     public function edit(string $id)
     {
         $feature = "{$this->thisFile}.edit";
@@ -265,6 +269,7 @@ class EventScheduleController extends Controller
         $res = $this->api_response;
         return response($res);
     }
+    */
 
     /**
      * Update the specified resource in storage.

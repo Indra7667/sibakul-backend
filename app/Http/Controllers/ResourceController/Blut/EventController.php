@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\ResourceController\Blut;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use App\Models\Blut\BlutEvent;
 use App\Common\Sanitation;
-use Illuminate\Validation\ValidationException;
+use App\Http\Controllers\Controller;
+use App\Models\Blut\BlutEvent;
 use App\Models\Blut\BlutService;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class EventController extends Controller
 {
@@ -64,11 +64,11 @@ class EventController extends Controller
                 if (!empty($req->get('search'))) {
                     $items_raw = $items_raw
                         ->where(function ($q) use ($req) {
-                            $q->where('name', 'like', $req->get('search'))
-                                ->orWhere('description', 'like', $req->get('search'))
+                            $q->where('name', 'like', "%{$req->get('search')}%")
+                                ->orWhere('description', 'like', "%{$req->get('search')}%")
                                 ->orWhereHas('service', function ($q2) use ($req) {
-                                    $q2->where('name', 'like', $req->get('search'))
-                                        ->orWhere('detail', 'like', $req->get('search'));
+                                    $q2->where('name', 'like', "%{$req->get('search')}%")
+                                        ->orWhere('description', 'like', "%{$req->get('search')}%");
                                 });
                         });
                 }
@@ -84,9 +84,11 @@ class EventController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     * the results ARE included in the response
+     * Show *the form* for creating a new resource.
+     * not needed for api
+     * should return view
      */
+    /*
     public function create(Request $raw)
     {
         $feature = "{$this->thisFile}.create";
@@ -139,6 +141,7 @@ class EventController extends Controller
         $res = $this->api_response;
         return response($res);
     }
+    */
 
     /**
      * Store a newly created resource in storage.
@@ -232,10 +235,13 @@ class EventController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Show *the form* for editing the specified resource.
      * does not include related service data
-     * uses view and update policy
+     * uses update policy
+     * not needed for api
+     * should return view
      */
+    /*
     public function edit(string $id)
     {
         $feature = "{$this->thisFile}.edit";
@@ -265,6 +271,7 @@ class EventController extends Controller
         $res = $this->api_response;
         return response($res);
     }
+    */
 
     /**
      * Update the specified resource in storage.

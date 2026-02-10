@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers\ResourceController\Blut;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use App\Models\Blut\BlutService;
 use App\Common\Sanitation;
+use App\Http\Controllers\Controller;
+use App\Models\Blut\BlutService;
+
+
+use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
-use Illuminate\Support\Facades\Auth;
 
 class ServiceController extends Controller
 {
@@ -61,8 +62,8 @@ class ServiceController extends Controller
                 if (!empty($req->get('search'))) {
                     $items_raw = $items_raw
                         ->where(function ($q) use ($req) {
-                            $q->where('name', 'like', $req->get('search'))
-                                ->orWhere('description', 'like', $req->get('search'));
+                            $q->where('name', 'like', "%{$req->get('search')}%")
+                                ->orWhere('description', 'like', "%{$req->get('search')}%");
                         });
                 }
                 $this->api_response['data'] = $req->get('paginate') ? $items_raw->paginate($req->get('show')) : $items_raw->get();
@@ -77,9 +78,11 @@ class ServiceController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     * the results ARE included in the response
+     * Show *the form* for creating a new resource.
+     * not needed for api
+     * should return view
      */
+    /*
     public function create(Request $raw)
     {
         $feature = "{$this->thisFile}.create";
@@ -127,6 +130,7 @@ class ServiceController extends Controller
         $res = $this->api_response;
         return response($res);
     }
+    */
 
     /**
      * Store a newly created resource in storage.
@@ -219,10 +223,13 @@ class ServiceController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Show *the form* for editing the specified resource.
      * does not include related service data
-     * uses view and update policy
+     * uses update policy
+     * not needed for api
+     * should return view
      */
+    /*
     public function edit(string $id)
     {
         $feature = "{$this->thisFile}.edit";
@@ -252,6 +259,7 @@ class ServiceController extends Controller
         $res = $this->api_response;
         return response($res);
     }
+    */
 
     /**
      * Update the specified resource in storage.
