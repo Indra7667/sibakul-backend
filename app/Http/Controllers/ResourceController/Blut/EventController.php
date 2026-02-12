@@ -154,9 +154,9 @@ class EventController extends Controller
 
         try {
             $raw->validate([
-                'name'          => ['required', 'string', 'max:64'],
-                'description'   => ['nullable', 'string'],
-                'id_layanan'    => ['required', 'numeric']
+                'nama'          => ['required', 'string', 'max:64'],
+                'deskripsi'   => ['nullable', 'string'],
+                'layanan'    => ['required', 'numeric']
             ]);
         } catch (ValidationException $th) {
             $this->api_response['query'] = $raw->query();
@@ -171,10 +171,10 @@ class EventController extends Controller
         if ($this->api_response['status'] === 100) {
             try {
                 $req = new Sanitation();
-                $req->sanitate(name: 'name',        type: 'str', value: $raw->name,         allowNull: false);
-                $req->sanitate(name: 'description', type: 'str', value: $raw->description,  allowNull: true);
-                $req->sanitate(name: 'id_layanan',  type: 'int', value: $raw->id_layanan,   allowNull: false);
-                BlutService::findOrFail($req->get('id_layanan'));
+                $req->sanitate(name: 'name',        type: 'str', value: $raw->nama,         allowNull: false);
+                $req->sanitate(name: 'description', type: 'str', value: $raw->deskripsi,  allowNull: true);
+                $req->sanitate(name: 'blut_service_id',  type: 'int', value: $raw->layanan,   allowNull: false);
+                BlutService::findOrFail($req->get('blut_service_id'));
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
                 $this->log('error', $th->getMessage(), "{$feature}.sanitation");
@@ -186,7 +186,7 @@ class EventController extends Controller
                 BlutEvent::insert([
                     "name" => $req->get('name'),
                     "description" => $req->get('description'),
-                    "blut_service_id" => $req->get('id_layanan'),
+                    "blut_service_id" => $req->get('blut_service_id'),
                     "created_by"    => Auth::user()->id
                 ]);
                 $this->makeResponse(200, 'data store success');
@@ -282,9 +282,9 @@ class EventController extends Controller
 
         try {
             $raw->validate([
-                'name'          => ['required', 'string', 'max:64'],
-                'description'   => ['nullable', 'string'],
-                'id_layanan'    => ['required', 'numeric']
+                'nama'          => ['required', 'string', 'max:64'],
+                'deskripsi'   => ['nullable', 'string'],
+                'layanan'    => ['required', 'numeric']
             ]);
         } catch (ValidationException $th) {
             $this->api_response['query'] = $raw->query();
@@ -296,10 +296,10 @@ class EventController extends Controller
             try {
                 $req = new Sanitation();
                 $req->sanitate(name: 'id',          type: 'int', value: $id,                allowNull: false);
-                $req->sanitate(name: 'name',        type: 'str', value: $raw->name,         allowNull: false);
-                $req->sanitate(name: 'description', type: 'str', value: $raw->description,  allowNull: true);
-                $req->sanitate(name: 'id_layanan',  type: 'int', value: $raw->id_layanan,   allowNull: false);
-                BlutService::findOrFail($req->get('id_layanan'));
+                $req->sanitate(name: 'name',        type: 'str', value: $raw->nama,         allowNull: false);
+                $req->sanitate(name: 'description', type: 'str', value: $raw->deskripsi,  allowNull: true);
+                $req->sanitate(name: 'blut_service_id',  type: 'int', value: $raw->layanan,   allowNull: false);
+                BlutService::findOrFail($req->get('blut_service_id'));
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
                 $this->log('error', $th->getMessage(), "{$feature}.sanitation");
@@ -316,7 +316,7 @@ class EventController extends Controller
                     ->update([
                         "name" => $req->get('name'),
                         "description" => $req->get('description'),
-                        "blut_service_id" => $req->get('id_layanan'),
+                        "blut_service_id" => $req->get('layanan_id'),
                     ]);
                 $this->api_response['data'] = $newItem;
                 $this->makeResponse(200, 'data update success');
