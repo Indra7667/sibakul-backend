@@ -20,6 +20,7 @@ return new class extends Migration
             $table->timestamp('end')->nullable();
             $table->smallInteger('capacity')->nullable();
             $table->string('location')->nullable();
+            $table->foreignId('created_by')->constrained('users')->cascadeOnDelete()->cascadeOnUpdate();
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
             $table->softDeletes('deleted_at', precision: 0)->comment("is this row deleted? if yes, since when?");

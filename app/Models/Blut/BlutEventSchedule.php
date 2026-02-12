@@ -27,6 +27,6 @@ class BlutEventSchedule extends Model
      */
     public function event(): BelongsTo
     {
-        return $this->belongsTo(BlutEvent::class);
+        return $this->belongsTo(BlutEvent::class, 'blut_event_id');
     }
 }
