@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 #[UsePolicy(EventPolicy::class)]
 class BlutEvent extends Model
 {
+    protected $guarded = [];
 
     protected function casts(): array
     {

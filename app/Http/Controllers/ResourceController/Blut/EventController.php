@@ -222,7 +222,7 @@ class EventController extends Controller
 
         if ($this->api_response['status'] === 100) {
             try {
-                $result = BlutEvent::select('*')->firstOrFail($req->get('id'))->with('service');
+                $result = BlutEvent::select('*')->with('service')->firstOrFail($req->get('id'));
                 $this->api_response['data'] = $result;
                 $this->makeResponse(200, 'data fetch success');
             } catch (\Throwable $th) {
@@ -316,7 +316,7 @@ class EventController extends Controller
                     ->update([
                         "name" => $req->get('name'),
                         "description" => $req->get('description'),
-                        "blut_service_id" => $req->get('layanan_id'),
+                        "blut_service_id" => $req->get('blut_service_id'),
                     ]);
                 $this->api_response['data'] = $newItem;
                 $this->makeResponse(200, 'data update success');

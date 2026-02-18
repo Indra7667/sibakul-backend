@@ -11,6 +11,8 @@ use App\Models\Blut\BlutEvent;
 #[UsePolicy(EventSchedulePolicy::class)]
 class BlutEventSchedule extends Model
 {
+    protected $guarded = [];
+
     protected function casts(): array
     {
         return [

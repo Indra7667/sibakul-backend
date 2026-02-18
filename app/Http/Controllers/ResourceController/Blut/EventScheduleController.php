@@ -169,7 +169,6 @@ class EventScheduleController extends Controller
                 'waktu_selesai' => ['required', 'date', 'after:waktu_mulai'],
                 'lokasi'        => ['nullable', 'string'],
                 'kapasitas'     => ['required', 'numeric'],
-
             ]);
         } catch (ValidationException $th) {
             $this->api_response['query'] = $raw->query();
@@ -188,7 +187,7 @@ class EventScheduleController extends Controller
                 $req->sanitate(name: 'description',     type: 'str', value: $raw->deskripsi,    allowNull: true);
                 $req->sanitate(name: 'blut_event_id',   type: 'int', value: $raw->kegiatan,     allowNull: false);
                 $req->sanitate(name: 'start',           type: 'str', value: $raw->waktu_mulai,  allowNull: false);
-                $req->sanitate(name: 'end',             type: 'str', value: $raw->waktu_selesai,allowNull: false);
+                $req->sanitate(name: 'end',             type: 'str', value: $raw->waktu_selesai, allowNull: false);
                 $req->sanitate(name: 'location',        type: 'str', value: $raw->lokasi,       allowNull: true);
                 $req->sanitate(name: 'capacity',        type: 'int', value: $raw->kapasitas,    allowNull: true);
                 BlutEvent::findOrFail($req->get('blut_event_id'));
@@ -243,7 +242,7 @@ class EventScheduleController extends Controller
 
         if ($this->api_response['status'] === 100) {
             try {
-                $result = BlutEventSchedule::select('*')->firstOrFail($req->get('id'))->with('service');
+                $result = BlutEventSchedule::select('*')->with('event')->with('event.service')->firstOrFail($req->get('id'));
                 $this->api_response['data'] = $result;
                 $this->makeResponse(200, 'data fetch success');
             } catch (\Throwable $th) {
@@ -303,9 +302,13 @@ class EventScheduleController extends Controller
 
         try {
             $raw->validate([
-                'name'          => ['required', 'string', 'max:64'],
-                'deskripsi'   => ['nullable', 'string'],
-                'id_event'    => ['required', 'numeric']
+                'nama'          => ['required', 'string', 'max:64'],
+                'deskripsi'     => ['nullable', 'string'],
+                'kegiatan'      => ['required', 'numeric'],
+                'waktu_mulai'   => ['required', 'date'],
+                'waktu_selesai' => ['required', 'date', 'after:waktu_mulai'],
+                'lokasi'        => ['nullable', 'string'],
+                'kapasitas'     => ['required', 'numeric'],
             ]);
         } catch (ValidationException $th) {
             $this->api_response['query'] = $raw->query();
@@ -316,11 +319,15 @@ class EventScheduleController extends Controller
         if ($this->api_response['status'] === 100) {
             try {
                 $req = new Sanitation();
-                $req->sanitate(name: 'id',          type: 'int', value: $id,                allowNull: false);
-                $req->sanitate(name: 'name',        type: 'str', value: $raw->name,         allowNull: false);
-                $req->sanitate(name: 'deskripsi', type: 'str', value: $raw->deskripsi,  allowNull: true);
-                $req->sanitate(name: 'id_event',  type: 'int', value: $raw->id_event,   allowNull: false);
-                BlutEvent::findOrFail($req->get('id_event'));
+                $req->sanitate(name: 'id',              type: 'int', value: $id,                allowNull: false);
+                $req->sanitate(name: 'name',            type: 'str', value: $raw->nama,         allowNull: false);
+                $req->sanitate(name: 'description',     type: 'str', value: $raw->deskripsi,    allowNull: true);
+                $req->sanitate(name: 'blut_event_id',   type: 'int', value: $raw->kegiatan,     allowNull: false);
+                $req->sanitate(name: 'start',           type: 'str', value: $raw->waktu_mulai,  allowNull: false);
+                $req->sanitate(name: 'end',             type: 'str', value: $raw->waktu_selesai, allowNull: false);
+                $req->sanitate(name: 'location',        type: 'str', value: $raw->lokasi,       allowNull: true);
+                $req->sanitate(name: 'capacity',        type: 'int', value: $raw->kapasitas,    allowNull: true);
+                BlutEvent::findOrFail($req->get('blut_event_id'));
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
                 $this->log('error', $th->getMessage(), "{$feature}.sanitation");
@@ -334,10 +341,15 @@ class EventScheduleController extends Controller
         if ($this->api_response['status'] === 100 && !empty(Auth::user()->id)) {
             try {
                 $newItem = BlutEventSchedule::findOrFail($req->get('id'))
-                    ->update([
-                        "name" => $req->get('name'),
-                        "description" => $req->get('deskripsi'),
-                        "blut_service_id" => $req->get('id_event'),
+                    ->update( [
+                        "blut_event_id" => $req->get('blut_event_id'),
+                        "name"          => $req->get('name'),
+                        "description"   => $req->get('description'),
+                        "start"         => $req->get('start'),
+                        "end"           => $req->get('end'),
+                        "location"      => $req->get('location'),
+                        "capacity"      => $req->get('capacity'),
+                        "created_by"    => Auth::user()->id
                     ]);
                 $this->api_response['data'] = $newItem;
                 $this->makeResponse(200, 'data update success');
