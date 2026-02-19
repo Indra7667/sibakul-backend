@@ -7,10 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Models\Blut\BlutEvent;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[UsePolicy(EventSchedulePolicy::class)]
 class BlutEventSchedule extends Model
 {
+    use SoftDeletes;
     protected $guarded = [];
 
     protected function casts(): array

@@ -9,10 +9,12 @@ use App\Models\Blut\BlutService;
 use App\Models\Blut\BlutEventSchedule;
 use App\Policies\Blut\EventPolicy;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[UsePolicy(EventPolicy::class)]
 class BlutEvent extends Model
 {
+    use SoftDeletes;
     protected $guarded = [];
 
     protected function casts(): array
