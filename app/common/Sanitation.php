@@ -18,6 +18,24 @@ class Sanitation
 
     public function __construct() {}
 
+    /**
+     * sanitate a variable
+     * and store it to result array
+     * @param string $name of the key
+     * @param string $type of the variable
+     * @param mixed $value to sanitate of the variable
+     * @param mixed $maxLength of the value
+     * @param bool $allowNull should sanitation return null if failed
+     * @param mixed $defaultValue the default value if sanitation failed
+     * @return void get the result by using get(string $name)
+     *
+     * note:
+     * failed sanitation will check default value first
+     * if the default value exists, it will insert the set default value
+     * if the default value is null, it will check allowNull
+     * if null is allowed, it will immediately use null as the value
+     * otherwise, it will use its variable type's empty equivalent
+     */
     public function sanitate(string $name, string $type, $value = null, ?int $maxLength = null, bool $allowNull = true, $defaultValue = null)
     {
         $treatment = TreatmentHandler::getTreatment($type);
@@ -63,6 +81,7 @@ class Sanitation
         return strip_tags($value, $allowed);
     }
 
+
     /**
      * sanitate inserted string for commonly used symbols for injections
      * changes ` into '
@@ -104,6 +123,8 @@ class Sanitation
     /**
      * get the objectified result
      * @return object of the result
+     *
+     * does not change the original array result
      */
     public function toObject()
     {
