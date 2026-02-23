@@ -12,6 +12,7 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Carbon\Carbon;
+use App\Models\Blut\BlutMstRole;
 
 class DatabaseSeeder extends Seeder
 {
@@ -372,6 +373,21 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'seleksi pelaku usaha dan kurasi produk umk'
             ]
+        ]);
+
+        BlutMstRole::insert([
+            [
+                "name"          => "administratif",
+                "description"   => "pengurus administrasi suatu kegiatan"
+            ],
+            [
+                "name"          => "Konsultan Perkoperasian",
+                "description"   => ""
+            ],
+            [
+                "name"          => "Konsultan Digital Marketing",
+                "description"   => ""
+            ],
         ]);
     }
 
