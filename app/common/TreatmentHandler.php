@@ -1,5 +1,7 @@
 <?php
 namespace App\Common;
+use App\Common\TypeHandler;
+
 class TreatmentHandler
 {
     /**
@@ -27,14 +29,14 @@ class TreatmentHandler
 }
 
 /**
- * stores the detail of dirty variables to be sanitated
+ * stores the detail of expected dirty variables to be sanitated
  *
  * must include:
- * @var string $name of the var
- * @var string $type of the var
+ * @var string $name of the expected var
+ * @var string $type of the expected var
  *
  * and optional limitations such as:
- * @var int $maxLength of the var
+ * @var int $maxLength of the expected var
  * @var bool $allowNull to decide whether the value should be left null if it"s empty()
  * @var $defaultValue of the var to be used if the value is empty() and $allowNull is false
  */

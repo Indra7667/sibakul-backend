@@ -8,7 +8,10 @@ use Illuminate\Support\Facades\Auth;
 
 abstract class Controller
 {
-    //
+    /**
+     * default api response
+     * @var array
+     */
     protected $api_response = [
         'status'    => 100, // 100 = continue
         'toast'     => "error",
@@ -17,6 +20,13 @@ abstract class Controller
         'message'   => "unexpected error occured"
     ];
 
+    /**
+     * Change the response attribute of this class
+     * Based on response status
+     * @param int $status of the response, any number other than 200, 400, and 500 will return question mark
+     * @param string $message of the response, make sure the message is clear for user and developers
+     * @return void
+     */
     protected function makeResponse(int $status = 500, string $message)
     {
         $maxlen = config('custom.error_max_length', 32);
@@ -32,11 +42,11 @@ abstract class Controller
                 break;
             case 400:
                 $this->api_response['toast'] = "warning";
-                $this->api_response['message'] = $message ?? "unexpected error occured";
+                $this->api_response['message'] = $message ?? "unexpected client error occured";
                 break;
             case 500:
                 $this->api_response['toast'] = "error";
-                $this->api_response['message'] = $message ?? "unexpected error occured";
+                $this->api_response['message'] = $message ?? "unexpected server error occured";
                 break;
             default:
                 $this->api_response['toast'] = "question";
@@ -45,6 +55,14 @@ abstract class Controller
         }
     }
 
+    /**
+     * Change the response attribute of this class
+     * with configurable status, toast, and message
+     * @param int $status of the response, accept any number
+     * @param string $toast color of the response, usually primary, secondary, success, danger, error, info, warning
+     * @param string $message of the response, any string
+     * @return void
+     */
     protected function makeConfigurableResponse(int $status, string $toast, string $message)
     {
         $maxlen = config('custom.error_max_length', 32);
@@ -57,6 +75,14 @@ abstract class Controller
         $this->api_response['message'] = $message ?? "unexpected error occured";
     }
 
+    /**
+     * logs anything to laravel's logfile
+     * @link https://laravel.com/docs/12.x/logging#writing-log-messages
+     * @param string $type of the log
+     * @param string $message of the log, please avoid any personal data
+     * @param string $position of the error, be it url, routename, or function
+     * @return void
+     */
     protected function log(string $type = 'error', string $message = "unexpected error occured", string $position = "unknown")
     {
         $write = "[{$position}] [user:" . (Auth::user()->id ?? 0) . "." . (Auth::user()->username ?? 'nousername') . "] {$message}";

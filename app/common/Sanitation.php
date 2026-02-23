@@ -1,17 +1,20 @@
 <?php
 namespace App\Common;
+use App\Common\TreatmentHandler;
+use App\Common\TypeHandler;
 
 class Sanitation
 {
     /**
      * result of the sanitation, always an array
+     * [varName => value]
      * @var array
      */
     public array $result = [];
 
     /**
      * the dirty data of the input
-     * includes its sanitation data
+     * stores its sanitation details
      * @var DirtyItem[] $dirty
      */
     public array $dirty = [];
@@ -61,7 +64,7 @@ class Sanitation
     }
 
     /**
-     * change the value into integer
+     * change a value into integer
      * @param mixed $value
      * @return int
      */
@@ -78,7 +81,7 @@ class Sanitation
      */
     private function strTag($value, array $allowed = []): string
     {
-        return strip_tags($value, $allowed);
+        return \strip_tags($value, $allowed);
     }
 
 
@@ -96,7 +99,7 @@ class Sanitation
         $value = str_replace('`', "'", (string)$value);
         $value = str_replace('"', "'", (string)$value);
         $value = str_replace('\\', "/", (string)$value);
-        $value = str_replace('_', " ", (string)$value);
+        $value = str_replace('_', " ", (string)$value); // ?
         return $value;
     }
 

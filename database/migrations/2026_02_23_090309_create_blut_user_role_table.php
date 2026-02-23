@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id');
             $table->foreignId('blut_mst_role_id');
-            $table->string('level')->comment("")->nullable();
+            $table->string('level')->comment("only if exists, require cross-check")->nullable();
             $table->string('description')->nullable();
             $table->timestamp('since')->nullable();
             $table->timestamp('until')->nullable();

@@ -8,6 +8,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class MstTag extends Model
 {
     use SoftDeletes;
+    /*
+    store available tags
+    was meant for any type of listings, be it product, events, people
+    */
+    protected $guarded = []; // uncomment for seeding
+    // protected $fillable = []; // uncomment for production
 
     /**
      * Get the attributes that should be cast.

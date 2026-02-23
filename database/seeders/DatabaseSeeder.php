@@ -310,35 +310,23 @@ class DatabaseSeeder extends Seeder
                 [
                     'mst_role_id'   => $this->BLT,
                     'name'          => 'Pendampingan BLUT',
-                    'detail'        => 'data Pendampingan BLUT' // untuk kegiatan kumkm tunggal
+                    'detail'        => 'data Pendampingan BLUT'
                 ],
                 [
                     'mst_role_id'   => $this->BLT,
                     'name'          => 'Kegiatan BLUT',
-                    'detail'        => 'data Kegiatan BLUT' // untuk kegiatan kumkm tunggal
+                    'detail'        => 'data Kegiatan BLUT'
                 ],
                 [
                     'mst_role_id'   => $this->BLT,
                     'name'          => 'Jadwal Kegiatan BLUT',
-                    'detail'        => 'data Jadwal Kegiatan BLUT' // untuk kegiatan kumkm tunggal
+                    'detail'        => 'data Jadwal Kegiatan BLUT'
                 ],
                 [
                     'mst_role_id'   => $this->BLT,
                     'name'          => 'Jenis layanan BLUT',
-                    'detail'        => 'data master semua jenis layanan BLUT' // untuk kegiatan kumkm tunggal
+                    'detail'        => '[data master] semua jenis layanan BLUT'
                 ],
-                // [
-                //     'mst_role_id'   => $this->BLT,
-                //     'name'          => 'kegiatan BLUT',
-                //     'detail'        => 'data kegiatan BLUT', // untuk kegiatan banyak kumkm
-                //     'deleted_at'    => null
-                // ],
-                // [
-                //     'mst_role_id'   => $this->BLT,
-                //     'name'          => 'jadwal kegiatan BLUT',
-                //     'detail'        => 'data jadwal kegiatan BLUT', // untuk kegiatan banyak kumkm
-                //     'deleted_at'    => null
-                // ],
                 [
                     'mst_role_id'   => $this->BLT,
                     'name'          => 'Jenis Tugas BLut',
@@ -352,53 +340,57 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        BlutService::insert([
+        BlutService::insert(
             [
-                'name' => 'Layanan konsultasi dan pendampingan usaha'
-            ],
-            [
-                'name' => 'Layanan pendaftaran usaha pada sistem perizinan berusaha terintegrasi secara elektronik'
-            ],
-            [
-                'name' => 'Layanan pelatihan teknis dan managerial'
-            ],
-            [
-                'name' => 'Layanan pemenuhan sertifikasi dan standarisasi produk'
-            ],
-            [
-                'name' => 'pengembangan produk unggulan daerah'
-            ],
-            [
-                'name' => 'pengembangan kemasan produk'
-            ],
-            [
-                'name' => 'layanan promosi dan pemasaran produk serta informasi pasar'
-            ],
-            [
-                'name' => 'Layanan Inkubasi Bisnis'
-            ],
-            [
-                'name' => 'Layanan pendataan KUMKM dan Wirausaha'
-            ],
-            [
-                'name' => 'seleksi pelaku usaha dan kurasi produk umk'
+                [
+                    'name' => 'Layanan konsultasi dan pendampingan usaha'
+                ],
+                [
+                    'name' => 'Layanan pendaftaran usaha pada sistem perizinan berusaha terintegrasi secara elektronik'
+                ],
+                [
+                    'name' => 'Layanan pelatihan teknis dan managerial'
+                ],
+                [
+                    'name' => 'Layanan pemenuhan sertifikasi dan standarisasi produk'
+                ],
+                [
+                    'name' => 'pengembangan produk unggulan daerah'
+                ],
+                [
+                    'name' => 'pengembangan kemasan produk'
+                ],
+                [
+                    'name' => 'layanan promosi dan pemasaran produk serta informasi pasar'
+                ],
+                [
+                    'name' => 'Layanan Inkubasi Bisnis'
+                ],
+                [
+                    'name' => 'Layanan pendataan KUMKM dan Wirausaha'
+                ],
+                [
+                    'name' => 'seleksi pelaku usaha dan kurasi produk umk'
+                ]
             ]
-        ]);
+        );
 
-        BlutMstRole::insert([
+        BlutMstRole::insert(
             [
-                "name"          => "administratif",
-                "description"   => "pengurus administrasi suatu kegiatan"
-            ],
-            [
-                "name"          => "Konsultan Perkoperasian",
-                "description"   => ""
-            ],
-            [
-                "name"          => "Konsultan Digital Marketing",
-                "description"   => ""
-            ],
-        ]);
+                [
+                    "name"          => "administratif",
+                    "description"   => "pengurus administrasi suatu kegiatan"
+                ],
+                [
+                    "name"          => "Konsultan Perkoperasian",
+                    "description"   => ""
+                ],
+                [
+                    "name"          => "Konsultan Digital Marketing",
+                    "description"   => ""
+                ],
+            ]
+        );
     }
 
     private function administrative(): void

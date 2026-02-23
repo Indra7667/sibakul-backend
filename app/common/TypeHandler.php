@@ -3,6 +3,10 @@ namespace App\Common;
 
 class TypeHandler
 {
+    /**
+     * [verbose => normalType]
+     * @var array
+     */
     private static array $alias = [
         "int"       => "integer",
         "integer"   => "integer",
@@ -35,11 +39,21 @@ class TypeHandler
         return self::$alias;
     }
 
+    /**
+     * change verbose type to normalType based on self::alias
+     * @param string $type verboseType
+     * @return string normalType
+     */
     final public static function normalizeType(string $type): string
     {
         return \array_key_exists($type, self::$alias) ? self::$alias[$type] : 'null';
     }
 
+    /**
+     * get the default empty-equivalent value for each sanitable data types
+     * @param string $type that you need the default value of
+     * @return bool|int|string|null the default value of the type
+     */
     final public static function getDefault(string $type) {
         $normal = self::normalizeType($type);
         $default = match ($normal) {
