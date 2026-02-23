@@ -4,9 +4,12 @@ namespace App\Models\Blut;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use App\Models\User;
+use App\Policies\Blut\RolePolicy;
 
+#[UsePolicy(RolePolicy::class)]
 class BlutMstRole extends Model
 {
     use SoftDeletes;

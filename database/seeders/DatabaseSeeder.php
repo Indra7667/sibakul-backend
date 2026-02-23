@@ -339,6 +339,16 @@ class DatabaseSeeder extends Seeder
                 //     'detail'        => 'data jadwal kegiatan BLUT', // untuk kegiatan banyak kumkm
                 //     'deleted_at'    => null
                 // ],
+                [
+                    'mst_role_id'   => $this->BLT,
+                    'name'          => 'Jenis Tugas BLut',
+                    'detail'        => '[data master] pembagian tugas BLUT'
+                ],
+                [
+                    'mst_role_id'   => $this->BLT,
+                    'name'          => 'Pembagian Tugas BLut',
+                    'detail'        => 'data pembagian tugas BLUT per karyawan'
+                ],
             ]
         );
 

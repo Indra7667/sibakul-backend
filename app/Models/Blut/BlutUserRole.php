@@ -3,10 +3,13 @@
 namespace App\Models\Blut;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Models\Blut\BlutMstRole;
 use App\Models\User;
+use App\Policies\Blut\UserRolePolicy;
 
+#[UsePolicy(UserRolePolicy::class)]
 class BlutUserRole extends Model
 {
     protected $guarded = [];
