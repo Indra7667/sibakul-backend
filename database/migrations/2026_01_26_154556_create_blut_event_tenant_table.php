@@ -15,7 +15,7 @@ return new class extends Migration
         Schema::create('blut_event_tenant', function (Blueprint $table) {
             $table->id();
             $table->unsignedInteger('tenant_id')->comment('idk what tm use for unique identifier');
-            $table->foreignId('schedule_id')->constrained('blut_event_schedule')->cascadeOnDelete()->cascadeOnUpdate();
+            $table->foreignId('schedule_id')->constrained('blut_event_schedules')->cascadeOnDelete()->cascadeOnUpdate();
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
         });
