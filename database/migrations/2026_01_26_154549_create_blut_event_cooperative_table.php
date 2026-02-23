@@ -8,14 +8,14 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     * tenant of teras who joined an event
+     * cooperatives who joined an event
      */
     public function up(): void
     {
-        Schema::create('blut_event_tenants', function (Blueprint $table) {
+        Schema::create('blut_event_cooperative', function (Blueprint $table) {
             $table->id();
-            $table->unsignedInteger('tenant_id')->comment('idk what tm use for unique identifier');
-            $table->foreignId('schedule_id')->constrained('blut_event_schedules')->cascadeOnDelete()->cascadeOnUpdate();
+            $table->unsignedInteger('NIK')->comment('nomor induk koperasi');
+            $table->foreignId('schedule_id')->constrained('blut_event_schedule')->cascadeOnDelete()->cascadeOnUpdate();
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
         });
@@ -26,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('event_tenants');
+        Schema::dropIfExists('event_cooperative');
     }
 };

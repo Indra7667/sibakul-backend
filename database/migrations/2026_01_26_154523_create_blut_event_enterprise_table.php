@@ -8,14 +8,14 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     * cooperatives who joined an event
+     * enterprises who joined an event
      */
     public function up(): void
     {
-        Schema::create('blut_event_cooperatives', function (Blueprint $table) {
+        Schema::create('blut_event_enterprise', function (Blueprint $table) {
             $table->id();
-            $table->unsignedInteger('NIK')->comment('nomor induk koperasi');
-            $table->foreignId('schedule_id')->constrained('blut_event_schedules')->cascadeOnDelete()->cascadeOnUpdate();
+            $table->string('idsibakul',10);
+            $table->foreignId('schedule_id')->constrained('blut_event_schedule')->cascadeOnDelete()->cascadeOnUpdate();
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
         });
@@ -26,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('event_cooperatives');
+        Schema::dropIfExists('event_enterprise');
     }
 };
