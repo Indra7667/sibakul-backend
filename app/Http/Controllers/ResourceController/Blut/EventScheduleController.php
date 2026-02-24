@@ -66,6 +66,7 @@ class EventScheduleController extends Controller
                     'updated_at',
                     'deleted_at'
                 ])
+                    ->whereHas('event')
                     ->with('event')
                     ->with('event.service');
                 if (!empty($req->get('event_id'))) {
@@ -367,7 +368,7 @@ class EventScheduleController extends Controller
      */
     public function destroy(string $id)
     {
-        $feature = "{$this->thisFile}.show";
+        $feature = "{$this->thisFile}.destroy";
 
         try {
             $req = new Sanitation();

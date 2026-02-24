@@ -334,7 +334,7 @@ class EventController extends Controller
      */
     public function destroy(string $id)
     {
-        $feature = "{$this->thisFile}.show";
+        $feature = "{$this->thisFile}.destroy";
 
         try {
             $req = new Sanitation();
