@@ -14,10 +14,12 @@ return new class extends Migration
     {
         Schema::create('blut_event_cooperative', function (Blueprint $table) {
             $table->id();
-            $table->unsignedInteger('NIK')->comment('nomor induk koperasi');
+            $table->unsignedInteger('nik')->comment('nomor induk koperasi');
             $table->foreignId('schedule_id')->constrained('blut_event_schedules')->cascadeOnDelete()->cascadeOnUpdate();
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
+
+            $table->unique(['nik','schedule_id']);
         });
     }
 
