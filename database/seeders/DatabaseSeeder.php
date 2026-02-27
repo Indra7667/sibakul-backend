@@ -329,12 +329,12 @@ class DatabaseSeeder extends Seeder
                 ],
                 [
                     'mst_role_id'   => $this->BLT,
-                    'name'          => 'Jenis Tugas BLut',
+                    'name'          => 'Jenis Tugas BLUT',
                     'detail'        => '[data master] pembagian tugas BLUT'
                 ],
                 [
                     'mst_role_id'   => $this->BLT,
-                    'name'          => 'Pembagian Tugas BLut',
+                    'name'          => 'Pembagian Tugas BLUT',
                     'detail'        => 'data pembagian tugas BLUT per karyawan'
                 ],
             ]

@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('blut_user_role', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id');
-            $table->foreignId('blut_mst_role_id');
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete()->cascadeOnUpdate();
+            $table->foreignId('blut_mst_role_id')->constrained('blut_mst_roles')->cascadeOnDelete()->cascadeOnUpdate();
             $table->string('level')->comment("only if exists, require cross-check")->nullable();
             $table->string('description')->nullable();
             $table->timestamp('since')->nullable();
