@@ -8,13 +8,15 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Laravel\Sanctum\HasApiTokens;
 
 use Carbon\Carbon;
 
 use App\Models\Privilege\UserPrivilege;
 use App\Models\Privilege\MstPrivilege;
-use Illuminate\Support\Facades\Auth;
+use App\Models\UserEmployment;
+// use Illuminate\Support\Facades\Auth;
 
 class User extends Authenticatable
 {
@@ -107,6 +109,16 @@ class User extends Authenticatable
 
         $allow = !empty($priv->first());
         return $allow;
+    }
+
+    /**
+     * Get all of the employment for the User
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function employments(): HasMany
+    {
+        return $this->hasMany(UserEmployment::class);
     }
 
     // /**

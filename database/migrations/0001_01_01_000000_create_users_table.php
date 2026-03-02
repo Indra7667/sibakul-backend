@@ -18,8 +18,6 @@ return new class extends Migration
             $table->string('name', 64)->comment('real human full-name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->timestamp('employee_since')->nullable();
-            $table->timestamp('employee_until')->nullable();
             $table->string('password');
             $table->rememberToken();
             $table->timestamp('created_at')->useCurrent();

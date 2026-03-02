@@ -88,10 +88,12 @@ class LoginController extends Controller
                 if (Auth::attempt([
                     'username' => $req->username,
                     'password' => $raw->password,
-                    fn(Builder $query) => $query
-                        ->whereNotNull(['employee_since', 'employee_until'])
-                        ->where('employee_since', '<=', Carbon::now()->format('Y-m-d H:i:s'))
-                        ->where('employee_until', '>', Carbon::now()->format('Y-m-d H:i:s')),
+                    fn(Builder $query) =>
+                    $query->whereHas('employments', function ($q2) {
+                        $q2
+                            ->where('since', '<=', Carbon::now()->format('Y-m-d H:i:s'))
+                            ->where('until', '>', Carbon::now()->format('Y-m-d H:i:s'));
+                    })
                 ])) {
                     $raw->session()->regenerate();
                     $this->makeResponse(200, 'login berhasil');
