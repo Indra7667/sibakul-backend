@@ -195,8 +195,23 @@ class DatabaseSeeder extends Seeder
             [ // dev & spa
                 [
                     'mst_role_id'   => $this->SPA,
+                    'name'          => 'data user',
+                    'detail'        => 'data umum semua user'
+                ],
+                [
+                    'mst_role_id'   => $this->SPA,
                     'name'          => 'data pegawai',
                     'detail'        => 'data umum pegawai'
+                ],
+                [
+                    'mst_role_id'   => $this->SPA,
+                    'name'          => 'data hak akses',
+                    'detail'        => '[data master] hak akses'
+                ],
+                [
+                    'mst_role_id'   => $this->SPA,
+                    'name'          => 'data hak akses pegawai',
+                    'detail'        => 'data hak akses masing-masing pegawai'
                 ],
             ]
         );

@@ -16,8 +16,11 @@ use Carbon\Carbon;
 use App\Models\Privilege\UserPrivilege;
 use App\Models\Privilege\MstPrivilege;
 use App\Models\UserEmployment;
-// use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
+use App\Policies\UserPolicy;
 
+#[UsePolicy(UserPolicy::class)]
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
