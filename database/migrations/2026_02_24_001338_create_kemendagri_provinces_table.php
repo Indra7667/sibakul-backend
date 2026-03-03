@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('kemendagri_provinces', function (Blueprint $table) {
-            $table->id();
+            $table->char('id', 2)->primary(true)->autoIncrement();
             $table->string('name');
             $table->timestamps();
         });

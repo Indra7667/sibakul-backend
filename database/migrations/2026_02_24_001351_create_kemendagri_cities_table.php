@@ -12,10 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('kemendagri_cities', function (Blueprint $table) {
-            $table->id();
+            $table->char('id', 4)->primary(true)->autoIncrement();
             $table->string('name');
-            $table->foreignId('province_id')->constrained('kemendagri_provinces')->cascadeOnDelete()->cascadeOnUpdate();
+            // $table->foreignId('province_id')->constrained('kemendagri_provinces')->cascadeOnDelete()->cascadeOnUpdate();
+            $table->char('province_id', 2);
             $table->timestamps();
+
+            $table->foreign('province_id')->references('id')->on('kemendagri_provinces')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
         });
     }
 
