@@ -62,8 +62,8 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
-            'pegawai_since' => 'datetime',
-            'pegawai_until' => 'datetime',
+            // 'pegawai_since' => 'datetime',
+            // 'pegawai_until' => 'datetime',
             'created_at' => 'datetime',
             'updated_at' => 'datetime',
             'deleted_at' => 'datetime'

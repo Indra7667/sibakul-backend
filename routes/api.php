@@ -24,5 +24,6 @@ Route::prefix('auth')->group(function () {
 });
 
 Route::prefix('blut')->group(base_path('routes/api-blut.php'));
+Route::prefix('superadmin')->group(base_path('routes/api-superadmin.php'));
 
 // Route::get('debug', function(Request $req){dd($req);});
