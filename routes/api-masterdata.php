@@ -1,0 +1,20 @@
+<?php
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\MasterData\KemendagriCityController;
+use App\Http\Controllers\MasterData\KemendagriProvinceController;
+
+Route::prefix('')->group(
+    function () {
+        // Route::softDeletableResources([
+        //     // Route::resources([
+        //     'Provinsi' => KemendagriProvinceController::class,
+        //     'Kota' => KemendagriCityController::class
+        // ]);
+
+        // Route::get('events/schedules', [EventScheduleController::class, 'all']); // supplement
+        Route::resource('provinsi', KemendagriProvinceController::class)->only('index', 'show');
+        Route::resource('kota', KemendagriCityController::class)->only('index', 'show');
+    }
+)->middleware('auth:sanctum');
