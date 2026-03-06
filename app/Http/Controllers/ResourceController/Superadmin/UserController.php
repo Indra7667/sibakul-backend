@@ -52,15 +52,7 @@ class UserController extends Controller
             try {
                 $items_raw = User::select('id', 'name', 'created_at', 'updated_at');
                 if (!empty($req->get('search'))) {
-                    // $items_raw = $items_raw
-                    //     ->where(function ($q) use ($req) {
-                    //         $q->where('name', 'like', "%{$req->get('search')}%")
-                    //             ->orWhere('description', 'like', "%{$req->get('search')}%")
-                    //             ->orWhereHas('service', function ($q2) use ($req) {
-                    //                 $q2->where('name', 'like', "%{$req->get('search')}%")
-                    //                     ->orWhere('description', 'like', "%{$req->get('search')}%");
-                    //             });
-                    //     });
+                    $items_raw = $items_raw->where('name', 'like', $req->get('search'));
                 }
                 $this->api_response['data'] = $req->get('paginate') ? $items_raw->paginate($req->get('show')) : $items_raw->get();
                 $this->makeResponse(200, 'data fetch success');
@@ -125,10 +117,11 @@ class UserController extends Controller
         if ($this->api_response['status'] === 100) {
             try {
                 User::insert([
-                    "name" => $req->get('name'),
-                    "description" => $req->get('description'),
-                    "blut_service_id" => $req->get('blut_service_id'),
-                    "created_by"    => Auth::user()->id
+                    "username"          => $req->get('name'),
+                    "name"              => $req->get('name'),
+                    "email"             => $req->get('description'),
+                    "blut_service_id"   => $req->get('blut_service_id'),
+                    "created_by"        => Auth::user()->id
                 ]);
                 $this->makeResponse(200, 'data store success');
             } catch (\Throwable $th) {
