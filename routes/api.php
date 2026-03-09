@@ -23,8 +23,8 @@ Route::prefix('auth')->group(function () {
     Route::delete('logout', [AuthController::class, 'logout']);
 });
 
-Route::prefix('blut')->group(base_path('routes/api-blut.php'));
-Route::prefix('masterdata')->group(base_path('routes/api-masterdata.php'));
-Route::prefix('superadmin')->group(base_path('routes/api-superadmin.php'));
+Route::prefix('blut')->group(base_path('routes/api/blut.php'));
+Route::prefix('masterdata')->group(base_path('routes/api/masterdata.php'));
+Route::prefix('superadmin')->group(base_path('routes/api/superadmin.php'));
 
 // Route::get('debug', function(Request $req){dd($req);});
