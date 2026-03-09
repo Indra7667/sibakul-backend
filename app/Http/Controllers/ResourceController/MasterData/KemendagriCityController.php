@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\MasterData;
+namespace App\Http\Controllers\ResourceController\MasterData;
 use App\Common\Sanitation;
 use App\Http\Controllers\Controller;
 use App\Models\masters\KemendagriCity;
@@ -23,6 +23,7 @@ class KemendagriCityController extends Controller
 
         try {
             $raw->validate([
+                'provinsi'  => ['nullable', 'numeric'],
                 'search'    => ['nullable', 'string'],
                 'show'      => ['nullable', 'numeric'],
                 'paginate'  => ['nullable', 'boolean']
@@ -33,14 +34,15 @@ class KemendagriCityController extends Controller
             $this->log('error', $th->getMessage(), "{$feature}.validation");
         }
 
-        if ($this->api_response['status'] === 100) {
-            $this->checkUser($feature, "viewAny");
-        }
+        // if ($this->api_response['status'] === 100) {
+        //     $this->checkUser($feature, "viewAny");
+        // }
 
         if ($this->api_response['status'] === 100) {
             try {
                 $req = new Sanitation();
                 $req->sanitate(name: 'search',  type: 'str', value: $raw->search, allowNull: true);
+                $req->sanitate(name: 'provinsi',    type: 'int', value: $raw->provinsi, allowNull: true);
                 $req->sanitate(name: 'show',    type: 'int', value: $raw->show, allowNull: true, defaultValue: 8);
                 $req->sanitate(name: 'paginate', type: 'boolean', value: $raw->paginate, allowNull: false, defaultValue: true);
             } catch (\Throwable $th) {
@@ -51,11 +53,10 @@ class KemendagriCityController extends Controller
 
         if ($this->api_response['status'] === 100) {
             try {
-                $items_raw = KemendagriCity::whereHas('user')
-                    ->with('user', function ($q) {
-                        $q->select('id', 'name', 'created_at', 'updated_at');
-                    })
-                    ->with('province');
+                $items_raw = KemendagriCity::with('province');
+                if (!empty($req->get('provinsi'))) {
+                    $items_raw = $items_raw->where('province_id', '=', $req->get('province'));
+                }
                 if (!empty($req->get('search'))) {
                     $items_raw = $items_raw->where('name', 'like', "%{$req->get('search')}%");
                 }
@@ -67,7 +68,7 @@ class KemendagriCityController extends Controller
             }
         }
         $res = $this->api_response;
-        return response($res);
+        return response($res, $res['status']);
     }
 
     /**
@@ -108,13 +109,13 @@ class KemendagriCityController extends Controller
             $this->log('error', $th->getMessage(), "{$feature}.sanitation");
         }
 
-        if ($this->api_response['status'] === 100) {
-            $this->checkUser($feature, "view", KemendagriCity::findOrFail($req->get('id')));
-        }
+        // if ($this->api_response['status'] === 100) {
+        //     $this->checkUser($feature, "view", KemendagriCity::findOrFail($req->get('id')));
+        // }
 
         if ($this->api_response['status'] === 100) {
             try {
-                $result = KemendagriCity::select('*')->with('service')->firstOrFail($req->get('id'));
+                $result = KemendagriCity::select('*')->with('province')->firstOrFail($req->get('id'));
                 $this->api_response['data'] = $result;
                 $this->makeResponse(200, 'data fetch success');
             } catch (\Throwable $th) {
@@ -123,7 +124,7 @@ class KemendagriCityController extends Controller
             }
         }
         $res = $this->api_response;
-        return response($res);
+        return response($res, $res['status']);
     }
 
     /**

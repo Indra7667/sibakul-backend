@@ -2,8 +2,8 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\MasterData\KemendagriCityController;
-use App\Http\Controllers\MasterData\KemendagriProvinceController;
+use App\Http\Controllers\ResourceController\MasterData\KemendagriCityController;
+use App\Http\Controllers\ResourceController\MasterData\KemendagriProvinceController;
 
 Route::prefix('')->group(
     function () {

@@ -1,17 +1,18 @@
 <?php
 
-namespace App\Http\Controllers\MasterData;
+namespace App\Http\Controllers\ResourceController\MasterData;
+
 use App\Common\Sanitation;
 use App\Http\Controllers\Controller;
 use App\Models\masters\KemendagriProvince;
-use App\Models\User;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 
 class KemendagriProvinceController extends Controller
-{    private string $thisFile = "ResourceController.MasterData.KemendagriProvinceController";
+{
+    private string $thisFile = "ResourceController.MasterData.KemendagriProvinceController";
 
     /**
      * Display a listing of the resource.
@@ -32,9 +33,9 @@ class KemendagriProvinceController extends Controller
             $this->log('error', $th->getMessage(), "{$feature}.validation");
         }
 
-        if ($this->api_response['status'] === 100) {
-            $this->checkUser($feature, "viewAny");
-        }
+        // if ($this->api_response['status'] === 100) {
+        //     $this->checkUser($feature, "viewAny");
+        // }
 
         if ($this->api_response['status'] === 100) {
             try {
@@ -50,11 +51,7 @@ class KemendagriProvinceController extends Controller
 
         if ($this->api_response['status'] === 100) {
             try {
-                $items_raw = KemendagriProvince::whereHas('user')
-                    ->with('user', function ($q) {
-                        $q->select('id', 'name', 'created_at', 'updated_at');
-                    })
-                    ->with('province');
+                $items_raw = KemendagriProvince::select('*');
                 if (!empty($req->get('search'))) {
                     $items_raw = $items_raw->where('name', 'like', "%{$req->get('search')}%");
                 }
@@ -66,7 +63,7 @@ class KemendagriProvinceController extends Controller
             }
         }
         $res = $this->api_response;
-        return response($res);
+        return response($res, $res['status']);
     }
 
     /**
@@ -107,9 +104,9 @@ class KemendagriProvinceController extends Controller
             $this->log('error', $th->getMessage(), "{$feature}.sanitation");
         }
 
-        if ($this->api_response['status'] === 100) {
-            $this->checkUser($feature, "view", KemendagriProvince::findOrFail($req->get('id')));
-        }
+        // if ($this->api_response['status'] === 100) {
+        //     $this->checkUser($feature, "view", KemendagriProvince::findOrFail($req->get('id')));
+        // }
 
         if ($this->api_response['status'] === 100) {
             try {
@@ -122,7 +119,7 @@ class KemendagriProvinceController extends Controller
             }
         }
         $res = $this->api_response;
-        return response($res);
+        return response($res, $res['status']);
     }
 
     /**
