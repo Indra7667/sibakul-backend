@@ -15,6 +15,6 @@ Route::prefix('')->group(
 
         // Route::get('events/schedules', [EventScheduleController::class, 'all']); // supplement
         Route::resource('provinsi', KemendagriProvinceController::class)->only('index', 'show');
-        Route::resource('kota', KemendagriCityController::class)->only('index', 'show');
+        Route::resource('provinsi.kota', KemendagriCityController::class)->only('index', 'show')->shallow();
     }
 )->middleware('auth:sanctum');

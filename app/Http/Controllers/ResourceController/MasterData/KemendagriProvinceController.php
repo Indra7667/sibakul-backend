@@ -110,7 +110,7 @@ class KemendagriProvinceController extends Controller
 
         if ($this->api_response['status'] === 100) {
             try {
-                $result = KemendagriProvince::select('*')->with('service')->firstOrFail($req->get('id'));
+                $result = KemendagriProvince::select('*')->firstOrFail($req->get('id'));
                 $this->api_response['data'] = $result;
                 $this->makeResponse(200, 'data fetch success');
             } catch (\Throwable $th) {

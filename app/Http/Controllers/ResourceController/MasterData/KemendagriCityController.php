@@ -17,13 +17,13 @@ class KemendagriCityController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $raw)
+    public function index(Request $raw, $provinsi)
     {
         $feature = "{$this->thisFile}.index";
+        // return response($provinsi);
 
         try {
             $raw->validate([
-                'provinsi'  => ['nullable', 'numeric'],
                 'search'    => ['nullable', 'string'],
                 'show'      => ['nullable', 'numeric'],
                 'paginate'  => ['nullable', 'boolean']
@@ -42,7 +42,7 @@ class KemendagriCityController extends Controller
             try {
                 $req = new Sanitation();
                 $req->sanitate(name: 'search',  type: 'str', value: $raw->search, allowNull: true);
-                $req->sanitate(name: 'provinsi',    type: 'int', value: $raw->provinsi, allowNull: true);
+                $req->sanitate(name: 'province',    type: 'int', value: $provinsi, allowNull: true);
                 $req->sanitate(name: 'show',    type: 'int', value: $raw->show, allowNull: true, defaultValue: 8);
                 $req->sanitate(name: 'paginate', type: 'boolean', value: $raw->paginate, allowNull: false, defaultValue: true);
             } catch (\Throwable $th) {
@@ -54,7 +54,7 @@ class KemendagriCityController extends Controller
         if ($this->api_response['status'] === 100) {
             try {
                 $items_raw = KemendagriCity::with('province');
-                if (!empty($req->get('provinsi'))) {
+                if (!empty($req->get('province'))) {
                     $items_raw = $items_raw->where('province_id', '=', $req->get('province'));
                 }
                 if (!empty($req->get('search'))) {
