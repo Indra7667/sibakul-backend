@@ -205,7 +205,7 @@ class DatabaseSeeder extends Seeder
                 ],
                 [
                     'mst_role_id'   => $this->SPA,
-                    'name'          => 'data hak akses',
+                    'name'          => 'jenis hak akses',
                     'detail'        => '[data master] hak akses'
                 ],
                 [
