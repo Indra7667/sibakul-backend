@@ -1,16 +1,16 @@
 <?php
 
-namespace App\Models\Blut;
+namespace App\Models\Plut;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Models\Blut\BlutMstRole;
+use App\Models\Plut\PlutMstRole;
 use App\Models\User;
-use App\Policies\Blut\UserRolePolicy;
+use App\Policies\Plut\UserRolePolicy;
 
 #[UsePolicy(UserRolePolicy::class)]
-class BlutUserRole extends Model
+class PlutUserRole extends Model
 {
     protected $guarded = [];
 
@@ -24,17 +24,17 @@ class BlutUserRole extends Model
     }
 
     /**
-     * Get the role that owns the BlutUserRole
+     * Get the role that owns the PlutUserRole
      *
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
     public function role(): BelongsTo
     {
-        return $this->belongsTo(BlutMstRole::class);
+        return $this->belongsTo(PlutMstRole::class);
     }
 
     /**
-     * Get the user that owns the BlutUserRole
+     * Get the user that owns the PlutUserRole
      *
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */

@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Policies\Blut;
+namespace App\Policies\Plut;
 
+use App\Models\Plut\PlutMstRole;
 use App\Models\User;
-use App\Models\blut\BlutEventSchedule;
 use Illuminate\Auth\Access\Response;
 
-class EventSchedulePolicy
+class RolePolicy
 {
-    private $privilege = "Jadwal Kegiatan BLUT";
+    private $privilege = "Jenis Tugas Plut";
 
     /**
      * Determine whether the user can view any models.
@@ -22,13 +22,13 @@ class EventSchedulePolicy
 
     /**
      * Determine whether the user can view the model.
-     * currently 4 feb 2026 doesn't need to read event id
-     * add check to event id if needed
+     * currently 4 feb 2026 doesn't need to read role id
+     * add check to role id if needed
      * @param User $user the user model
-     * @param int|BlutEventSchedule $item id of the event or the event itself
+     * @param int|PlutMstRole $plutMstRole id of the role or the role itself
      * @return bool is this action allowed
      */
-    public function view(User $user, int|BlutEventSchedule $item): bool
+    public function view(User $user, int|PlutMstRole $plutMstRole): bool
     {
         $check = $user->hasPrivilege($this->privilege, canRead: true);
         // additional check for specific item here
@@ -48,10 +48,10 @@ class EventSchedulePolicy
     /**
      * Determine whether the user can update the model.
      * @param User $user the user model
-     * @param int|BlutEventSchedule $item id of the event or the event itself
+     * @param int|PlutMstRole $plutMstRole id of the role or the role itself
      * @return bool is this action allowed
      */
-    public function update(User $user, int|BlutEventSchedule $item): bool
+    public function update(User $user, int|PlutMstRole $plutMstRole): bool
     {
         $check = $user->hasPrivilege($this->privilege, canUpdate: true);
         // additional check for specific item here
@@ -61,10 +61,10 @@ class EventSchedulePolicy
     /**
      * Determine whether the user can delete the model.
      * @param User $user the user model
-     * @param int|BlutEventSchedule $item id of the event or the event itself
+     * @param int|PlutMstRole $plutMstRole id of the role or the role itself
      * @return bool is this action allowed
      */
-    public function delete(User $user, int|BlutEventSchedule $item): bool
+    public function delete(User $user, int|PlutMstRole $plutMstRole): bool
     {
         $check = $user->hasPrivilege($this->privilege, canDelete: true);
         // additional check for specific item here
@@ -74,10 +74,10 @@ class EventSchedulePolicy
     /**
      * Determine whether the user can restore the model.
      * @param User $user the user model
-     * @param int|BlutEventSchedule $item id of the event or the event itself
+     * @param int|PlutMstRole $plutMstRole id of the role or the role itself
      * @return bool is this action allowed
      */
-    public function restore(User $user, int|BlutEventSchedule $item): bool
+    public function restore(User $user, int|PlutMstRole $plutMstRole): bool
     {
         $check = $user->hasPrivilege($this->privilege, canUpdate: true);
         // additional check for specific item here
@@ -87,10 +87,10 @@ class EventSchedulePolicy
     /**
      * Determine whether the user can permanently delete the model.
      * @param User $user the user model
-     * @param int|BlutEventSchedule $item id of the event or the event itself
+     * @param int|PlutMstRole $plutMstRole id of the role or the role itself
      * @return bool is this action allowed
      */
-    public function forceDelete(User $user, int|BlutEventSchedule $item): bool
+    public function forceDelete(User $user, int|PlutMstRole $plutMstRole): bool
     {
         $check = $user->hasPrivilege($this->privilege, canDelete: true);
         // additional check for specific item here

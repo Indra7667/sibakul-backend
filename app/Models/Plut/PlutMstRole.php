@@ -1,16 +1,16 @@
 <?php
 
-namespace App\Models\Blut;
+namespace App\Models\Plut;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use App\Models\User;
-use App\Policies\Blut\RolePolicy;
+use App\Policies\Plut\RolePolicy;
 
 #[UsePolicy(RolePolicy::class)]
-class BlutMstRole extends Model
+class PlutMstRole extends Model
 {
     use SoftDeletes;
     /*
@@ -34,7 +34,7 @@ class BlutMstRole extends Model
     }
 
     /**
-     * The users that belong to the BlutMstRole
+     * The users that belong to the PlutMstRole
      *
      * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
      */

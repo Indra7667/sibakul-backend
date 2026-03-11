@@ -1,19 +1,19 @@
 <?php
 
-namespace App\Http\Controllers\ResourceController\Blut;
+namespace App\Http\Controllers\ResourceController\Plut;
 
 use App\Common\Sanitation;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
-use App\Models\Blut\BlutUserRole;
-use App\Models\Blut\BlutMstRole;
+use App\Models\Plut\PlutUserRole;
+use App\Models\Plut\PlutMstRole;
 use App\Models\User;
 
 class UserRoleController extends Controller
 {
-    private string $thisFile = "ResourceController.Blut.UserRoleController";
+    private string $thisFile = "ResourceController.Plut.UserRoleController";
 
     /**
      * Display a listing of the resource.
@@ -52,9 +52,9 @@ class UserRoleController extends Controller
 
         // if ($this->api_response['status'] === 100) {
         //     try {
-        //         $items_raw = BlutUserRole::select([
+        //         $items_raw = PlutUserRole::select([
         //             'id',
-        //             'blut_service_id',
+        //             'plut_service_id',
         //             'name',
         //             'description',
         //             'created_at',
@@ -116,7 +116,7 @@ class UserRoleController extends Controller
         //         $req->sanitate(name: 'name',        type: 'str', value: $raw->name,         allowNull: false);
         //         $req->sanitate(name: 'description', type: 'str', value: $raw->description,  allowNull: true);
         //         $req->sanitate(name: 'id_layanan',  type: 'int', value: $raw->id_layanan,   allowNull: false);
-        //         BlutService::findOrFail($req->get('id_layanan'));
+        //         PlutService::findOrFail($req->get('id_layanan'));
         //     } catch (\Throwable $th) {
         //         $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
         //         $this->log('error', $th->getMessage(), "{$feature}.sanitation");
@@ -125,10 +125,10 @@ class UserRoleController extends Controller
 
         // if ($this->api_response['status'] === 100) {
         //     try {
-        //         $newItem = BlutUserRole::create([
+        //         $newItem = PlutUserRole::create([
         //             "name" => $req->get('name'),
         //             "description" => $req->get('description'),
-        //             "blut_service_id" => $req->get('id_layanan'),
+        //             "plut_service_id" => $req->get('id_layanan'),
         //             "created_by"    => Auth::user()->id
         //         ]);
         //         $this->api_response['data'] = $newItem;
@@ -174,13 +174,13 @@ class UserRoleController extends Controller
             try {
                 $req = new Sanitation();
                 $req->sanitate(name: 'user_id',         type: 'int', value: $raw->user,      allowNull: false);
-                $req->sanitate(name: 'blut_mst_role_id', type: 'int', value: $raw->tugas,     allowNull: true);
+                $req->sanitate(name: 'plut_mst_role_id', type: 'int', value: $raw->tugas,     allowNull: true);
                 $req->sanitate(name: 'level',           type: 'str', value: $raw->tingkat,   allowNull: false);
                 $req->sanitate(name: 'since',           type: 'str', value: $raw->sejak,   allowNull: false);
                 $req->sanitate(name: 'until',           type: 'str', value: $raw->sampai,   allowNull: false);
                 $req->sanitate(name: 'description',     type: 'int', value: $raw->deskripsi,   allowNull: false);
                 User::findOrFail($req->get('user_id'));
-                BlutMstRole::findOrFail($req->get('blut_mst_role_id'));
+                PlutMstRole::findOrFail($req->get('plut_mst_role_id'));
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
                 $this->log('error', $th->getMessage(), "{$feature}.sanitation");
@@ -189,9 +189,9 @@ class UserRoleController extends Controller
 
         if ($this->api_response['status'] === 100) {
             try {
-                BlutUserRole::insert([
+                PlutUserRole::insert([
                     "user_id" => $req->get('user_id'),
-                    "blut_mst_role_id" => $req->get('blut_mst_role_id'),
+                    "plut_mst_role_id" => $req->get('plut_mst_role_id'),
                     "level" => $req->get('level'),
                     "since" => $req->get('since'),
                     "until" => $req->get('until'),
@@ -225,12 +225,12 @@ class UserRoleController extends Controller
         }
 
         if ($this->api_response['status'] === 100) {
-            $this->checkUser($feature, "view", BlutUserRole::findOrFail($req->get('id')));
+            $this->checkUser($feature, "view", PlutUserRole::findOrFail($req->get('id')));
         }
 
         if ($this->api_response['status'] === 100) {
             try {
-                $result = BlutUserRole::select('*')->with('service')->firstOrFail($req->get('id'));
+                $result = PlutUserRole::select('*')->with('service')->firstOrFail($req->get('id'));
                 $this->api_response['data'] = $result;
                 $this->makeResponse(200, 'data fetch success');
             } catch (\Throwable $th) {
@@ -263,12 +263,12 @@ class UserRoleController extends Controller
         // }
 
         // if ($this->api_response['status'] === 100) {
-        //     $this->checkUser($feature, "update", BlutUserRole::findOrFail($req->get('id')));
+        //     $this->checkUser($feature, "update", PlutUserRole::findOrFail($req->get('id')));
         // }
 
         // if ($this->api_response['status'] === 100) {
         //     try {
-        //         $result = BlutUserRole::select('*')->firstOrFail($req->get('id'));
+        //         $result = PlutUserRole::select('*')->firstOrFail($req->get('id'));
         //         $this->api_response['data'] = $result;
         //         $this->makeResponse(200, 'data fetch:edit success');
         //     } catch (\Throwable $th) {
@@ -306,13 +306,13 @@ class UserRoleController extends Controller
             try {
                 $req = new Sanitation();
                 $req->sanitate(name: 'user_id',         type: 'int', value: $raw->user,      allowNull: false);
-                $req->sanitate(name: 'blut_mst_role_id', type: 'int', value: $raw->tugas,     allowNull: true);
+                $req->sanitate(name: 'plut_mst_role_id', type: 'int', value: $raw->tugas,     allowNull: true);
                 $req->sanitate(name: 'level',           type: 'str', value: $raw->tingkat,   allowNull: false);
                 $req->sanitate(name: 'since',           type: 'str', value: $raw->sejak,   allowNull: false);
                 $req->sanitate(name: 'until',           type: 'str', value: $raw->sampai,   allowNull: false);
                 $req->sanitate(name: 'description',     type: 'int', value: $raw->deskripsi,   allowNull: false);
-                User::findOrFail($req->get('blut_service_id'));
-                BlutMstRole::findOrFail($req->get('blut_mst_role_id'));
+                User::findOrFail($req->get('plut_service_id'));
+                PlutMstRole::findOrFail($req->get('plut_mst_role_id'));
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
                 $this->log('error', $th->getMessage(), "{$feature}.sanitation");
@@ -320,15 +320,15 @@ class UserRoleController extends Controller
         }
 
         if ($this->api_response['status'] === 100) {
-            $this->checkUser($feature, "update", BlutUserRole::findOrFail($req->get('id')));
+            $this->checkUser($feature, "update", PlutUserRole::findOrFail($req->get('id')));
         }
 
         if ($this->api_response['status'] === 100 && !empty(Auth::user()->id)) {
             try {
-                $newItem = BlutUserRole::findOrFail($req->get('id'))
+                $newItem = PlutUserRole::findOrFail($req->get('id'))
                     ->update([
                         "user_id" => $req->get('user_id'),
-                        "blut_mst_role_id" => $req->get('blut_mst_role_id'),
+                        "plut_mst_role_id" => $req->get('plut_mst_role_id'),
                         "level" => $req->get('level'),
                         "since" => $req->get('since'),
                         "until" => $req->get('until'),
@@ -361,12 +361,12 @@ class UserRoleController extends Controller
         }
 
         if ($this->api_response['status'] === 100) {
-            $this->checkUser($feature, "delete", BlutUserRole::findOrFail($req->get('id')));
+            $this->checkUser($feature, "delete", PlutUserRole::findOrFail($req->get('id')));
         }
 
         if ($this->api_response['status'] === 100) {
             try {
-                BlutUserRole::findOrFail($req->get('id'))->delete();
+                PlutUserRole::findOrFail($req->get('id'))->delete();
                 $this->makeResponse(200, 'data delete success');
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, query failed: {$th->getMessage()}");
@@ -377,12 +377,12 @@ class UserRoleController extends Controller
         return response($res);
     }
 
-    private function checkUser(string $feature, string $policy, ?BlutUserRole $item = null)
+    private function checkUser(string $feature, string $policy, ?PlutUserRole $item = null)
     {
         try {
             $policyCheck = empty($item) ?
-                BlutUserRole::class :
-                [BlutUserRole::class, $item];
+                PlutUserRole::class :
+                [PlutUserRole::class, $item];
 
             if (empty(request()->user())) {
                 $this->makeConfigurableResponse(401, 'error', "user not found, please make sure you're logged in");

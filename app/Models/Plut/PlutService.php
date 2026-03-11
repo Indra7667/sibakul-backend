@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Models\Blut;
+namespace App\Models\Plut;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Policies\Blut\ServicePolicy;
+use App\Policies\Plut\ServicePolicy;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 
 #[UsePolicy(ServicePolicy::class)]
-class BlutService extends Model
+class PlutService extends Model
 {
         protected function casts(): array
     {

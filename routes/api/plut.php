@@ -2,11 +2,11 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ResourceController\Blut\EventController;
-use App\Http\Controllers\ResourceController\Blut\ServiceController;
-use App\Http\Controllers\ResourceController\Blut\EventScheduleController;
-use App\Http\Controllers\ResourceController\Blut\RoleController;
-use App\Http\Controllers\ResourceController\Blut\UserRoleController;
+use App\Http\Controllers\ResourceController\Plut\EventController;
+use App\Http\Controllers\ResourceController\Plut\ServiceController;
+use App\Http\Controllers\ResourceController\Plut\EventScheduleController;
+use App\Http\Controllers\ResourceController\Plut\RoleController;
+use App\Http\Controllers\ResourceController\Plut\UserRoleController;
 
 Route::prefix('')->group(
     function () {

@@ -1,18 +1,18 @@
 <?php
 
-namespace App\Models\Blut;
+namespace App\Models\Plut;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use App\Models\Blut\BlutService;
-use App\Models\Blut\BlutEventSchedule;
-use App\Policies\Blut\EventPolicy;
+use App\Models\Plut\PlutService;
+use App\Models\Plut\PlutEventSchedule;
+use App\Policies\Plut\EventPolicy;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[UsePolicy(EventPolicy::class)]
-class BlutEvent extends Model
+class PlutEvent extends Model
 {
     use SoftDeletes;
     protected $guarded = [];
@@ -33,16 +33,16 @@ class BlutEvent extends Model
      */
     public function service(): BelongsTo
     {
-        return $this->belongsTo(BlutService::class,'blut_service_id');
+        return $this->belongsTo(PlutService::class,'plut_service_id');
     }
 
     /**
-     * Get all of the schedules for the BlutEvent
+     * Get all of the schedules for the PlutEvent
      *
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
     public function schedules(): HasMany
     {
-        return $this->hasMany(BlutEventSchedule::class);
+        return $this->hasMany(PlutEventSchedule::class);
     }
 }

@@ -1,18 +1,18 @@
 <?php
 
-namespace App\Http\Controllers\ResourceController\Blut;
+namespace App\Http\Controllers\ResourceController\Plut;
 
 use App\Common\Sanitation;
 use App\Http\Controllers\Controller;
-use App\Models\Blut\BlutEvent;
-use App\Models\Blut\BlutService;
+use App\Models\Plut\PlutEvent;
+use App\Models\Plut\PlutService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
 class EventController extends Controller
 {
-    private string $thisFile = "ResourceController.Blut.EventController";
+    private string $thisFile = "ResourceController.Plut.EventController";
 
     /**
      * Display a listing of the resource.
@@ -51,9 +51,9 @@ class EventController extends Controller
 
         if ($this->api_response['status'] === 100) {
             try {
-                $items_raw = BlutEvent::select([
+                $items_raw = PlutEvent::select([
                     'id',
-                    'blut_service_id',
+                    'plut_service_id',
                     'name',
                     'description',
                     'created_at',
@@ -116,7 +116,7 @@ class EventController extends Controller
                 $req->sanitate(name: 'name',        type: 'str', value: $raw->name,         allowNull: false);
                 $req->sanitate(name: 'description', type: 'str', value: $raw->description,  allowNull: true);
                 $req->sanitate(name: 'id_layanan',  type: 'int', value: $raw->id_layanan,   allowNull: false);
-                BlutService::findOrFail($req->get('id_layanan'));
+                PlutService::findOrFail($req->get('id_layanan'));
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
                 $this->log('error', $th->getMessage(), "{$feature}.sanitation");
@@ -125,10 +125,10 @@ class EventController extends Controller
 
         if ($this->api_response['status'] === 100) {
             try {
-                $newItem = BlutEvent::create([
+                $newItem = PlutEvent::create([
                     "name" => $req->get('name'),
                     "description" => $req->get('description'),
-                    "blut_service_id" => $req->get('id_layanan'),
+                    "plut_service_id" => $req->get('id_layanan'),
                     "created_by"    => Auth::user()->id
                 ]);
                 $this->api_response['data'] = $newItem;
@@ -173,8 +173,8 @@ class EventController extends Controller
                 $req = new Sanitation();
                 $req->sanitate(name: 'name',        type: 'str', value: $raw->nama,         allowNull: false);
                 $req->sanitate(name: 'description', type: 'str', value: $raw->deskripsi,  allowNull: true);
-                $req->sanitate(name: 'blut_service_id',  type: 'int', value: $raw->layanan,   allowNull: false);
-                BlutService::findOrFail($req->get('blut_service_id'));
+                $req->sanitate(name: 'plut_service_id',  type: 'int', value: $raw->layanan,   allowNull: false);
+                PlutService::findOrFail($req->get('plut_service_id'));
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
                 $this->log('error', $th->getMessage(), "{$feature}.sanitation");
@@ -183,10 +183,10 @@ class EventController extends Controller
 
         if ($this->api_response['status'] === 100) {
             try {
-                BlutEvent::insert([
+                PlutEvent::insert([
                     "name" => $req->get('name'),
                     "description" => $req->get('description'),
-                    "blut_service_id" => $req->get('blut_service_id'),
+                    "plut_service_id" => $req->get('plut_service_id'),
                     "created_by"    => Auth::user()->id
                 ]);
                 $this->makeResponse(200, 'data store success');
@@ -217,12 +217,12 @@ class EventController extends Controller
         }
 
         if ($this->api_response['status'] === 100) {
-            $this->checkUser($feature, "view", BlutEvent::findOrFail($req->get('id')));
+            $this->checkUser($feature, "view", PlutEvent::findOrFail($req->get('id')));
         }
 
         if ($this->api_response['status'] === 100) {
             try {
-                $result = BlutEvent::select('*')->with('service')->firstOrFail($req->get('id'));
+                $result = PlutEvent::select('*')->with('service')->firstOrFail($req->get('id'));
                 $this->api_response['data'] = $result;
                 $this->makeResponse(200, 'data fetch success');
             } catch (\Throwable $th) {
@@ -255,12 +255,12 @@ class EventController extends Controller
         }
 
         if ($this->api_response['status'] === 100) {
-            $this->checkUser($feature, "update", BlutEvent::findOrFail($req->get('id')));
+            $this->checkUser($feature, "update", PlutEvent::findOrFail($req->get('id')));
         }
 
         if ($this->api_response['status'] === 100) {
             try {
-                $result = BlutEvent::select('*')->firstOrFail($req->get('id'));
+                $result = PlutEvent::select('*')->firstOrFail($req->get('id'));
                 $this->api_response['data'] = $result;
                 $this->makeResponse(200, 'data fetch:edit success');
             } catch (\Throwable $th) {
@@ -298,8 +298,8 @@ class EventController extends Controller
                 $req->sanitate(name: 'id',          type: 'int', value: $id,                allowNull: false);
                 $req->sanitate(name: 'name',        type: 'str', value: $raw->nama,         allowNull: false);
                 $req->sanitate(name: 'description', type: 'str', value: $raw->deskripsi,  allowNull: true);
-                $req->sanitate(name: 'blut_service_id',  type: 'int', value: $raw->layanan,   allowNull: false);
-                BlutService::findOrFail($req->get('blut_service_id'));
+                $req->sanitate(name: 'plut_service_id',  type: 'int', value: $raw->layanan,   allowNull: false);
+                PlutService::findOrFail($req->get('plut_service_id'));
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
                 $this->log('error', $th->getMessage(), "{$feature}.sanitation");
@@ -307,16 +307,16 @@ class EventController extends Controller
         }
 
         if ($this->api_response['status'] === 100) {
-            $this->checkUser($feature, "update", BlutEvent::findOrFail($req->get('id')));
+            $this->checkUser($feature, "update", PlutEvent::findOrFail($req->get('id')));
         }
 
         if ($this->api_response['status'] === 100 && !empty(Auth::user()->id)) {
             try {
-                $newItem = BlutEvent::findOrFail($req->get('id'))
+                $newItem = PlutEvent::findOrFail($req->get('id'))
                     ->update([
                         "name" => $req->get('name'),
                         "description" => $req->get('description'),
-                        "blut_service_id" => $req->get('blut_service_id'),
+                        "plut_service_id" => $req->get('plut_service_id'),
                     ]);
                 $this->api_response['data'] = $newItem;
                 $this->makeResponse(200, 'data update success');
@@ -345,12 +345,12 @@ class EventController extends Controller
         }
 
         if ($this->api_response['status'] === 100) {
-            $this->checkUser($feature, "delete", BlutEvent::findOrFail($req->get('id')));
+            $this->checkUser($feature, "delete", PlutEvent::findOrFail($req->get('id')));
         }
 
         if ($this->api_response['status'] === 100) {
             try {
-                BlutEvent::findOrFail($req->get('id'))->delete();
+                PlutEvent::findOrFail($req->get('id'))->delete();
                 $this->makeResponse(200, 'data delete success');
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, query failed: {$th->getMessage()}");
@@ -361,12 +361,12 @@ class EventController extends Controller
         return response($res);
     }
 
-    private function checkUser(string $feature, string $policy, ?BlutEvent $item = null)
+    private function checkUser(string $feature, string $policy, ?PlutEvent $item = null)
     {
         try {
             $policyCheck = empty($item) ?
-                BlutEvent::class :
-                [BlutEvent::class, $item];
+                PlutEvent::class :
+                [PlutEvent::class, $item];
 
             if (empty(request()->user())) {
                 $this->makeConfigurableResponse(401, 'error', "user not found, please make sure you're logged in");
