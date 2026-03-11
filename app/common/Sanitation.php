@@ -1,7 +1,10 @@
 <?php
+
 namespace App\Common;
+
 use App\Common\TreatmentHandler;
 use App\Common\TypeHandler;
+use Carbon\Carbon;
 
 class Sanitation
 {
@@ -55,7 +58,8 @@ class Sanitation
                     'wysiwyg'   => $this->strTag($treated, ['br', 'span', 'ul', 'li', 'strong', 'i', 'u']),
                     'strQuote'  => $this->strQuote($treated),
                     'boolean'   => $this->boolean($treated),
-                    'nullify'   => $this->nullify()
+                    'nullify'   => $this->nullify(),
+                    'date'      => $this->date($treated)
                 };
             }
         }
@@ -123,6 +127,16 @@ class Sanitation
         return null;
     }
 
+    private function date($value): string
+    {
+        try {
+            $result = Carbon::parse($value)->format("Y-m-d H:i:s");
+        } catch (\Throwable $th) {
+            $result = Carbon::now()->format("Y-m-d H:i:s");
+        }
+        return $result;
+    }
+
     /**
      * get the objectified result
      * @return object of the result
@@ -139,8 +153,9 @@ class Sanitation
      * @param string $name of the variable
      * @return mixed the sanitated value of the variable
      */
-    public function get(string $name): mixed{
-        $res = \array_key_exists($name,$this->result) ? $this->result[$name] : null;
+    public function get(string $name): mixed
+    {
+        $res = \array_key_exists($name, $this->result) ? $this->result[$name] : null;
         return $res;
     }
 }

@@ -13,6 +13,7 @@ class TreatmentHandler
         "string"    => ["strTag", "strQuote"],
         "wysiwyg"   => ["wysiwyg", "strQuote"],
         "boolean"   => ["boolean"],
+        "date"      => ["strTag", "strQuote", "date"],
         "null"      => ["nullify"] # I doubt this will ever be used, but at least I could use it for fallbacks
     ];
 

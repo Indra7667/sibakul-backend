@@ -1,5 +1,6 @@
 <?php
 namespace App\Common;
+use Carbon\Carbon;
 
 class TypeHandler
 {
@@ -18,6 +19,7 @@ class TypeHandler
         "boolean"   => "boolean",
         "empty"     => "null",
         "null"      => "null",
+        "date"      => "date",
     ];
 
     /**
@@ -62,6 +64,8 @@ class TypeHandler
             'integer' => 0,
             'boolean' => false,
             'null' => null,
+            'date' => Carbon::now()->format('Y-m-d H:i:s'),
+            // 'date' => date("Y-m-d H:i:s"),
             default => null
         };
         return $default;
