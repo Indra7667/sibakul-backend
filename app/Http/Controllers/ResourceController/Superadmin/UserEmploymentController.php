@@ -51,25 +51,22 @@ class UserEmploymentController extends Controller
 
         if ($this->api_response['status'] === 100) {
             try {
-                // $items_raw = User::select('id', 'name', 'created_at', 'updated_at')
-                //     ->whereHas('employments')
-                //     ->with('employments')
-                //     ->with('employments.city')
-                //     ->with('employments.city.province');
                 $items_raw = UserEmployment::whereHas('user')
-                            ->with('user', function($q){$q->select('id', 'name', 'created_at', 'updated_at');})
-                            ->with('city')
-                            ->with('city.province');
+                    ->with('user', function ($q) {
+                        $q->select('id', 'name', 'created_at', 'updated_at');
+                    })
+                    ->with('city')
+                    ->with('city.province');
                 if (!empty($req->get('search'))) {
-                    $items_raw = $items_raw
-                        ->where(function ($q) use ($req) {
-                            $q->where('name', 'like', "%{$req->get('search')}%")
-                                ->orWhere('description', 'like', "%{$req->get('search')}%")
-                                ->orWhereHas('service', function ($q2) use ($req) {
-                                    $q2->where('name', 'like', "%{$req->get('search')}%")
-                                        ->orWhere('description', 'like', "%{$req->get('search')}%");
-                                });
-                        });
+                    // $items_raw = $items_raw
+                    //     ->where(function ($q) use ($req) {
+                    //         $q->where('name', 'like', "%{$req->get('search')}%")
+                    //             ->orWhere('description', 'like', "%{$req->get('search')}%")
+                    //             ->orWhereHas('service', function ($q2) use ($req) {
+                    //                 $q2->where('name', 'like', "%{$req->get('search')}%")
+                    //                     ->orWhere('description', 'like', "%{$req->get('search')}%");
+                    //             });
+                    //     });
                 }
                 $this->api_response['data'] = $req->get('paginate') ? $items_raw->paginate($req->get('show')) : $items_raw->get();
                 $this->makeResponse(200, 'data fetch success');
@@ -101,12 +98,14 @@ class UserEmploymentController extends Controller
     {
         $feature = "{$this->thisFile}.store";
 
-
         try {
             $raw->validate([
-                'nama'          => ['required', 'string', 'max:64'],
-                'deskripsi'   => ['nullable', 'string'],
-                'layanan'    => ['required', 'numeric']
+                'user'          => ['required', 'numeric'],
+                'kota'          => ['required', 'numeric'],
+                'sejak'         => ['required', 'date'],
+                'sampai'        => ['required', 'date', 'after:waktu_mulai'],
+                'akses_provinsi' => ['nullable', 'date'],
+                'deskripsi'     => ['nullable', 'string']
             ]);
         } catch (ValidationException $th) {
             $this->api_response['query'] = $raw->query();
@@ -121,10 +120,12 @@ class UserEmploymentController extends Controller
         if ($this->api_response['status'] === 100) {
             try {
                 $req = new Sanitation();
-                $req->sanitate(name: 'name',        type: 'str', value: $raw->nama,         allowNull: false);
-                $req->sanitate(name: 'description', type: 'str', value: $raw->deskripsi,  allowNull: true);
-                $req->sanitate(name: 'blut_service_id',  type: 'int', value: $raw->layanan,   allowNull: false);
-                // BlutService::findOrFail($req->get('blut_service_id'));
+                $req->sanitate(name: 'user_id',         type: 'int', value: $raw->user,         allowNull: false);
+                $req->sanitate(name: 'city_id',         type: 'int', value: $raw->kota,         allowNull: false);
+                $req->sanitate(name: 'since',           type: 'date', value: $raw->sejak,        allowNull: false);
+                $req->sanitate(name: 'until',           type: 'date', value: $raw->sampai,       allowNull: false);
+                $req->sanitate(name: 'is_province',     type: 'str', value: $raw->akses_provinsi, allowNull: true);
+                $req->sanitate(name: 'description',     type: 'str', value: $raw->deskripsi,    allowNull: true);
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
                 $this->log('error', $th->getMessage(), "{$feature}.sanitation");
@@ -134,10 +135,13 @@ class UserEmploymentController extends Controller
         if ($this->api_response['status'] === 100) {
             try {
                 UserEmployment::insert([
-                    "name" => $req->get('name'),
-                    "description" => $req->get('description'),
-                    "blut_service_id" => $req->get('blut_service_id'),
-                    "created_by"    => Auth::user()->id
+                    "user_id"           => $req->get('user_id'),
+                    "city_id"           => $req->get('city_id'),
+                    "since"             => $req->get('since'),
+                    "until"             => $req->get('until'),
+                    "is_province"       => $req->get('is_province'),
+                    "description"       => $req->get('description'),
+                    "created_by"        => Auth::user()->id
                 ]);
                 $this->makeResponse(200, 'data store success');
             } catch (\Throwable $th) {
@@ -206,9 +210,12 @@ class UserEmploymentController extends Controller
 
         try {
             $raw->validate([
-                'nama'          => ['required', 'string', 'max:64'],
-                'deskripsi'   => ['nullable', 'string'],
-                'layanan'    => ['required', 'numeric']
+                'user'          => ['required', 'numeric'],
+                'kota'          => ['required', 'numeric'],
+                'sejak'         => ['required', 'date'],
+                'sampai'        => ['required', 'date', 'after:waktu_mulai'],
+                'akses_provinsi' => ['nullable', 'date'],
+                'deskripsi'     => ['nullable', 'string']
             ]);
         } catch (ValidationException $th) {
             $this->api_response['query'] = $raw->query();
@@ -219,11 +226,13 @@ class UserEmploymentController extends Controller
         if ($this->api_response['status'] === 100) {
             try {
                 $req = new Sanitation();
-                $req->sanitate(name: 'id',          type: 'int', value: $id,                allowNull: false);
-                $req->sanitate(name: 'name',        type: 'str', value: $raw->nama,         allowNull: false);
-                $req->sanitate(name: 'description', type: 'str', value: $raw->deskripsi,  allowNull: true);
-                $req->sanitate(name: 'blut_service_id',  type: 'int', value: $raw->layanan,   allowNull: false);
-                // BlutService::findOrFail($req->get('blut_service_id'));
+                $req->sanitate(name: 'id',              type: 'int', value: $id,                allowNull: false);
+                $req->sanitate(name: 'user_id',         type: 'int', value: $raw->user,         allowNull: false);
+                $req->sanitate(name: 'city_id',         type: 'int', value: $raw->kota,         allowNull: false);
+                $req->sanitate(name: 'since',           type: 'date', value: $raw->sejak,        allowNull: false);
+                $req->sanitate(name: 'until',           type: 'date', value: $raw->sampai,       allowNull: false);
+                $req->sanitate(name: 'is_province',     type: 'str', value: $raw->akses_provinsi, allowNull: true);
+                $req->sanitate(name: 'description',     type: 'str', value: $raw->deskripsi,    allowNull: true);
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
                 $this->log('error', $th->getMessage(), "{$feature}.sanitation");
@@ -238,9 +247,13 @@ class UserEmploymentController extends Controller
             try {
                 $newItem = UserEmployment::findOrFail($req->get('id'))
                     ->update([
-                        "name" => $req->get('name'),
-                        "description" => $req->get('description'),
-                        "blut_service_id" => $req->get('blut_service_id'),
+                        "user_id"           => $req->get('user_id'),
+                        "city_id"           => $req->get('city_id'),
+                        "since"             => $req->get('since'),
+                        "until"             => $req->get('until'),
+                        "is_province"       => $req->get('is_province'),
+                        "description"       => $req->get('description'),
+                        "created_by"        => Auth::user()->id
                     ]);
                 $this->api_response['data'] = $newItem;
                 $this->makeResponse(200, 'data update success');
