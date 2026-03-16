@@ -13,10 +13,9 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string( 'username', 32)->comment("fill with IDSiBakul if not pegawai and if the user table are combined");
-            $table->unique('username');
+            $table->string( 'username', 32)->comment("fill with IDSiBakul if not pegawai and if the user table are combined")->unique('username');
             $table->string('name', 64)->comment('real human full-name');
-            $table->string('email')->unique();
+            $table->string('email')->nullable()->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();

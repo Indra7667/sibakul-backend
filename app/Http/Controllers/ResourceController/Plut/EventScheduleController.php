@@ -62,6 +62,7 @@ class EventScheduleController extends Controller
                     'end',
                     'capacity',
                     'location',
+                    'created_by',
                     'created_at',
                     'updated_at',
                     'deleted_at'
