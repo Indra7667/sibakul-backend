@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Policies\Blut;
+namespace App\Policies\Plut;
 
-use App\Models\Blut\BlutEvent;
+use App\Models\Plut\PlutService;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
-class EventPolicy
+class ServicePolicy
 {
-    private $privilege = "Kegiatan BLUT";
+    private $privilege = "Jenis layanan PLUT";
 
     /**
      * Determine whether the user can view any models.
@@ -25,10 +25,10 @@ class EventPolicy
      * currently 4 feb 2026 doesn't need to read event id
      * add check to event id if needed
      * @param User $user the user model
-     * @param int|BlutEvent $blutEvent id of the event or the event itself
+     * @param int|PlutService $plutService id of the event or the event itself
      * @return bool is this action allowed
      */
-    public function view(User $user, int|BlutEvent $blutEvent): bool
+    public function view(User $user, int|PlutService $plutService): bool
     {
         $check = $user->hasPrivilege($this->privilege, canRead: true);
         // additional check for specific item here
@@ -48,10 +48,10 @@ class EventPolicy
     /**
      * Determine whether the user can update the model.
      * @param User $user the user model
-     * @param int|BlutEvent $blutEvent id of the event or the event itself
+     * @param int|PlutService $plutService id of the event or the event itself
      * @return bool is this action allowed
      */
-    public function update(User $user, int|BlutEvent $blutEvent): bool
+    public function update(User $user, int|PlutService $plutService): bool
     {
         $check = $user->hasPrivilege($this->privilege, canUpdate: true);
         // additional check for specific item here
@@ -61,10 +61,10 @@ class EventPolicy
     /**
      * Determine whether the user can delete the model.
      * @param User $user the user model
-     * @param int|BlutEvent $blutEvent id of the event or the event itself
+     * @param int|PlutService $plutService id of the event or the event itself
      * @return bool is this action allowed
      */
-    public function delete(User $user, int|BlutEvent $blutEvent): bool
+    public function delete(User $user, int|PlutService $plutService): bool
     {
         $check = $user->hasPrivilege($this->privilege, canDelete: true);
         // additional check for specific item here
@@ -74,10 +74,10 @@ class EventPolicy
     /**
      * Determine whether the user can restore the model.
      * @param User $user the user model
-     * @param int|BlutEvent $blutEvent id of the event or the event itself
+     * @param int|PlutService $plutService id of the event or the event itself
      * @return bool is this action allowed
      */
-    public function restore(User $user, int|BlutEvent $blutEvent): bool
+    public function restore(User $user, int|PlutService $plutService): bool
     {
         $check = $user->hasPrivilege($this->privilege, canUpdate: true);
         // additional check for specific item here
@@ -87,10 +87,10 @@ class EventPolicy
     /**
      * Determine whether the user can permanently delete the model.
      * @param User $user the user model
-     * @param int|BlutEvent $blutEvent id of the event or the event itself
+     * @param int|PlutService $plutService id of the event or the event itself
      * @return bool is this action allowed
      */
-    public function forceDelete(User $user, int|BlutEvent $blutEvent): bool
+    public function forceDelete(User $user, int|PlutService $plutService): bool
     {
         $check = $user->hasPrivilege($this->privilege, canDelete: true);
         // additional check for specific item here

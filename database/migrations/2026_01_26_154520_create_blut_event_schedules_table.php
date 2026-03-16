@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('blut_event_schedules', function (Blueprint $table) {
+        Schema::create('plut_event_schedules', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('blut_event_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
+            $table->foreignId('plut_event_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
             $table->string('name');
             $table->string('description')->nullable();
             $table->timestamp('start')->nullable();
@@ -32,6 +32,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('blut_event_schedules');
+        Schema::dropIfExists('plut_event_schedules');
     }
 };

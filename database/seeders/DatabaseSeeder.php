@@ -7,8 +7,8 @@ use App\Models\MstAction;
 use App\Models\MstTag;
 use App\Models\Privilege\MstPrivilege;
 use App\Models\Privilege\MstRole;
-use App\Models\Blut\BlutMstRole;
-use App\Models\Blut\BlutService;
+use App\Models\Plut\PlutMstRole;
+use App\Models\Plut\PlutService;
 use App\Models\Masters\KemendagriProvince;
 use App\Models\Masters\KemendagriCity;
 use Carbon\Carbon;
@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
         $KEX,
         $AFO,
         $CSV,
-        $BLT,
+        $PLT,
         $ADM,
         $FTP;
 
@@ -63,7 +63,7 @@ class DatabaseSeeder extends Seeder
         $this->krsExp();
         $this->fo();
         $this->ukmData();
-        $this->blut();
+        $this->plut();
         $this->administrative();
         $this->fotoProduk();
         $this->tags();
@@ -132,7 +132,7 @@ class DatabaseSeeder extends Seeder
                     'detail' => 'mengakses data ukm dan data-data yang akan dibutuhkan untuk melayani UKM'
                 ],
                 [
-                    'name'  => 'BLUT',
+                    'name'  => 'PLUT',
                     'detail' => 'layanan usaha terpadu UKM'
                 ],
                 [
@@ -158,7 +158,7 @@ class DatabaseSeeder extends Seeder
         $this->KEX = $a->where('name', '=', 'kurator ekspor')->pluck('id')->first();
         $this->AFO = $a->where('name', '=', 'admin free ongkir')->pluck('id')->first();
         $this->CSV = $a->where('name', '=', 'olah data umkm')->pluck('id')->first();
-        $this->BLT = $a->where('name', '=', 'BLUT')->pluck('id')->first();
+        $this->PLT = $a->where('name', '=', 'PLUT')->pluck('id')->first();
         $this->ADM = $a->where('name', '=', 'Administratif')->pluck('id')->first();
         $this->FTP = $a->where('name', '=', 'Foto Produk')->pluck('id')->first();
     }
@@ -317,49 +317,49 @@ class DatabaseSeeder extends Seeder
         );
     }
 
-    private function blut(): void
+    private function plut(): void
     {
         MstPrivilege::insert(
-            [ // BLT
+            [ // PLT
                 [
-                    'mst_role_id'   => $this->BLT,
-                    'name'          => 'statistik BLUT',
-                    'detail'        => 'data statistik BLUT'
+                    'mst_role_id'   => $this->PLT,
+                    'name'          => 'statistik PLUT',
+                    'detail'        => 'data statistik PLUT'
                 ],
                 [
-                    'mst_role_id'   => $this->BLT,
-                    'name'          => 'Pendampingan BLUT',
-                    'detail'        => 'data Pendampingan BLUT'
+                    'mst_role_id'   => $this->PLT,
+                    'name'          => 'Pendampingan PLUT',
+                    'detail'        => 'data Pendampingan PLUT'
                 ],
                 [
-                    'mst_role_id'   => $this->BLT,
-                    'name'          => 'Kegiatan BLUT',
-                    'detail'        => 'data Kegiatan BLUT'
+                    'mst_role_id'   => $this->PLT,
+                    'name'          => 'Kegiatan PLUT',
+                    'detail'        => 'data Kegiatan PLUT'
                 ],
                 [
-                    'mst_role_id'   => $this->BLT,
-                    'name'          => 'Jadwal Kegiatan BLUT',
-                    'detail'        => 'data Jadwal Kegiatan BLUT'
+                    'mst_role_id'   => $this->PLT,
+                    'name'          => 'Jadwal Kegiatan PLUT',
+                    'detail'        => 'data Jadwal Kegiatan PLUT'
                 ],
                 [
-                    'mst_role_id'   => $this->BLT,
-                    'name'          => 'Jenis layanan BLUT',
-                    'detail'        => '[data master] semua jenis layanan BLUT'
+                    'mst_role_id'   => $this->PLT,
+                    'name'          => 'Jenis layanan PLUT',
+                    'detail'        => '[data master] semua jenis layanan PLUT'
                 ],
                 [
-                    'mst_role_id'   => $this->BLT,
-                    'name'          => 'Jenis Tugas BLUT',
-                    'detail'        => '[data master] pembagian tugas BLUT'
+                    'mst_role_id'   => $this->PLT,
+                    'name'          => 'Jenis Tugas PLUT',
+                    'detail'        => '[data master] pembagian tugas PLUT'
                 ],
                 [
-                    'mst_role_id'   => $this->BLT,
-                    'name'          => 'Pembagian Tugas BLUT',
-                    'detail'        => 'data pembagian tugas BLUT per karyawan'
+                    'mst_role_id'   => $this->PLT,
+                    'name'          => 'Pembagian Tugas PLUT',
+                    'detail'        => 'data pembagian tugas PLUT per karyawan'
                 ],
             ]
         );
 
-        BlutService::insert(
+        PlutService::insert(
             [
                 [
                     'name' => 'Layanan konsultasi dan pendampingan usaha'
@@ -394,7 +394,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        BlutMstRole::insert(
+        PlutMstRole::insert(
             [
                 [
                     "name"          => "administratif",
@@ -415,7 +415,7 @@ class DatabaseSeeder extends Seeder
     private function administrative(): void
     {
         MstPrivilege::insert(
-            [ // BLT
+            [ // PLT
                 [
                     'mst_role_id'   => $this->ADM,
                     'name'          => 'data kegiatan',
@@ -433,7 +433,7 @@ class DatabaseSeeder extends Seeder
     private function fotoProduk(): void
     {
         MstPrivilege::insert(
-            [ // BLT
+            [ // PLT
                 [
                     'mst_role_id'   => $this->FTP,
                     'name'          => 'pengunjung foto produk',
