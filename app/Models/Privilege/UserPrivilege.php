@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use App\Models\MstAction;
-use App\Models\Privilege\MstPrivilege;
+use App\Models\Masters\MstPrivilege;
 
 // pivot table to connect users and their privilege
 /*
