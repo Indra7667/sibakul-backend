@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Models\Privilege;
+namespace App\Models\Masters;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Models\User;
 use App\Models\Privilege\UserPrivilege;
-use App\Models\Privilege\MstRole;
+use App\Models\Masters\MstRole;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class MstPrivilege extends Model

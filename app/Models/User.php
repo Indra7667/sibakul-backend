@@ -14,7 +14,7 @@ use Laravel\Sanctum\HasApiTokens;
 use Carbon\Carbon;
 
 use App\Models\Privilege\UserPrivilege;
-use App\Models\Privilege\MstPrivilege;
+use App\Models\Masters\MstPrivilege;
 use App\Models\UserEmployment;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;
