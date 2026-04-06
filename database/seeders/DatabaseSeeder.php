@@ -5,12 +5,14 @@ namespace Database\Seeders;
 use App\Models\User;
 use App\Models\MstAction;
 use App\Models\MstTag;
-use App\Models\Privilege\MstPrivilege;
-use App\Models\Privilege\MstRole;
+use App\Models\Masters\MstPrivilege;
+use App\Models\Masters\MstRole;
 use App\Models\Plut\PlutMstRole;
 use App\Models\Plut\PlutService;
 use App\Models\Masters\KemendagriProvince;
 use App\Models\Masters\KemendagriCity;
+use App\Models\Masters\KemendagriDistrict;
+use App\Models\Masters\KemendagriVillage;
 use Carbon\Carbon;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -1107,5 +1109,15 @@ class DatabaseSeeder extends Seeder
             ["id" => 9507, "province_id" =>    95, "name" => "KAB. LANNY JAYA"],
             ["id" => 9508, "province_id" =>    95, "name" => "KAB. NDUGA"],
         ]);
+    }
+
+    private function districts(): void
+    {
+
+    }
+
+    private function villages(): void
+    {
+
     }
 }
