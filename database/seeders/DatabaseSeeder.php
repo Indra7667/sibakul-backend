@@ -13,6 +13,8 @@ use App\Models\Masters\KemendagriProvince;
 use App\Models\Masters\KemendagriCity;
 use App\Models\Masters\KemendagriDistrict;
 use App\Models\Masters\KemendagriVillage;
+use App\Models\UserEmployment;
+use App\Models\UserPrivilege;
 use Carbon\Carbon;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -48,8 +50,9 @@ class DatabaseSeeder extends Seeder
         // ]);
         $gender = rand(0, 1);
         User::insert([
-            'username' => Fake('id_ID')->name($gender ? 'male' : 'female'),
-            'name' => Fake('id_ID')->name($gender ? 'male' : 'female'),
+            // 'username' => Fake('id_ID')->name($gender ? 'male' : 'female'),
+            'username' => "Reksa",
+            'name' => "Reksa " . Fake('id_ID')->name($gender ? 'male' : 'female'),
             'email' => Fake()->email(),
             'password' => Hash::make('@Password123'),
         ]);
@@ -79,6 +82,27 @@ class DatabaseSeeder extends Seeder
         $this->cities();
         $this->districts();
         $this->villages();
+
+
+        UserEmployment::insert([
+            [
+                "user_id"       => 1,
+                "city_id"       => 3471,
+                "is_province"   => Carbon::today(),
+                'since'         => Carbon::today(),
+                "until"         => Carbon::today()->addYear(),
+                "created_by"    => 1
+            ]
+        ]);
+        $privileges = [];
+        $init_priv = [1, 2, 3, 4, 16, 17, 18, 19, 20, 21, 22, 23];
+        foreach ($init_priv as $i) {
+            $privileges[] = [
+            "user_id"           => 1,
+            "mst_privilege_id"  => $i,
+            ];
+        }
+        UserPrivilege::insert($privileges);
     }
 
     private function addActions(): void
