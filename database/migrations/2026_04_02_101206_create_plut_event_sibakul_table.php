@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('plut_event_sbkowner', function (Blueprint $table) {
+        Schema::create('plut_event_sibakul', function (Blueprint $table) {
             $table->id();
             $table->unsignedInteger('pemilik_id');
             $table->foreignId('schedule_id')->constrained('plut_event_schedules')->cascadeOnDelete()->cascadeOnUpdate();
