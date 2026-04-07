@@ -23,11 +23,28 @@ class VillageFactory extends Factory
     public function definition(): array
     {
         $parent = KemendagriDistrict::select('id')->inRandomOrder()->first();
-        $id = \sprintf("%02d", rand(1,99)); // zerofill 2 digits 01 ~ 99
+        $id = 0;
+
+        while (empty($id) || $this->check($id)) {
+            $id = $this->rollId($parent->id);
+        }
         return [
-            'id'            => $parent->id.$id,
+            'id'            => $id,
             'district_id'   => $parent,
             'name'          => fake()->name()
         ];
+    }
+
+    private function rollId(int $parent): string
+    {
+        $village_id = \sprintf("%04d", rand(1, 9999)); // zerofill 4 digits 0001 ~ 9999~
+        $id = $parent . $village_id;
+        return $id;
+    }
+
+    private function check($id): bool
+    {
+        $check = KemendagriVillage::select('id')->where('id', '=', \intval($id))->first();
+        return !empty($check->id); // return true if record exists
     }
 }
