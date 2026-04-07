@@ -69,8 +69,16 @@ class DatabaseSeeder extends Seeder
         $this->administrative();
         $this->fotoProduk();
         $this->tags();
+
+        /**
+         * add kemendagri's master tables manually on production
+         * especially districts and villages
+         * ↓ remove these four ↓ on production
+         */
         $this->provinces();
         $this->cities();
+        $this->districts();
+        $this->villages();
     }
 
     private function addActions(): void
@@ -1113,11 +1121,11 @@ class DatabaseSeeder extends Seeder
 
     private function districts(): void
     {
-
+        KemendagriDistrict::factory()->count(100)->create();
     }
 
     private function villages(): void
     {
-
+        KemendagriVillage::factory()->count(100)->create();
     }
 }
