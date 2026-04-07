@@ -61,6 +61,7 @@ class EventScheduleController extends Controller
                     'start',
                     'end',
                     'capacity',
+                    'capacity_backup',
                     'location',
                     'created_by',
                     'created_at',
@@ -170,7 +171,8 @@ class EventScheduleController extends Controller
                 'waktu_mulai'   => ['required', 'date'],
                 'waktu_selesai' => ['required', 'date', 'after:waktu_mulai'],
                 'lokasi'        => ['nullable', 'string'],
-                'kapasitas'     => ['required', 'numeric'],
+                'kapasitas'         => ['required', 'numeric'],
+                'kapasitas_cadangan'=> ['required', 'numeric'],
             ]);
         } catch (ValidationException $th) {
             $this->api_response['query'] = $raw->query();
@@ -191,7 +193,8 @@ class EventScheduleController extends Controller
                 $req->sanitate(name: 'start',           type: 'str', value: $raw->waktu_mulai,  allowNull: false);
                 $req->sanitate(name: 'end',             type: 'str', value: $raw->waktu_selesai, allowNull: false);
                 $req->sanitate(name: 'location',        type: 'str', value: $raw->lokasi,       allowNull: true);
-                $req->sanitate(name: 'capacity',        type: 'int', value: $raw->kapasitas,    allowNull: true);
+                $req->sanitate(name: 'capacity',        type: 'int', value: $raw->kapasitas,    allowNull: false);
+                $req->sanitate(name: 'capacity_backup', type: 'int', value: $raw->kapasitas_cadangan,    allowNull: false);
                 PlutEvent::findOrFail($req->get('plut_event_id'));
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
@@ -209,6 +212,7 @@ class EventScheduleController extends Controller
                     "end"           => $req->get('end'),
                     "location"      => $req->get('location'),
                     "capacity"      => $req->get('capacity'),
+                    "capacity_backup"=> $req->get('capacity_backup'),
                     "created_by"    => Auth::user()->id
                 ]);
                 $this->makeResponse(200, 'data store success');
@@ -311,6 +315,7 @@ class EventScheduleController extends Controller
                 'waktu_selesai' => ['required', 'date', 'after:waktu_mulai'],
                 'lokasi'        => ['nullable', 'string'],
                 'kapasitas'     => ['required', 'numeric'],
+                'kapasitas_cadangan'     => ['required', 'numeric'],
             ]);
         } catch (ValidationException $th) {
             $this->api_response['query'] = $raw->query();
@@ -329,6 +334,7 @@ class EventScheduleController extends Controller
                 $req->sanitate(name: 'end',             type: 'str', value: $raw->waktu_selesai, allowNull: false);
                 $req->sanitate(name: 'location',        type: 'str', value: $raw->lokasi,       allowNull: true);
                 $req->sanitate(name: 'capacity',        type: 'int', value: $raw->kapasitas,    allowNull: true);
+                $req->sanitate(name: 'capacity_backup',        type: 'int', value: $raw->kapasitas_cadangan,    allowNull: true);
                 PlutEvent::findOrFail($req->get('plut_event_id'));
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
@@ -343,7 +349,7 @@ class EventScheduleController extends Controller
         if ($this->api_response['status'] === 100 && !empty(Auth::user()->id)) {
             try {
                 $newItem = PlutEventSchedule::findOrFail($req->get('id'))
-                    ->update( [
+                    ->update([
                         "plut_event_id" => $req->get('plut_event_id'),
                         "name"          => $req->get('name'),
                         "description"   => $req->get('description'),
@@ -351,6 +357,7 @@ class EventScheduleController extends Controller
                         "end"           => $req->get('end'),
                         "location"      => $req->get('location'),
                         "capacity"      => $req->get('capacity'),
+                        "capacity_backup"      => $req->get('capacity_backup'),
                         "created_by"    => Auth::user()->id
                     ]);
                 $this->api_response['data'] = $newItem;

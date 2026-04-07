@@ -155,9 +155,10 @@ class EventController extends Controller
 
         try {
             $raw->validate([
-                'nama'          => ['required', 'string', 'max:64'],
-                'deskripsi'   => ['nullable', 'string'],
-                'layanan'    => ['required', 'numeric']
+                'nama'              => ['required', 'string', 'max:64'],
+                'deskripsi'         => ['nullable', 'string'],
+                'layanan'           => ['required', 'numeric'],
+                'kapasitas_dasar'   => ['nullable', 'numeric'],
             ]);
         } catch (ValidationException $th) {
             $this->api_response['query'] = $raw->query();
@@ -175,6 +176,7 @@ class EventController extends Controller
                 $req->sanitate(name: 'name',        type: 'str', value: $raw->nama,         allowNull: false);
                 $req->sanitate(name: 'description', type: 'str', value: $raw->deskripsi,  allowNull: true);
                 $req->sanitate(name: 'plut_service_id',  type: 'int', value: $raw->layanan,   allowNull: false);
+                $req->sanitate(name: 'capacity_base',  type: 'int', value: $raw->kapasitas_dasar,   allowNull: true);
                 PlutService::findOrFail($req->get('plut_service_id'));
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
@@ -185,9 +187,10 @@ class EventController extends Controller
         if ($this->api_response['status'] === 100) {
             try {
                 PlutEvent::insert([
-                    "name" => $req->get('name'),
-                    "description" => $req->get('description'),
+                    "name"          => $req->get('name'),
+                    "description"   => $req->get('description'),
                     "plut_service_id" => $req->get('plut_service_id'),
+                    "capacity_base" => $req->get('capacity_base'),
                     "created_by"    => Auth::user()->id
                 ]);
                 $this->makeResponse(200, 'data store success');
@@ -285,7 +288,8 @@ class EventController extends Controller
             $raw->validate([
                 'nama'          => ['required', 'string', 'max:64'],
                 'deskripsi'   => ['nullable', 'string'],
-                'layanan'    => ['required', 'numeric']
+                'layanan'    => ['required', 'numeric'],
+                'kapasitas_dasar'   => ['nullable', 'numeric'],
             ]);
         } catch (ValidationException $th) {
             $this->api_response['query'] = $raw->query();
@@ -300,6 +304,7 @@ class EventController extends Controller
                 $req->sanitate(name: 'name',        type: 'str', value: $raw->nama,         allowNull: false);
                 $req->sanitate(name: 'description', type: 'str', value: $raw->deskripsi,  allowNull: true);
                 $req->sanitate(name: 'plut_service_id',  type: 'int', value: $raw->layanan,   allowNull: false);
+                $req->sanitate(name: 'capacity_base',  type: 'int', value: $raw->kapasitas_dasar,   allowNull: true);
                 PlutService::findOrFail($req->get('plut_service_id'));
             } catch (\Throwable $th) {
                 $this->makeResponse(500, "server error, sanitation failed: {$th->getMessage()}");
@@ -318,6 +323,7 @@ class EventController extends Controller
                         "name" => $req->get('name'),
                         "description" => $req->get('description'),
                         "plut_service_id" => $req->get('plut_service_id'),
+                        "capacity_base" => $req->get('capacity_base')
                     ]);
                 $this->api_response['data'] = $newItem;
                 $this->makeResponse(200, 'data update success');

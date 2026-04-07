@@ -18,7 +18,8 @@ return new class extends Migration
             $table->string('description')->nullable();
             $table->timestamp('start')->nullable();
             $table->timestamp('end')->nullable();
-            $table->smallInteger('capacity')->nullable();
+            $table->smallInteger('capacity')->comment("kapasitas khusus jadwal ini")->nullable();
+            $table->smallInteger('capacity_backup')->nullable();
             $table->string('location')->nullable();
             $table->foreignId('created_by')->constrained('users')->cascadeOnDelete()->cascadeOnUpdate();
             $table->timestamp('created_at')->useCurrent();
