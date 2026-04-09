@@ -8,7 +8,7 @@ use Illuminate\Auth\Access\Response;
 
 class EventSibakulPolicy
 {
-    private $privilege = "Managemen Anggota Kegiatan";
+    private $privilege = "Managemen Anggota Kegiatan - SiBakul";
 
     /**
      * Determine whether the user can view any models.

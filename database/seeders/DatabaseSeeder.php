@@ -95,14 +95,27 @@ class DatabaseSeeder extends Seeder
             ]
         ]);
         $privileges = [];
-        $init_priv = [1, 2, 3, 4, 16, 17, 18, 19, 20, 21, 22, 23];
-        foreach ($init_priv as $i) {
+        $init_priv_read = [3, 16, 17, 21, 22];
+        foreach ($init_priv_read as $i) {
             $privileges[] = [
             "user_id"           => 1,
             "mst_privilege_id"  => $i,
             ];
         }
         UserPrivilege::insert($privileges);
+
+        $privileges_read = [];
+        $init_priv_crud = [1, 2, 4, 18, 19, 20, 23, 24, 25, 26, 27];
+        foreach ($init_priv_crud as $i) {
+            $privileges_read[] = [
+            "user_id"           => 1,
+            "mst_privilege_id"  => $i,
+            "can_create"        => Carbon::now(),
+            "can_update"        => Carbon::now(),
+            "can_delete"        => Carbon::now(),
+            ];
+        }
+        UserPrivilege::insert($privileges_read);
     }
 
     private function addActions(): void
@@ -389,6 +402,26 @@ class DatabaseSeeder extends Seeder
                     'mst_role_id'   => $this->PLT,
                     'name'          => 'Pembagian Tugas PLUT',
                     'detail'        => 'data pembagian tugas PLUT per karyawan'
+                ],
+                [
+                    'mst_role_id'   => $this->PLT,
+                    'name'          => 'Managemen Anggota Kegiatan - SiBakul',
+                    'detail'        => 'Data usaha SiBakul yang mengikuti suatu kegiatan'
+                ],
+                [
+                    'mst_role_id'   => $this->PLT,
+                    'name'          => 'Managemen Anggota Kegiatan - Teras',
+                    'detail'        => 'Data tenant teras yang mengikuti suatu kegiatan'
+                ],
+                [
+                    'mst_role_id'   => $this->PLT,
+                    'name'          => 'Managemen Anggota Kegiatan - Koperasi',
+                    'detail'        => 'Data koperasi yang mengikuti suatu kegiatan'
+                ],
+                [
+                    'mst_role_id'   => $this->PLT,
+                    'name'          => 'Managemen Anggota Kegiatan - Umum',
+                    'detail'        => 'Data usaha tidak terdaftar yang mengikuti suatu kegiatan'
                 ],
             ]
         );
