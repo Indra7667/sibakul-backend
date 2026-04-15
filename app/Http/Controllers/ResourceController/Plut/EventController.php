@@ -55,6 +55,7 @@ class EventController extends Controller
                     'id',
                     'plut_service_id',
                     'name',
+                    'capacity_base',
                     'description',
                     'created_by',
                     'created_at',
