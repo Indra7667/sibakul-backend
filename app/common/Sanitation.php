@@ -110,11 +110,11 @@ class Sanitation
     /**
      * validate for boolean value
      * @param mixed $value raw value
-     * @return bool sanitated boolean. return false if not === 1 and not === "true" and not === true
+     * @return bool sanitated boolean. return false if not === 1 and not === '1' and not === "true" and not === true
      */
     private function boolean($value): bool
     {
-        $result = \is_bool($value) ? $value : $value === "true" || $value === 1;
+        $result = \is_bool($value) ? $value : $value === "true" || $value === '1' || $value === 1;
         return $result;
     }
 
