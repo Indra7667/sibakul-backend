@@ -196,18 +196,18 @@ class DatabaseSeeder extends Seeder
 
     private function mapRoles(): void
     {
-        $a = MstRole::select(['id', 'name'])->get();
-        $this->DEV = $a->where('name', '=', 'developer')->pluck('id')->first();
-        $this->SPA = $a->where('name', '=', 'superadmin')->pluck('id')->first();
-        $this->EXT = $a->where('name', '=', 'eksekutif')->pluck('id')->first();
-        $this->MKH = $a->where('name', '=', 'kurator markethub')->pluck('id')->first();
-        $this->PKG = $a->where('name', '=', 'kurator PKGYIA')->pluck('id')->first();
-        $this->KEX = $a->where('name', '=', 'kurator ekspor')->pluck('id')->first();
-        $this->AFO = $a->where('name', '=', 'admin free ongkir')->pluck('id')->first();
-        $this->CSV = $a->where('name', '=', 'olah data umkm')->pluck('id')->first();
-        $this->PLT = $a->where('name', '=', 'PLUT')->pluck('id')->first();
-        $this->ADM = $a->where('name', '=', 'Administratif')->pluck('id')->first();
-        $this->FTP = $a->where('name', '=', 'Foto Produk')->pluck('id')->first();
+        $role = MstRole::select(['id', 'name'])->get();
+        $this->DEV = $role->where('name', '=', 'developer')->pluck('id')->first();
+        $this->SPA = $role->where('name', '=', 'superadmin')->pluck('id')->first();
+        $this->EXT = $role->where('name', '=', 'eksekutif')->pluck('id')->first();
+        $this->MKH = $role->where('name', '=', 'kurator markethub')->pluck('id')->first();
+        $this->PKG = $role->where('name', '=', 'kurator PKGYIA')->pluck('id')->first();
+        $this->KEX = $role->where('name', '=', 'kurator ekspor')->pluck('id')->first();
+        $this->AFO = $role->where('name', '=', 'admin free ongkir')->pluck('id')->first();
+        $this->CSV = $role->where('name', '=', 'olah data umkm')->pluck('id')->first();
+        $this->PLT = $role->where('name', '=', 'PLUT')->pluck('id')->first();
+        $this->ADM = $role->where('name', '=', 'Administratif')->pluck('id')->first();
+        $this->FTP = $role->where('name', '=', 'Foto Produk')->pluck('id')->first();
     }
 
     private function executive(): void

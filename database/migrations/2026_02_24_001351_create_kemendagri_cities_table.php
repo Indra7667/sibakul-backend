@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('kemendagri_cities', function (Blueprint $table) {
             $table->char('id', 4)->primary(true)->autoIncrement();
+            $table->char('province_id', 2);
             $table->string('name');
             // $table->foreignId('province_id')->constrained('kemendagri_provinces')->cascadeOnDelete()->cascadeOnUpdate();
-            $table->char('province_id', 2);
             $table->timestamps();
 
             $table->foreign('province_id')->references('id')->on('kemendagri_provinces')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
